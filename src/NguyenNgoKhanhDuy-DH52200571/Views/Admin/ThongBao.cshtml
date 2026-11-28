@@ -1,0 +1,83 @@
+﻿@model AdminThongBaoVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Quản lý thông báo";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="dashboard-page admin-page">
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" asp-controller="Admin" asp-action="Index"><span class="brand-mark">🏀</span><span>TRUNG TÂM<br />BÓNG RỔ</span></a>
+            <div class="sidebar-label">QUẢN LÝ</div>
+            <nav class="side-nav">
+                <a asp-controller="Admin" asp-action="Index"><span>▦</span>Tổng quan</a>
+                <a asp-controller="Admin" asp-action="LopHoc"><span>▣</span>Lớp học</a>
+                <a asp-controller="Admin" asp-action="LichSan"><span>▤</span>Lịch và sân</a>
+                <a asp-controller="Admin" asp-action="HocVien"><span>♙</span>Học viên</a>
+                <a asp-controller="Admin" asp-action="HuanLuyenVien"><span>♟</span>Huấn luyện viên</a>
+                <a asp-controller="Admin" asp-action="HocPhi"><span>◈</span>Học phí</a>
+                <a asp-controller="Admin" asp-action="BangLuong"><span>▥</span>Bảng lương</a>
+                <a class="active" asp-controller="Admin" asp-action="ThongBao"><span>♧</span>Thông báo</a>
+                <a asp-controller="Admin" asp-action="GopY"><span>✉</span>Góp ý</a>
+            </nav>
+            <div class="sidebar-bottom"><span class="avatar avatar-orange">AD</span><span><b>@(ViewBag.TenAdmin ?? "Quản trị viên")</b><small>Quản lý hệ thống</small></span></div>
+        </aside>
+        <main class="admin-main">
+            <header class="topbar">
+                <div><span class="eyebrow">TRUYỀN THÔNG</span><h1>Thông báo trung tâm</h1></div>
+                <div class="topbar-right"><a class="logout-link" asp-controller="DangNhap" asp-action="Logout">Đăng xuất</a></div>
+            </header>
+
+            @if (TempData["ThongBao"] != null)
+            {
+                <section class="panel" style="margin-bottom:14px;"><b style="color:#16a34a;">✓ @TempData["ThongBao"]</b></section>
+            }
+            @if (TempData["Loi"] != null)
+            {
+                <section class="panel" style="margin-bottom:14px;"><b style="color:#dc2626;">! @TempData["Loi"]</b></section>
+            }
+
+            <section class="panel" style="margin-bottom:16px;">
+                <h2 style="margin-bottom:10px;">Đăng thông báo mới</h2>
+                <form asp-action="TaoThongBao" method="post" style="display:flex; flex-direction:column; gap:10px;">
+                    @Html.AntiForgeryToken()
+                    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+                        <select name="loai" style="padding:8px 10px; border-radius:8px; border:1px solid #d1d5db;">
+                            <option value="Chung">Chung</option>
+                            <option value="NghiHoc">Nghỉ học</option>
+                            <option value="GiaiDau">Giải đấu</option>
+                        </select>
+                        <select name="lopHocId" style="padding:8px 10px; border-radius:8px; border:1px solid #d1d5db;">
+                            <option value="">-- Toàn trung tâm --</option>
+                            @foreach (var l in Model.DanhSachLop)
+                            {
+                                <option value="@l.Id">@l.Ten</option>
+                            }
+                        </select>
+                        <input type="text" name="tieuDe" placeholder="Tiêu đề thông báo" required style="flex:1; min-width:220px; padding:8px 10px; border-radius:8px; border:1px solid #d1d5db;" />
+                    </div>
+                    <textarea name="noiDung" rows="3" placeholder="Nội dung thông báo..." required style="padding:8px 10px; border-radius:8px; border:1px solid #d1d5db;"></textarea>
+                    <div><button type="submit" class="btn btn-primary">Đăng thông báo</button></div>
+                </form>
+            </section>
+
+            <section class="panel">
+                @foreach (var tb in Model.DanhSachThongBao)
+                {
+                    <div class="info-line">
+                        <span><b>@tb.TieuDe</b> · @(tb.LopHoc?.Ten ?? "Toàn trung tâm") — @tb.NoiDung</span>
+                        <small>@tb.NgayTao.ToString("dd/MM/yyyy")</small>
+                    </div>
+                }
+            </section>
+        </main>
+    </div>
+</body>
+</html>

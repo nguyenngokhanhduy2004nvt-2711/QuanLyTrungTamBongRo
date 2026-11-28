@@ -1,0 +1,125 @@
+﻿@using System.Globalization
+@model GiaoAnListVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Giáo án huấn luyện";
+    var vi = new CultureInfo("vi-VN");
+    var homNayText = DateTime.Today.ToString("dddd, dd/MM/yyyy", vi).ToUpper(vi);
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="mobile-dashboard coach-page">
+    <header class="mobile-header">
+        <div>
+            <span class="eyebrow light">@homNayText</span>
+            <h1>Giáo án tập luyện</h1>
+            <p>Soạn và quản lý nội dung giáo án theo từng lớp</p>
+        </div>
+        <a class="logout-pill" asp-controller="DangNhap" asp-action="Logout">Thoát</a>
+    </header>
+
+    <main class="mobile-content">
+        @if (TempData["ThongBao"] != null)
+        {
+            <section class="panel"><b style="color:#16a34a;">✓ @TempData["ThongBao"]</b></section>
+        }
+        @if (TempData["Loi"] != null)
+        {
+            <section class="panel"><b style="color:#dc2626;">! @TempData["Loi"]</b></section>
+        }
+
+        <a class="btn btn-primary btn-wide" asp-controller="Coach" asp-action="GiaoAnForm">+ Thêm giáo án mới <span>→</span></a>
+
+        <!-- Giáo án sắp tới -->
+        <div class="section-title-row">
+            <div>
+                <span class="eyebrow">KẾ HOẠCH</span>
+                <h2>Giáo án sắp tới</h2>
+            </div>
+            <span class="tag tag-green">@Model.SapToi.Count bài</span>
+        </div>
+
+        @if (Model.SapToi.Count == 0)
+        {
+            <section class="panel">
+                <p>Chưa có giáo án nào cho các buổi sắp tới.</p>
+            </section>
+        }
+        else
+        {
+            @foreach (var g in Model.SapToi)
+            {
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">@g.TenLop · @g.Ngay</span>
+                            <b>@g.TieuDe</b>
+                        </div>
+                        <span class="tag tag-green">Sắp tới</span>
+                    </div>
+                    <p>@g.TrichDoan</p>
+                    <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
+                        <a class="tag tag-soft" asp-controller="Coach" asp-action="GiaoAnForm" asp-route-id="@g.Id">Sửa</a>
+                        <form asp-controller="Coach" asp-action="XoaGiaoAn" asp-route-id="@g.Id" method="post" style="display:inline;" onsubmit="return confirm('Xóa giáo án này?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="tag" style="border:none; cursor:pointer;">Xóa</button>
+                        </form>
+                    </div>
+                </section>
+            }
+        }
+
+        <!-- Giáo án đã qua -->
+        <div class="section-title-row">
+            <div>
+                <span class="eyebrow">LỊCH SỬ</span>
+                <h2>Giáo án đã qua</h2>
+            </div>
+            <span class="tag tag-soft">@Model.DaQua.Count bài</span>
+        </div>
+
+        @if (Model.DaQua.Count == 0)
+        {
+            <section class="panel">
+                <p>Chưa có giáo án nào trong lịch sử.</p>
+            </section>
+        }
+        else
+        {
+            @foreach (var g in Model.DaQua)
+            {
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">@g.TenLop · @g.Ngay</span>
+                            <b>@g.TieuDe</b>
+                        </div>
+                        <span class="tag tag-soft">Đã tập</span>
+                    </div>
+                    <p>@g.TrichDoan</p>
+                    <div style="display:flex; gap:8px; margin-top:10px; align-items:center;">
+                        <a class="tag tag-soft" asp-controller="Coach" asp-action="GiaoAnForm" asp-route-id="@g.Id">Xem / Sửa</a>
+                        <form asp-controller="Coach" asp-action="XoaGiaoAn" asp-route-id="@g.Id" method="post" style="display:inline;" onsubmit="return confirm('Xóa giáo án này?');">
+                            @Html.AntiForgeryToken()
+                            <button type="submit" class="tag" style="border:none; cursor:pointer;">Xóa</button>
+                        </form>
+                    </div>
+                </section>
+            }
+        }
+    </main>
+
+    <nav class="bottom-nav">
+        <a asp-controller="Coach" asp-action="Index"><span>▦</span>Trang chủ</a>
+        <a asp-controller="Coach" asp-action="DiemDanh"><span>✓</span>Điểm danh</a>
+        <a class="selected" asp-controller="Coach" asp-action="GiaoAn"><span>▣</span>Giáo án</a>
+        <a asp-controller="Coach" asp-action="Index"><span>♙</span>HLV</a>
+    </nav>
+</body>
+</html>

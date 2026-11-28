@@ -1,0 +1,87 @@
+﻿@model AdminLopHocVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Quản lý lớp học";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="dashboard-page admin-page">
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" asp-controller="Admin" asp-action="Index"><span class="brand-mark">🏀</span><span>TRUNG TÂM<br />BÓNG RỔ</span></a>
+            <div class="sidebar-label">QUẢN LÝ</div>
+            <nav class="side-nav">
+                <a asp-controller="Admin" asp-action="Index"><span>▦</span>Tổng quan</a>
+                <a class="active" asp-controller="Admin" asp-action="LopHoc"><span>▣</span>Lớp học</a>
+                <a asp-controller="Admin" asp-action="LichSan"><span>▤</span>Lịch và sân</a>
+                <a asp-controller="Admin" asp-action="HocVien"><span>♙</span>Học viên</a>
+                <a asp-controller="Admin" asp-action="HuanLuyenVien"><span>♟</span>Huấn luyện viên</a>
+                <a asp-controller="Admin" asp-action="HocPhi"><span>◈</span>Học phí</a>
+                <a asp-controller="Admin" asp-action="BangLuong"><span>▥</span>Bảng lương</a>
+                <a asp-controller="Admin" asp-action="ThongBao"><span>♧</span>Thông báo</a>
+                <a asp-controller="Admin" asp-action="GopY"><span>✉</span>Góp ý</a>
+            </nav>
+            <div class="sidebar-bottom"><span class="avatar avatar-orange">AD</span><span><b>@(ViewBag.TenAdmin ?? "Quản trị viên")</b><small>Quản lý hệ thống</small></span></div>
+        </aside>
+        <main class="admin-main">
+            <header class="topbar">
+                <div><span class="eyebrow">QUẢN LÝ LỚP</span><h1>Lớp học & Đăng ký</h1></div>
+                <div class="topbar-right"><a class="logout-link" asp-controller="DangNhap" asp-action="Logout">Đăng xuất</a></div>
+            </header>
+
+            @if (TempData["ThongBao"] != null)
+            {
+                <section class="panel" style="margin-bottom:14px;"><b style="color:#16a34a;">✓ @TempData["ThongBao"]</b></section>
+            }
+
+            <section class="panel" style="margin-bottom:16px;">
+                <div class="panel-heading"><div><h2>Đăng ký lớp chờ duyệt (@Model.DangKyChoDuyet.Count)</h2></div></div>
+                @if (!Model.DangKyChoDuyet.Any())
+                {
+                    <p>Không có yêu cầu đăng ký lớp nào đang chờ duyệt.</p>
+                }
+                else
+                {
+                    @foreach (var dk in Model.DangKyChoDuyet)
+                    {
+                        <div class="info-line" style="align-items:center; gap:12px; flex-wrap:wrap;">
+                            <span><b>@(dk.HocVien?.HoTen ?? "Học viên")</b> — @(dk.LopHoc?.Ten ?? "Lớp") (@dk.NgayGui.ToString("dd/MM/yyyy"))</span>
+                            <div style="display:flex; gap:8px;">
+                                <form asp-action="DuyetDangKy" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@dk.Id" />
+                                    <input type="hidden" name="chapNhan" value="true" />
+                                    <button type="submit" class="btn btn-primary" style="padding:6px 12px;">Duyệt</button>
+                                </form>
+                                <form asp-action="DuyetDangKy" method="post" style="display:inline;">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="id" value="@dk.Id" />
+                                    <input type="hidden" name="chapNhan" value="false" />
+                                    <button type="submit" class="tag tag-soft" style="border:none; cursor:pointer; padding:6px 12px;">Từ chối</button>
+                                </form>
+                            </div>
+                        </div>
+                    }
+                }
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading"><div><h2>Danh sách lớp học (@Model.DanhSachLop.Count)</h2></div></div>
+                @foreach (var lop in Model.DanhSachLop)
+                {
+                    <div class="info-line">
+                        <span><b>@lop.Ten</b> · Khóa: @(lop.KhoaHoc?.Ten ?? "") · HLV: @(lop.HlvChinh?.NguoiDung?.HoTen ?? "")</span>
+                        <span class="tag tag-green">@lop.TrangThai</span>
+                    </div>
+                }
+            </section>
+        </main>
+    </div>
+</body>
+</html>

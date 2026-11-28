@@ -1,6 +1,20 @@
-﻿@{
+﻿@using System.Globalization
+@model HlvTrangChuVM
+@{
     Layout = null;
     ViewData["Title"] = "Khu vực huấn luyện viên";
+    var vi = new CultureInfo("vi-VN");
+    var homNayText = DateTime.Today.ToString("dddd, dd/MM/yyyy", vi).ToUpper(vi);
+    var lichKeTiep = Model.LichDay.FirstOrDefault(x => !x.DaHuy);
+
+    string LayChuCai(string hoTen)
+    {
+        if (string.IsNullOrWhiteSpace(hoTen)) return "HL";
+        var parts = hoTen.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length == 1
+            ? parts[0][0].ToString().ToUpper()
+            : $"{parts[^2][0]}{parts[^1][0]}".ToUpper();
+    }
 }
 <!DOCTYPE html>
 <html lang="vi">
@@ -12,40 +26,143 @@
 </head>
 <body class="mobile-dashboard coach-page">
     <header class="mobile-header">
-        <div><span class="eyebrow light">THỨ TƯ, 18/11/2026</span><h1>Xin chào, huấn luyện viên</h1><p>Chúc bạn có một buổi tập hiệu quả!</p></div>
+        <div>
+            <span class="eyebrow light">@homNayText</span>
+            <h1>Xin chào, @(string.IsNullOrWhiteSpace(Model.HoTen) ? "huấn luyện viên" : Model.HoTen)</h1>
+            <p>Chúc bạn có một buổi tập hiệu quả!</p>
+        </div>
         <a class="logout-pill" asp-controller="DangNhap" asp-action="Logout">Thoát</a>
     </header>
+
     <main class="mobile-content">
-        <section class="session-card">
-            <div class="session-top"><span class="live-dot"></span>CA ĐANG DIỄN RA</div>
-            <h2>Lớp Cơ bản 1 · Sân 1</h2>
-            <p>17:30 – 19:00 · Điểm danh mở đến hết 24 giờ</p>
-            <div class="session-meta"><span>12 học viên</span><span>•</span><span>Buổi tập hôm nay</span></div>
-        </section>
-
-        <div class="section-title-row"><div><span class="eyebrow">QUẢN LÝ LỚP</span><h2>Điểm danh học viên</h2></div><span class="tag tag-soft">03 học viên</span></div>
-
-        <form>
-            <section class="attendance-card">
-                <div class="student-head"><span class="student-avatar">NA</span><div><b>Nguyễn Minh An</b><small>HV001</small></div></div>
-                <div class="attendance-options"><label><input type="radio" name="an" checked /><span class="present">Có mặt</span></label><label><input type="radio" name="an" /><span>Vắng có phép</span></label><label><input type="radio" name="an" /><span>Vắng không phép</span></label></div>
+        @if (Model.CaDiemDanhId.HasValue)
+        {
+            <section class="session-card">
+                <div class="session-top"><span class="live-dot"></span>CA ĐANG MỞ ĐIỂM DANH</div>
+                <h2>@Model.TenCaDiemDanh</h2>
+                <p>Điểm danh mở từ lúc bắt đầu đến hết 24 giờ sau khi kết thúc ca</p>
+                <div class="session-meta">
+                    <a class="btn btn-primary" asp-controller="Coach" asp-action="DiemDanh">Mở điểm danh <span>→</span></a>
+                </div>
             </section>
-            <section class="attendance-card">
-                <div class="student-head"><span class="student-avatar purple">GH</span><div><b>Trần Gia Hân</b><small>HV002</small></div></div>
-                <div class="attendance-options"><label><input type="radio" name="han" checked /><span class="present">Có mặt</span></label><label><input type="radio" name="han" /><span>Vắng có phép</span></label><label><input type="radio" name="han" /><span>Vắng không phép</span></label></div>
+        }
+        else
+        {
+            <section class="panel coach-next">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Điểm danh</h2>
+                        <p>Hiện không có ca nào trong khung giờ mở điểm danh</p>
+                    </div>
+                    <span class="tag tag-soft">Chờ ca</span>
+                </div>
+                <a class="btn btn-primary" asp-controller="Coach" asp-action="DiemDanh">Kiểm tra màn điểm danh</a>
             </section>
-            <section class="attendance-card">
-                <div class="student-head"><span class="student-avatar gold">QB</span><div><b>Lê Quốc Bảo</b><small>HV003</small></div></div>
-                <div class="attendance-options"><label><input type="radio" name="bao" /><span>Có mặt</span></label><label><input type="radio" name="bao" checked /><span class="permission">Vắng có phép</span></label><label><input type="radio" name="bao" /><span>Vắng không phép</span></label></div>
-            </section>
-            <button type="button" class="btn btn-primary btn-wide" onclick="alert('Đây là giao diện mẫu. Chức năng lưu điểm danh sẽ được kết nối với cơ sở dữ liệu ở bước tiếp theo.')">Lưu điểm danh và nhận xét <span>→</span></button>
-        </form>
+        }
 
-        <section class="panel coach-next">
-            <div class="panel-heading"><div><h2>Lịch tiếp theo</h2><p>Buổi tập kế tiếp của bạn</p></div><span class="tag tag-green">Sắp tới</span></div>
-            <b>Lớp Nâng cao</b><p>Thứ Năm · 18:00 – 19:30 · Sân 2</p>
-        </section>
+        <div class="section-title-row">
+            <div>
+                <span class="eyebrow">LỊCH DẠY</span>
+                <h2>8 ngày tới</h2>
+            </div>
+            <span class="tag tag-soft">@Model.LichDay.Count ca</span>
+        </div>
+
+        @if (Model.LichDay.Count == 0)
+        {
+            <section class="panel">
+                <p>Chưa có ca dạy nào trong 8 ngày tới.</p>
+            </section>
+        }
+        else
+        {
+            @foreach (var ca in Model.LichDay)
+            {
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">@ca.Ngay</span>
+                            <b>@ca.TenLop</b>
+                            <p>@ca.Gio · @ca.San</p>
+                        </div>
+                        <div>
+                            @if (ca.DaHuy)
+                            {
+                                <span class="tag">Đã hủy</span>
+                            }
+                            else
+                            {
+                                <span class="tag tag-green">@ca.VaiTro</span>
+                                @if (!string.IsNullOrEmpty(ca.NhanCa))
+                                {
+                                    <span class="tag tag-soft">@ca.NhanCa</span>
+                                }
+                            }
+                        </div>
+                    </div>
+                    @if (ca.DaHuy && !string.IsNullOrWhiteSpace(ca.LyDoHuy))
+                    {
+                        <p><small>Lý do hủy: @ca.LyDoHuy</small></p>
+                    }
+                </section>
+            }
+        }
+
+        <div class="section-title-row">
+            <div>
+                <span class="eyebrow">THÔNG BÁO</span>
+                <h2>Từ trung tâm &amp; lớp</h2>
+            </div>
+            <span class="tag tag-soft">@Model.ThongBaos.Count tin</span>
+        </div>
+
+        @if (Model.ThongBaos.Count == 0)
+        {
+            <section class="panel">
+                <p>Chưa có thông báo mới.</p>
+            </section>
+        }
+        else
+        {
+            @foreach (var tb in Model.ThongBaos)
+            {
+                <section class="panel">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">@tb.NhanLoai · @tb.PhamVi · @tb.NgayDang</span>
+                            <b>@tb.TieuDe</b>
+                        </div>
+                        @if (!string.IsNullOrEmpty(tb.NgaySuKien))
+                        {
+                            <span class="tag tag-green">@tb.NgaySuKien</span>
+                        }
+                    </div>
+                    <p>@tb.NoiDung</p>
+                </section>
+            }
+        }
+
+        @if (lichKeTiep != null)
+        {
+            <section class="panel coach-next">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Lịch tiếp theo</h2>
+                        <p>Buổi tập kế tiếp của bạn</p>
+                    </div>
+                    <span class="tag tag-green">Sắp tới</span>
+                </div>
+                <b>@lichKeTiep.TenLop</b>
+                <p>@lichKeTiep.Ngay · @lichKeTiep.Gio · @lichKeTiep.San</p>
+            </section>
+        }
     </main>
-    <nav class="bottom-nav"><a class="selected" href="#"><span>▦</span>Lịch dạy</a><a href="#"><span>▣</span>Lớp của tôi</a><a href="#"><span>◷</span>Bảng lương</a><a href="#"><span>♙</span>Hồ sơ</a></nav>
+
+    <nav class="bottom-nav">
+        <a class="selected" asp-controller="Coach" asp-action="Index"><span>▦</span>Trang chủ</a>
+        <a asp-controller="Coach" asp-action="DiemDanh"><span>✓</span>Điểm danh</a>
+        <a asp-controller="Coach" asp-action="GiaoAn"><span>▣</span>Giáo án</a>
+        <a href="#"><span>@LayChuCai(Model.HoTen)</span>HLV</a>
+    </nav>
 </body>
 </html>

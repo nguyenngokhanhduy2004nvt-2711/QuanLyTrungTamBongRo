@@ -1,0 +1,61 @@
+﻿@model List<NguyenNgoKhanhDuy_DH52200571.Models.Entities.HocVien>
+@{
+    Layout = null;
+    ViewData["Title"] = "Danh sách học viên";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="dashboard-page admin-page">
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" asp-controller="Admin" asp-action="Index"><span class="brand-mark">🏀</span><span>TRUNG TÂM<br />BÓNG RỔ</span></a>
+            <div class="sidebar-label">QUẢN LÝ</div>
+            <nav class="side-nav">
+                <a asp-controller="Admin" asp-action="Index"><span>▦</span>Tổng quan</a>
+                <a asp-controller="Admin" asp-action="LopHoc"><span>▣</span>Lớp học</a>
+                <a asp-controller="Admin" asp-action="LichSan"><span>▤</span>Lịch và sân</a>
+                <a class="active" asp-controller="Admin" asp-action="HocVien"><span>♙</span>Học viên</a>
+                <a asp-controller="Admin" asp-action="HuanLuyenVien"><span>♟</span>Huấn luyện viên</a>
+                <a asp-controller="Admin" asp-action="HocPhi"><span>◈</span>Học phí</a>
+                <a asp-controller="Admin" asp-action="BangLuong"><span>▥</span>Bảng lương</a>
+                <a asp-controller="Admin" asp-action="ThongBao"><span>♧</span>Thông báo</a>
+                <a asp-controller="Admin" asp-action="GopY"><span>✉</span>Góp ý</a>
+            </nav>
+            <div class="sidebar-bottom"><span class="avatar avatar-orange">AD</span><span><b>@(ViewBag.TenAdmin ?? "Quản trị viên")</b><small>Quản lý hệ thống</small></span></div>
+        </aside>
+        <main class="admin-main">
+            <header class="topbar">
+                <div><span class="eyebrow">HỌC VIÊN</span><h1>Danh sách học viên (@Model.Count)</h1></div>
+                <div class="topbar-right">
+                    <form asp-action="HocVien" method="get" style="display:inline;">
+                        <input class="search-input" type="search" name="q" value="@ViewBag.TuKhoa" placeholder="Tìm tên học viên..." />
+                    </form>
+                    <a class="logout-link" asp-controller="DangNhap" asp-action="Logout">Đăng xuất</a>
+                </div>
+            </header>
+            <section class="panel">
+                @if (!Model.Any())
+                {
+                    <p>Không tìm thấy học viên nào.</p>
+                }
+                else
+                {
+                    @foreach (var hv in Model)
+                    {
+                        <div class="info-line">
+                            <span><b>@hv.HoTen</b> (HV@($"{hv.Id:000}")) · NS: @hv.NgaySinh.ToString("dd/MM/yyyy")</span>
+                            <small>PH: @(hv.PhuHuynh?.NguoiDung?.HoTen ?? "—") · SĐT: @(hv.PhuHuynh?.NguoiDung?.SoDienThoai ?? hv.SoDienThoai ?? "—")</small>
+                        </div>
+                    }
+                }
+            </section>
+        </main>
+    </div>
+</body>
+</html>

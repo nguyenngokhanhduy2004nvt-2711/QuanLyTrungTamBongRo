@@ -1,0 +1,76 @@
+﻿@using NguyenNgoKhanhDuy_DH52200571.Models.Entities
+@model PhuHuynhLichHocVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Lịch học của con";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="mobile-dashboard parent-page">
+    <header class="mobile-header parent-header">
+        <div>
+            <span class="eyebrow light">KHU VỰC GIA ĐÌNH</span>
+            <h1>Lịch học</h1>
+            <p>Học viên: @Model.TenHocVienDangChon</p>
+        </div>
+        <a class="logout-pill" asp-controller="DangNhap" asp-action="Logout">Thoát</a>
+        @if (Model.DanhSachCon.Any())
+        {
+            <div class="child-switch">
+                @foreach (var con in Model.DanhSachCon)
+                {
+                    <a class="@(con.HocVienId == Model.HocVienDangChonId ? "child-active" : "")"
+                       asp-controller="PhuHuynh" asp-action="LichHoc" asp-route-hocVienId="@con.HocVienId">@con.HoTen</a>
+                }
+            </div>
+        }
+    </header>
+
+    <main class="mobile-content parent-content">
+        @if (!Model.DanhSachCaHoc.Any())
+        {
+            <section class="panel">
+                <p>Chưa có ca học nào được xếp lịch cho học viên này.</p>
+            </section>
+        }
+        else
+        {
+            @foreach (var ca in Model.DanhSachCaHoc)
+            {
+                var biHuy = ca.TrangThaiCa == TrangThaiCa.DaHuy;
+                <section class="panel" style="margin-bottom:12px;">
+                    <div class="panel-heading">
+                        <div>
+                            <span class="card-kicker">@ca.GioBatDau.ToString("dd/MM/yyyy") · @ca.GioBatDau.ToString("HH:mm") – @ca.GioKetThuc.ToString("HH:mm")</span>
+                            <h2 style="margin-top:4px;">@ca.TenLop</h2>
+                        </div>
+                        <span class="tag @(biHuy ? "tag-soft" : "tag-green")">@(biHuy ? "Đã hủy" : "Lịch tập")</span>
+                    </div>
+                    <p style="margin:6px 0;">Sân: <b>@ca.TenSan</b> · HLV: <b>@ca.TenHlv</b></p>
+                    @if (!string.IsNullOrWhiteSpace(ca.LyDoHuy))
+                    {
+                        <small style="color:#dc2626;">Lý do hủy: @ca.LyDoHuy</small>
+                    }
+                    else if (!string.IsNullOrWhiteSpace(ca.LienKetBanDo))
+                    {
+                        <a href="@ca.LienKetBanDo" target="_blank" rel="noopener">Xem bản đồ sân ↗</a>
+                    }
+                </section>
+            }
+        }
+    </main>
+
+    <nav class="bottom-nav">
+        <a asp-controller="PhuHuynh" asp-action="Index" asp-route-hocVienId="@Model.HocVienDangChonId"><span>⌂</span>Trang chủ</a>
+        <a class="selected" asp-controller="PhuHuynh" asp-action="LichHoc" asp-route-hocVienId="@Model.HocVienDangChonId"><span>▦</span>Lịch học</a>
+        <a asp-controller="PhuHuynh" asp-action="KetQua" asp-route-hocVienId="@Model.HocVienDangChonId"><span>▤</span>Kết quả</a>
+        <a asp-controller="PhuHuynh" asp-action="HocPhi" asp-route-hocVienId="@Model.HocVienDangChonId"><span>◈</span>Học phí</a>
+    </nav>
+</body>
+</html>

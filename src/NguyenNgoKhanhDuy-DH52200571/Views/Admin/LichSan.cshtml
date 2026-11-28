@@ -1,0 +1,62 @@
+﻿@model AdminLichSanVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Lịch và sân tập";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="dashboard-page admin-page">
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" asp-controller="Admin" asp-action="Index"><span class="brand-mark">🏀</span><span>TRUNG TÂM<br />BÓNG RỔ</span></a>
+            <div class="sidebar-label">QUẢN LÝ</div>
+            <nav class="side-nav">
+                <a asp-controller="Admin" asp-action="Index"><span>▦</span>Tổng quan</a>
+                <a asp-controller="Admin" asp-action="LopHoc"><span>▣</span>Lớp học</a>
+                <a class="active" asp-controller="Admin" asp-action="LichSan"><span>▤</span>Lịch và sân</a>
+                <a asp-controller="Admin" asp-action="HocVien"><span>♙</span>Học viên</a>
+                <a asp-controller="Admin" asp-action="HuanLuyenVien"><span>♟</span>Huấn luyện viên</a>
+                <a asp-controller="Admin" asp-action="HocPhi"><span>◈</span>Học phí</a>
+                <a asp-controller="Admin" asp-action="BangLuong"><span>▥</span>Bảng lương</a>
+                <a asp-controller="Admin" asp-action="ThongBao"><span>♧</span>Thông báo</a>
+                <a asp-controller="Admin" asp-action="GopY"><span>✉</span>Góp ý</a>
+            </nav>
+            <div class="sidebar-bottom"><span class="avatar avatar-orange">AD</span><span><b>@(ViewBag.TenAdmin ?? "Quản trị viên")</b><small>Quản lý hệ thống</small></span></div>
+        </aside>
+        <main class="admin-main">
+            <header class="topbar">
+                <div><span class="eyebrow">VẬN HÀNH</span><h1>Lịch học & Sân tập</h1></div>
+                <div class="topbar-right"><a class="logout-link" asp-controller="DangNhap" asp-action="Logout">Đăng xuất</a></div>
+            </header>
+
+            <section class="panel" style="margin-bottom:16px;">
+                <div class="panel-heading"><div><h2>Danh sách sân tập (@Model.DanhSachSan.Count)</h2></div></div>
+                @foreach (var san in Model.DanhSachSan)
+                {
+                    <div class="info-line">
+                        <span><b>@san.Ten</b> — @san.DiaChi</span>
+                        <span class="tag @(san.DangMo ? "tag-green" : "tag-soft")">@(san.DangMo ? "Đang mở" : "Tạm ngưng")</span>
+                    </div>
+                }
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading"><div><h2>Các ca học gần đây</h2></div></div>
+                @foreach (var ca in Model.DanhSachCa)
+                {
+                    <div class="info-line">
+                        <span><b>@ca.GioBatDau.ToString("dd/MM/yyyy HH:mm")</b> – @ca.GioKetThuc.ToString("HH:mm") · @(ca.LopHoc?.Ten ?? "") · Sân: @(ca.San?.Ten ?? "") · HLV: @(ca.Hlv?.NguoiDung?.HoTen ?? "")</span>
+                        <span class="tag tag-soft">@ca.TrangThai</span>
+                    </div>
+                }
+            </section>
+        </main>
+    </div>
+</body>
+</html>

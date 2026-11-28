@@ -1,4 +1,5 @@
-﻿@{
+﻿@model AdminDashboardVM
+@{
     Layout = null;
     ViewData["Title"] = "Tổng quan quản trị";
 }
@@ -13,54 +14,57 @@
 <body class="dashboard-page admin-page">
     <div class="admin-layout">
         <aside class="sidebar">
-            <a class="brand sidebar-brand" href="#"><span class="brand-mark">🏀</span><span>TRUNG TÂM<br />BÓNG RỔ</span></a>
+            <a class="brand sidebar-brand" asp-controller="Admin" asp-action="Index"><span class="brand-mark">🏀</span><span>TRUNG TÂM<br />BÓNG RỔ</span></a>
             <div class="sidebar-label">QUẢN LÝ</div>
             <nav class="side-nav">
-                <a class="active" href="#"><span>▦</span>Tổng quan</a>
-                <a href="#"><span>▣</span>Lớp học</a>
-                <a href="#"><span>▤</span>Lịch và sân</a>
-                <a href="#"><span>♙</span>Học viên</a>
-                <a href="#"><span>♟</span>Huấn luyện viên</a>
-                <a href="#"><span>◈</span>Học phí</a>
-                <a href="#"><span>▥</span>Bảng lương</a>
-                <a href="#"><span>♧</span>Thông báo</a>
-                <a href="#"><span>✉</span>Góp ý</a>
+                <a class="active" asp-controller="Admin" asp-action="Index"><span>▦</span>Tổng quan</a>
+                <a asp-controller="Admin" asp-action="LopHoc"><span>▣</span>Lớp học</a>
+                <a asp-controller="Admin" asp-action="LichSan"><span>▤</span>Lịch và sân</a>
+                <a asp-controller="Admin" asp-action="HocVien"><span>♙</span>Học viên</a>
+                <a asp-controller="Admin" asp-action="HuanLuyenVien"><span>♟</span>Huấn luyện viên</a>
+                <a asp-controller="Admin" asp-action="HocPhi"><span>◈</span>Học phí</a>
+                <a asp-controller="Admin" asp-action="BangLuong"><span>▥</span>Bảng lương</a>
+                <a asp-controller="Admin" asp-action="ThongBao"><span>♧</span>Thông báo</a>
+                <a asp-controller="Admin" asp-action="GopY"><span>✉</span>Góp ý</a>
             </nav>
-            <div class="sidebar-bottom"><span class="avatar avatar-orange">AD</span><span><b>Quản trị viên</b><small>Quản lý hệ thống</small></span></div>
+            <div class="sidebar-bottom"><span class="avatar avatar-orange">AD</span><span><b>@Model.TenAdmin</b><small>Quản lý hệ thống</small></span></div>
         </aside>
 
         <main class="admin-main">
             <header class="topbar">
-                <div><span class="eyebrow">THỨ TƯ, 18/11/2026</span><h1>Tổng quan</h1></div>
+                <div><span class="eyebrow">@Model.NgayHienTaiText</span><h1>Tổng quan</h1></div>
                 <div class="topbar-right">
-                    <input class="search-input" type="search" placeholder="Tìm học viên, lớp học..." />
+                    <form asp-controller="Admin" asp-action="Index" method="get" style="display:inline;">
+                        <input class="search-input" type="search" name="q" value="@Context.Request.Query["q"]" placeholder="Tìm học viên, lớp học..." />
+                    </form>
                     <span class="avatar">AD</span>
-                    <span class="top-user">Quản trị viên</span>
+                    <span class="top-user">@Model.TenAdmin</span>
                     <a class="logout-link" asp-controller="DangNhap" asp-action="Logout">Đăng xuất</a>
                 </div>
             </header>
 
             <section class="stat-grid">
-                <article class="stat-card"><span>Học viên</span><strong>40</strong><small class="positive">↑ 8% so với tháng trước</small></article>
-                <article class="stat-card"><span>Huấn luyện viên</span><strong>3</strong><small>Đang hoạt động</small></article>
-                <article class="stat-card"><span>Lớp đang mở</span><strong>5</strong><small>Trong tuần này</small></article>
-                <article class="stat-card"><span>Sân tập</span><strong>2</strong><small>Đang sử dụng</small></article>
+                <article class="stat-card"><span>Học viên</span><strong>@Model.TongHocVien</strong><small class="positive">Tổng học viên hệ thống</small></article>
+                <article class="stat-card"><span>Huấn luyện viên</span><strong>@Model.TongHlv</strong><small>Đang hoạt động</small></article>
+                <article class="stat-card"><span>Lớp đang mở</span><strong>@Model.SoLopDangMo</strong><small>Trong tuần này</small></article>
+                <article class="stat-card"><span>Sân tập</span><strong>@Model.SoSanTap</strong><small>Đang mở sử dụng</small></article>
             </section>
 
             <section class="admin-content-grid">
                 <article class="panel revenue-panel">
-                    <div class="panel-heading"><div><h2>Doanh thu theo tháng</h2><p>Thống kê doanh thu minh họa trong 6 tháng gần nhất</p></div><span class="tag tag-soft">Năm 2026</span></div>
+                    <div class="panel-heading"><div><h2>Doanh thu theo tháng</h2><p>Thống kê hóa đơn đã xác nhận trong 6 tháng gần nhất</p></div><span class="tag tag-soft">Năm @DateTime.Today.Year</span></div>
                     <div class="chart">
-                        <div class="chart-y"><span>20tr</span><span>15tr</span><span>10tr</span><span>5tr</span><span>0</span></div>
+                        <div class="chart-y"><span>Cao</span><span></span><span>Trung bình</span><span></span><span>0</span></div>
                         <div class="chart-area">
                             <div class="chart-gridlines"><i></i><i></i><i></i><i></i><i></i></div>
                             <div class="bars">
-                                <div class="bar-group"><b style="height:43%"></b><small>T6</small></div>
-                                <div class="bar-group"><b style="height:58%"></b><small>T7</small></div>
-                                <div class="bar-group"><b style="height:51%"></b><small>T8</small></div>
-                                <div class="bar-group"><b style="height:72%"></b><small>T9</small></div>
-                                <div class="bar-group"><b style="height:63%"></b><small>T10</small></div>
-                                <div class="bar-group"><b class="bar-current" style="height:88%"></b><small>T11</small></div>
+                                @foreach (var cot in Model.DoanhThu6Thang)
+                                {
+                                    <div class="bar-group">
+                                        <b class="@(cot.LaThangHienTai ? "bar-current" : "")" style="height:@cot.PhanTramChieuCao%" title="@cot.DoanhThu.ToString("N0")đ"></b>
+                                        <small>@cot.NhanThang</small>
+                                    </div>
+                                }
                             </div>
                         </div>
                     </div>
@@ -68,19 +72,43 @@
 
                 <article class="panel pending-panel">
                     <div class="panel-heading"><div><h2>Việc chờ xử lý</h2><p>Các công việc cần bạn chú ý</p></div></div>
-                    <div class="pending-row"><span><b>Đăng ký lớp</b><small>Chờ xét duyệt</small></span><span class="count">04</span></div>
-                    <div class="pending-row"><span><b>Hóa đơn học phí</b><small>Chờ xác nhận</small></span><span class="count">03</span></div>
-                    <div class="pending-row"><span><b>Góp ý mới</b><small>Chưa phản hồi</small></span><span class="count">02</span></div>
-                    <div class="pending-row"><span><b>Bảng lương tháng 11</b><small>Chưa tạo bản nháp</small></span><span class="count">01</span></div>
+                    <a class="pending-row" asp-controller="Admin" asp-action="LopHoc" style="text-decoration:none;color:inherit;">
+                        <span><b>Đăng ký lớp</b><small>Chờ xét duyệt</small></span>
+                        <span class="count">@Model.ChoDuyetDangKy.ToString("00")</span>
+                    </a>
+                    <a class="pending-row" asp-controller="Admin" asp-action="HocPhi" style="text-decoration:none;color:inherit;">
+                        <span><b>Hóa đơn học phí</b><small>Chờ xác nhận</small></span>
+                        <span class="count">@Model.ChoXacNhanHoaDon.ToString("00")</span>
+                    </a>
+                    <a class="pending-row" asp-controller="Admin" asp-action="GopY" style="text-decoration:none;color:inherit;">
+                        <span><b>Góp ý mới</b><small>Chưa phản hồi</small></span>
+                        <span class="count">@Model.GopYChuaDoc.ToString("00")</span>
+                    </a>
+                    <a class="pending-row" asp-controller="Admin" asp-action="BangLuong" style="text-decoration:none;color:inherit;">
+                        <span><b>Bảng lương tháng @DateTime.Today.Month</b><small>Chưa tạo bản nháp</small></span>
+                        <span class="count">@Model.BangLuongThangChuaNhap.ToString("00")</span>
+                    </a>
                 </article>
             </section>
 
             <section class="panel activity-panel">
-                <div class="panel-heading"><div><h2>Hoạt động gần đây</h2><p>Tổng hợp hoạt động mới nhất của trung tâm</p></div><a href="#">Xem tất cả</a></div>
+                <div class="panel-heading"><div><h2>Hoạt động gần đây</h2><p>Tổng hợp hoạt động mới nhất của trung tâm</p></div><a asp-controller="Admin" asp-action="LichSan">Xem lịch ca</a></div>
                 <div class="activity-list">
-                    <div class="activity-item"><span class="activity-dot"></span><span><b>Học viên mới đăng ký</b><small>Nguyễn Minh An · Lớp Cơ bản 1</small></span><time>09:30</time></div>
-                    <div class="activity-item"><span class="activity-dot green"></span><span><b>Thanh toán được ghi nhận</b><small>Học phí tháng 11 · Lớp Nâng cao</small></span><time>08:45</time></div>
-                    <div class="activity-item"><span class="activity-dot blue"></span><span><b>Lịch tập được cập nhật</b><small>Sân 2 · Thứ Bảy</small></span><time>Hôm qua</time></div>
+                    @if (!Model.HoatDongGanDay.Any())
+                    {
+                        <div class="activity-item"><span class="activity-dot blue"></span><span><b>Chưa có hoạt động gần đây</b><small>Dữ liệu sẽ cập nhật khi có đăng ký hoặc thanh toán mới</small></span><time>—</time></div>
+                    }
+                    else
+                    {
+                        @foreach (var hd in Model.HoatDongGanDay)
+                        {
+                            <div class="activity-item">
+                                <span class="activity-dot @hd.MauCham"></span>
+                                <span><b>@hd.TieuDe</b><small>@hd.MoTa</small></span>
+                                <time>@hd.ThoiGianText</time>
+                            </div>
+                        }
+                    }
                 </div>
             </section>
         </main>

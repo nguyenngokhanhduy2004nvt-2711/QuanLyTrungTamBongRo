@@ -1,0 +1,72 @@
+﻿@using NguyenNgoKhanhDuy_DH52200571.Models.Entities
+@model List<GopY>
+@{
+    Layout = null;
+    ViewData["Title"] = "Góp ý từ phụ huynh / học viên";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="dashboard-page admin-page">
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" asp-controller="Admin" asp-action="Index"><span class="brand-mark">🏀</span><span>TRUNG TÂM<br />BÓNG RỔ</span></a>
+            <div class="sidebar-label">QUẢN LÝ</div>
+            <nav class="side-nav">
+                <a asp-controller="Admin" asp-action="Index"><span>▦</span>Tổng quan</a>
+                <a asp-controller="Admin" asp-action="LopHoc"><span>▣</span>Lớp học</a>
+                <a asp-controller="Admin" asp-action="LichSan"><span>▤</span>Lịch và sân</a>
+                <a asp-controller="Admin" asp-action="HocVien"><span>♙</span>Học viên</a>
+                <a asp-controller="Admin" asp-action="HuanLuyenVien"><span>♟</span>Huấn luyện viên</a>
+                <a asp-controller="Admin" asp-action="HocPhi"><span>◈</span>Học phí</a>
+                <a asp-controller="Admin" asp-action="BangLuong"><span>▥</span>Bảng lương</a>
+                <a asp-controller="Admin" asp-action="ThongBao"><span>♧</span>Thông báo</a>
+                <a class="active" asp-controller="Admin" asp-action="GopY"><span>✉</span>Góp ý</a>
+            </nav>
+            <div class="sidebar-bottom"><span class="avatar avatar-orange">AD</span><span><b>@(ViewBag.TenAdmin ?? "Quản trị viên")</b><small>Quản lý hệ thống</small></span></div>
+        </aside>
+        <main class="admin-main">
+            <header class="topbar">
+                <div><span class="eyebrow">PHẢN HỒI</span><h1>Góp ý (@Model.Count)</h1></div>
+                <div class="topbar-right"><a class="logout-link" asp-controller="DangNhap" asp-action="Logout">Đăng xuất</a></div>
+            </header>
+
+            @if (TempData["ThongBao"] != null)
+            {
+                <section class="panel" style="margin-bottom:14px;"><b style="color:#16a34a;">✓ @TempData["ThongBao"]</b></section>
+            }
+
+            <section class="panel">
+                @if (!Model.Any())
+                {
+                    <p>Chưa có góp ý nào.</p>
+                }
+                else
+                {
+                    @foreach (var gy in Model)
+                    {
+                        <div class="info-line" style="align-items:center; gap:12px; flex-wrap:wrap;">
+                            <span><b>@(gy.NguoiGui?.HoTen ?? "Người dùng")</b> (@gy.NgayGui.ToString("dd/MM/yyyy")): @gy.NoiDung</span>
+                            <form asp-action="CapNhatTrangThaiGopY" method="post" style="display:flex; gap:6px; align-items:center;">
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@gy.Id" />
+                                <select name="trangThai" style="padding:6px 8px; border-radius:8px; border:1px solid #d1d5db;">
+                                    <option value="@TrangThaiGopY.ChuaDoc" selected="@(gy.TrangThai == TrangThaiGopY.ChuaDoc)">Chưa đọc</option>
+                                    <option value="@TrangThaiGopY.DangXuLy" selected="@(gy.TrangThai == TrangThaiGopY.DangXuLy)">Đang xử lý</option>
+                                    <option value="@TrangThaiGopY.DaGiaiQuyet" selected="@(gy.TrangThai == TrangThaiGopY.DaGiaiQuyet)">Đã giải quyết</option>
+                                </select>
+                                <button type="submit" class="btn btn-primary" style="padding:6px 10px;">Lưu</button>
+                            </form>
+                        </div>
+                    }
+                }
+            </section>
+        </main>
+    </div>
+</body>
+</html>

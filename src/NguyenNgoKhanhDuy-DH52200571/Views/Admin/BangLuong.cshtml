@@ -1,0 +1,70 @@
+﻿@model AdminBangLuongVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Bảng lương HLV";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="dashboard-page admin-page">
+    <div class="admin-layout">
+        <aside class="sidebar">
+            <a class="brand sidebar-brand" asp-controller="Admin" asp-action="Index"><span class="brand-mark">🏀</span><span>TRUNG TÂM<br />BÓNG RỔ</span></a>
+            <div class="sidebar-label">QUẢN LÝ</div>
+            <nav class="side-nav">
+                <a asp-controller="Admin" asp-action="Index"><span>▦</span>Tổng quan</a>
+                <a asp-controller="Admin" asp-action="LopHoc"><span>▣</span>Lớp học</a>
+                <a asp-controller="Admin" asp-action="LichSan"><span>▤</span>Lịch và sân</a>
+                <a asp-controller="Admin" asp-action="HocVien"><span>♙</span>Học viên</a>
+                <a asp-controller="Admin" asp-action="HuanLuyenVien"><span>♟</span>Huấn luyện viên</a>
+                <a asp-controller="Admin" asp-action="HocPhi"><span>◈</span>Học phí</a>
+                <a class="active" asp-controller="Admin" asp-action="BangLuong"><span>▥</span>Bảng lương</a>
+                <a asp-controller="Admin" asp-action="ThongBao"><span>♧</span>Thông báo</a>
+                <a asp-controller="Admin" asp-action="GopY"><span>✉</span>Góp ý</a>
+            </nav>
+            <div class="sidebar-bottom"><span class="avatar avatar-orange">AD</span><span><b>@(ViewBag.TenAdmin ?? "Quản trị viên")</b><small>Quản lý hệ thống</small></span></div>
+        </aside>
+        <main class="admin-main">
+            <header class="topbar">
+                <div><span class="eyebrow">LƯƠNG & THÙ LAO</span><h1>Bảng lương tháng @Model.Thang.ToString("00")/@Model.Nam</h1></div>
+                <div class="topbar-right">
+                    <form asp-action="TaoBangLuongNhap" method="post" style="display:inline;">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="thang" value="@Model.Thang" />
+                        <input type="hidden" name="nam" value="@Model.Nam" />
+                        <button type="submit" class="btn btn-primary" style="padding:8px 14px;">+ Tạo bản nháp tháng này</button>
+                    </form>
+                    <a class="logout-link" asp-controller="DangNhap" asp-action="Logout">Đăng xuất</a>
+                </div>
+            </header>
+
+            @if (TempData["ThongBao"] != null)
+            {
+                <section class="panel" style="margin-bottom:14px;"><b style="color:#16a34a;">✓ @TempData["ThongBao"]</b></section>
+            }
+
+            <section class="panel">
+                @if (!Model.DanhSachLuong.Any())
+                {
+                    <p>Chưa có bảng lương cho tháng @Model.Thang.ToString("00")/@Model.Nam.</p>
+                }
+                else
+                {
+                    @foreach (var b in Model.DanhSachLuong)
+                    {
+                        <div class="info-line">
+                            <span><b>@(b.Hlv?.NguoiDung?.HoTen ?? "HLV")</b> · Số ca: <b>@b.SoCa</b> · Thực nhận: <b>@b.ThucNhan.ToString("N0")đ</b></span>
+                            <span class="tag tag-soft">@b.TrangThai</span>
+                        </div>
+                    }
+                }
+            </section>
+        </main>
+    </div>
+</body>
+</html>

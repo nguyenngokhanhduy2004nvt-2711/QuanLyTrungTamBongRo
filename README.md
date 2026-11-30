@@ -1,18 +1,22 @@
-# WEBSITE QUẢN LÝ TRUNG TÂM BÓNG RỔ
-Đồ án thực tập tốt nghiệp xây dựng hệ thống quản lý hoạt động của trung tâm bóng rổ với 3 phân hệ người dùng: **Quản trị viên (Admin)**, **Huấn luyện viên (HLV)** và **Phụ huynh**.
-## 1. Thông tin chung
-- **Sinh viên thực hiện:** Nguyễn Ngô Khánh Duy
-- **Công nghệ sử dụng:** ASP.NET Core MVC, Entity Framework Core, SQL Server, Bootstrap 5.
-## 2. Cấu trúc thư mục dự án
-- `docs/`: Chứa tài liệu đặc tả yêu cầu, thiết kế hệ thống (ERD), bảng ma trận truy vết (`truy_vet.csv`) và báo cáo tiến độ hàng tuần.
-- `src/`: Chứa mã nguồn chính của ứng dụng ASP.NET Core MVC.
-- `tests/`: Chứa các kịch bản và kết quả kiểm thử chức năng.
-- `deploy/`: Chứa script khởi tạo cơ sở dữ liệu (`database.sql`) và hướng dẫn cài đặt.
-- `data/sample/`: Chứa dữ liệu mẫu giả lập phục vụ kiểm thử (`du_lieu_mau.sql`).
-- `evidence/`: Chứa hình ảnh, video minh chứng nghiệm thu từng chức năng.
-## 3. Các chức năng chính
-1. Đăng nhập và phân quyền theo 3 vai trò (`Admin`, `HLV`, `PhuHuynh`).
-2. Quản lý danh sách huấn luyện viên, học viên và lớp học (có giới hạn sĩ số).
-3. Xếp lịch tập và kiểm tra trùng lịch.
-4. Điểm danh học viên theo từng buổi tập.
-5. Quản lý học phí, theo dõi số buổi học còn lại và tính lương huấn luyện viên.
+# Website Quản Lý Trung Tâm Bóng Rổ (`QuanLyTrungTamBongRo`)
+
+Hệ thống quản lý vận hành trung tâm bóng rổ xây dựng trên **ASP.NET Core MVC (.NET 6.0)**, **Entity Framework Core** và **SQL Server**, gồm 3 phân hệ: **Quản trị viên (Admin)**, **Huấn luyện viên (HLV)** và **Phụ huynh**.
+
+## Công nghệ sử dụng
+- **Backend & Web Framework:** C#, ASP.NET Core MVC (.NET 6.0), Entity Framework Core
+- **Cơ sở dữ liệu:** SQL Server (LocalDB / SQL Server Express)
+- **Giao diện:** HTML5, CSS3 thiết kế riêng (`wwwroot/css/bongro.css`, `wwwroot/css/login.css`), JavaScript
+
+## Cấu trúc thư mục
+- `src/NguyenNgoKhanhDuy-DH52200571/`: Mã nguồn ứng dụng ASP.NET Core MVC (`Controllers/`, `Models/`, `Views/`, `Data/`, `Filters/`, `Migrations/`, `wwwroot/`, `Program.cs`, `appsettings.json`)
+- `docs/`: Tài liệu thiết kế & ERD (`thiet_ke.md`), bảng truy vết (`truy_vet.csv`), báo cáo tuần (`bao_cao_tuan/`)
+- `data/sample/`: Dữ liệu mẫu phục vụ kiểm thử và trình bày
+- `evidence/` & `tests/`: Minh chứng và tài liệu/kịch bản kiểm thử
+
+## Hướng dẫn chạy dự án cục bộ
+1. Mở giải pháp/dự án trong Visual Studio 2022 (hoặc dùng .NET CLI).
+2. Kiểm tra chuỗi kết nối cơ sở dữ liệu trong `appsettings.json` hoặc `appsettings.Development.json` cho khớp máy SQL Server.
+3. Khôi phục gói và cập nhật cơ sở dữ liệu (nếu chưa có database):
+   ```bash
+   dotnet restore
+   dotnet ef database update

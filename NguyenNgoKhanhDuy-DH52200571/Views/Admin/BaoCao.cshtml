@@ -1,0 +1,84 @@
+@model BaoCaoVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Báo cáo";
+    var congNoTong = Model.TongPhaiThu - Model.TongDaThu;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/admin-template.css" asp-append-version="true" />
+</head>
+<body class="dashboard-page admin-page">
+    <div class="admin-layout">
+        @await Html.PartialAsync("_AdminSidebar", "reports")
+        <main class="admin-main">
+            <header class="topbar">
+                <div><span class="eyebrow">BÁO CÁO</span><h1>Báo cáo tháng @Model.Thang/@Model.Nam</h1></div>
+                <div class="topbar-right"><a class="logout-link" asp-controller="DangNhap" asp-action="Logout">Đăng xuất</a></div>
+            </header>
+
+            <section class="panel" style="margin-bottom:16px;">
+                <form asp-action="BaoCao" method="get" style="display:flex; gap:10px; align-items:center; flex-wrap:wrap;">
+                    <label>Tháng <input type="number" name="thang" min="1" max="12" value="@Model.Thang" style="width:80px; padding:8px; border-radius:9px; border:1px solid #dce4ef;" /></label>
+                    <label>Năm <input type="number" name="nam" min="2020" max="2100" value="@Model.Nam" style="width:100px; padding:8px; border-radius:9px; border:1px solid #dce4ef;" /></label>
+                    <button type="submit" class="btn btn-primary" style="padding:8px 14px;">Xem báo cáo</button>
+                </form>
+            </section>
+
+            <section class="stat-grid">
+                <article class="stat-card"><span>Tổng thu trong tháng</span><strong>@Model.TongThuThang.ToString("N0")đ</strong><small>Hóa đơn xác nhận trong tháng</small></article>
+                <article class="stat-card"><span>Tổng phải thu</span><strong>@Model.TongPhaiThu.ToString("N0")đ</strong><small>Mọi hóa đơn đã lập</small></article>
+                <article class="stat-card"><span>Tổng đã thu</span><strong>@Model.TongDaThu.ToString("N0")đ</strong><small>Hóa đơn đã thanh toán</small></article>
+                <article class="stat-card"><span>Công nợ</span><strong>@congNoTong.ToString("N0")đ</strong><small>Phải thu trừ đã thu, tính tại thời điểm xem</small></article>
+            </section>
+
+            <section class="panel" style="margin-bottom:16px;">
+                <div class="panel-heading"><div><h2>Sĩ số theo lớp</h2><p>Học viên đã kích hoạt / sĩ số tối đa</p></div></div>
+                <div class="admin-table-wrap"><table>
+                    <thead><tr><th>Lớp</th><th>Sĩ số</th><th>Tối đa</th><th>Tỷ lệ lấp đầy</th></tr></thead>
+                    <tbody>
+                    @foreach (var l in Model.SiSoTheoLop)
+                    {
+                        <tr><td><strong>@l.TenLop</strong></td><td>@l.SiSo</td><td>@l.ToiDa</td><td>@(l.ToiDa == 0 ? "—" : Math.Round(100.0 * l.SiSo / l.ToiDa, 0) + "%")</td></tr>
+                    }
+                    </tbody>
+                </table></div>
+            </section>
+
+            <section class="panel" style="margin-bottom:16px;">
+                <div class="panel-heading"><div><h2>Chuyên cần tháng @Model.Thang/@Model.Nam</h2><p>Tỷ lệ chuyên cần = lượt có mặt / tổng lượt điểm danh</p></div></div>
+                <div class="admin-table-wrap"><table>
+                    <thead><tr><th>Lớp</th><th>Tổng lượt</th><th>Có mặt</th><th>Vắng có phép</th><th>Vắng không phép</th><th>Chuyên cần</th></tr></thead>
+                    <tbody>
+                    @foreach (var c in Model.ChuyenCan)
+                    {
+                        <tr><td><strong>@c.TenLop</strong></td><td>@c.SoLuot</td><td>@c.CoMat</td><td>@c.VangCoPhep</td><td>@c.VangKhongPhep</td><td>@(c.SoLuot == 0 ? "—" : Math.Round(100.0 * c.CoMat / c.SoLuot, 1) + "%")</td></tr>
+                    }
+                    </tbody>
+                </table></div>
+            </section>
+
+            <section class="panel">
+                <div class="panel-heading"><div><h2>Công nợ theo lớp</h2><p>Tính từ hóa đơn, không lưu sẵn</p></div></div>
+                <div class="admin-table-wrap"><table>
+                    <thead><tr><th>Lớp</th><th>Phải thu</th><th>Đã thu</th><th>Công nợ</th></tr></thead>
+                    <tbody>
+                    @foreach (var n in Model.CongNoTheoLop)
+                    {
+                        <tr><td><strong>@n.TenLop</strong></td><td>@n.PhaiThu.ToString("N0")đ</td><td>@n.DaThu.ToString("N0")đ</td><td>@((n.PhaiThu - n.DaThu).ToString("N0"))đ</td></tr>
+                    }
+                    </tbody>
+                </table></div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>

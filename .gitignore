@@ -1,0 +1,13 @@
+.vs/
+bin/
+obj/
+**/bin/
+**/obj/
+.env
+.env.*
+!.env.example
+*.user
+*.suo
+
+**/appsettings.json
+**/appsettings.Development.json

@@ -1,0 +1,580 @@
+@model AdminDashboardVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Tổng quan quản trị";
+    ViewBag.TenAdmin = Model.TenAdmin;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/bongro.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/admin-template.css" asp-append-version="true" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body.admin-page {
+            margin: 0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+            width: 100%;
+        }
+
+        .sidebar {
+            width: 250px;
+            min-width: 250px;
+            max-width: 250px;
+            flex-shrink: 0;
+        }
+
+        .sidebar-nav {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            width: 100%;
+            min-height: 44px;
+            padding: 10px 14px;
+            box-sizing: border-box;
+        }
+
+        .nav-item-left {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            min-width: 0;
+        }
+
+        .nav-icon {
+            width: 20px !important;
+            height: 20px !important;
+            min-width: 20px;
+            max-width: 20px;
+            flex-shrink: 0;
+            display: block;
+        }
+
+        .nav-item-left span {
+            font-size: 13px;
+            white-space: nowrap;
+        }
+
+        .admin-main {
+            flex: 1;
+            min-width: 0;
+            padding: 28px 32px;
+        }
+
+        .topbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-bottom: 28px;
+        }
+
+            .topbar h1 {
+                margin: 5px 0 0;
+                font-size: 27px;
+                font-weight: 800;
+            }
+
+        .topbar-right {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            width: 230px;
+            max-width: 100%;
+            height: 40px;
+            padding: 0 13px;
+            border-radius: 8px;
+            font-size: 13px;
+        }
+
+        .avatar {
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        .top-user {
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .logout-link {
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .stat-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 22px;
+        }
+
+        .stat-card {
+            min-width: 0;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+            .stat-card > span {
+                display: block;
+                font-size: 13px;
+            }
+
+            .stat-card strong {
+                display: block;
+                margin: 10px 0 5px;
+                font-size: 28px;
+                line-height: 1.2;
+            }
+
+            .stat-card small {
+                font-size: 11px;
+            }
+
+        .admin-content-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.7fr) minmax(280px, 1fr);
+            gap: 18px;
+            margin-bottom: 22px;
+        }
+
+        .panel {
+            min-width: 0;
+            padding: 20px;
+            border-radius: 12px;
+        }
+
+        .panel-heading {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+            .panel-heading h2 {
+                margin: 0 0 5px;
+                font-size: 16px;
+                font-weight: 800;
+            }
+
+            .panel-heading p {
+                margin: 0;
+                font-size: 11px;
+            }
+
+        .chart {
+            display: flex;
+            height: 230px;
+            gap: 12px;
+        }
+
+        .chart-y {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-bottom: 24px;
+            font-size: 10px;
+        }
+
+        .chart-area {
+            position: relative;
+            flex: 1;
+            min-width: 0;
+        }
+
+        .chart-gridlines {
+            position: absolute;
+            inset: 0 0 24px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+            .chart-gridlines i {
+                display: block;
+                width: 100%;
+                border-top: 1px dashed rgba(120, 130, 145, .25);
+            }
+
+        .bars {
+            position: absolute;
+            inset: 0;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 10px;
+            padding: 0 8px;
+        }
+
+        .bar-group {
+            display: flex;
+            align-items: center;
+            flex-direction: column;
+            justify-content: flex-end;
+            height: 100%;
+            flex: 1;
+            min-width: 0;
+            gap: 7px;
+        }
+
+            .bar-group b {
+                display: block;
+                width: min(34px, 75%);
+                min-height: 3px;
+                border-radius: 5px 5px 0 0;
+                background: #c84b14;
+            }
+
+                .bar-group b.bar-current {
+                    background: #f28b32;
+                }
+
+            .bar-group small {
+                font-size: 10px;
+                white-space: nowrap;
+            }
+
+        .pending-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(120, 130, 145, .16);
+        }
+
+            .pending-row:last-child {
+                border-bottom: 0;
+            }
+
+            .pending-row b,
+            .pending-row small {
+                display: block;
+            }
+
+            .pending-row b {
+                font-size: 12px;
+            }
+
+            .pending-row small {
+                margin-top: 4px;
+                font-size: 10px;
+            }
+
+        .count {
+            min-width: 34px;
+            padding: 6px 8px;
+            border-radius: 7px;
+            text-align: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 13px 0;
+            border-bottom: 1px solid rgba(120, 130, 145, .16);
+        }
+
+            .activity-item:last-child {
+                border-bottom: 0;
+            }
+
+            .activity-item > span:nth-child(2) {
+                flex: 1;
+                min-width: 0;
+            }
+
+            .activity-item b,
+            .activity-item small {
+                display: block;
+            }
+
+            .activity-item b {
+                font-size: 12px;
+            }
+
+            .activity-item small {
+                margin-top: 4px;
+                font-size: 10px;
+            }
+
+            .activity-item time {
+                font-size: 10px;
+                white-space: nowrap;
+            }
+
+        .activity-dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+
+        @@media (max-width: 1100px) {
+            .stat-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .admin-content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 700px) {
+            .sidebar {
+                width: 210px;
+                min-width: 210px;
+                max-width: 210px;
+            }
+
+            .admin-main {
+                padding: 18px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+            }
+
+            .topbar-right {
+                width: 100%;
+            }
+
+            .search-input {
+                width: 100%;
+            }
+
+            .stat-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 14px;
+            }
+
+                .stat-card strong {
+                    font-size: 23px;
+                }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page admin-page">
+    <div class="admin-layout">
+        @await Html.PartialAsync("_AdminSidebar", "overview")
+
+        <main class="admin-main">
+            <header class="topbar">
+                <div>
+                    <p class="date-kicker">@Model.NgayHienTaiText</p>
+                    <h1>Tổng quan</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <form asp-controller="Admin" asp-action="Index" method="get" style="display:inline;">
+                        <input class="search-input" type="search" name="q"
+                               value="@Context.Request.Query["q"]"
+                               placeholder="Tìm học viên, lớp học..." />
+                    </form>
+
+                    <span class="avatar">AD</span>
+                    <span class="top-user">@Model.TenAdmin</span>
+                    <a class="logout-link" asp-controller="DangNhap" asp-action="Logout">Đăng xuất</a>
+                </div>
+            </header>
+
+            <section class="stat-grid">
+                <article class="stat-card">
+                    <span>Học viên</span>
+                    <strong>@Model.TongHocVien</strong>
+                    <small class="positive">Tổng học viên hệ thống</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Huấn luyện viên</span>
+                    <strong>@Model.TongHlv</strong>
+                    <small>Đang hoạt động</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Lớp đang mở</span>
+                    <strong>@Model.SoLopDangMo</strong>
+                    <small>Trong tuần này</small>
+                </article>
+
+                <article class="stat-card">
+                    <span>Sân tập</span>
+                    <strong>@Model.SoSanTap</strong>
+                    <small>Đang mở sử dụng</small>
+                </article>
+            </section>
+
+            <section class="admin-content-grid">
+                <article class="panel revenue-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Doanh thu theo tháng</h2>
+                            <p>Thống kê hóa đơn đã xác nhận trong 6 tháng gần nhất</p>
+                        </div>
+                        <span class="tag tag-soft">Năm @DateTime.Today.Year</span>
+                    </div>
+
+                    <div class="chart">
+                        <div class="chart-y">
+                            <span>Cao</span>
+                            <span></span>
+                            <span>Trung bình</span>
+                            <span></span>
+                            <span>0</span>
+                        </div>
+
+                        <div class="chart-area">
+                            <div class="chart-gridlines">
+                                <i></i><i></i><i></i><i></i><i></i>
+                            </div>
+
+                            <div class="bars">
+                                @foreach (var cot in Model.DoanhThu6Thang)
+                                {
+                                    <div class="bar-group">
+                                        <b class="@(cot.LaThangHienTai ? "bar-current" : "")"
+                                           style="height:@cot.PhanTramChieuCao%"
+                                           title="@cot.DoanhThu.ToString("N0")đ"></b>
+                                        <small>@cot.NhanThang</small>
+                                    </div>
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="panel pending-panel">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>Việc chờ xử lý</h2>
+                            <p>Các công việc cần bạn chú ý</p>
+                        </div>
+                    </div>
+
+                    <a class="pending-row" asp-controller="Admin" asp-action="LopHoc"
+                       style="text-decoration:none;color:inherit;">
+                        <span>
+                            <b>Đăng ký lớp</b>
+                            <small>Chờ xét duyệt</small>
+                        </span>
+                        <span class="count">@Model.ChoDuyetDangKy.ToString("00")</span>
+                    </a>
+
+                    <a class="pending-row" asp-controller="Admin" asp-action="HocPhi"
+                       style="text-decoration:none;color:inherit;">
+                        <span>
+                            <b>Hóa đơn học phí</b>
+                            <small>Chờ xác nhận</small>
+                        </span>
+                        <span class="count">@Model.ChoXacNhanHoaDon.ToString("00")</span>
+                    </a>
+
+                    <a class="pending-row" asp-controller="Admin" asp-action="GopY"
+                       style="text-decoration:none;color:inherit;">
+                        <span>
+                            <b>Góp ý mới</b>
+                            <small>Chưa phản hồi</small>
+                        </span>
+                        <span class="count">@Model.GopYChuaDoc.ToString("00")</span>
+                    </a>
+
+                    <a class="pending-row" asp-controller="Admin" asp-action="BangLuong"
+                       style="text-decoration:none;color:inherit;">
+                        <span>
+                            <b>Bảng lương tháng @DateTime.Today.Month</b>
+                            <small>Chưa tạo bản nháp</small>
+                        </span>
+                        <span class="count">@Model.BangLuongThangChuaNhap.ToString("00")</span>
+                    </a>
+                </article>
+            </section>
+
+            <section class="panel activity-panel">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Hoạt động gần đây</h2>
+                        <p>Tổng hợp hoạt động mới nhất của trung tâm</p>
+                    </div>
+                    <a asp-controller="Admin" asp-action="LichSan">Xem lịch ca</a>
+                </div>
+
+                <div class="activity-list">
+                    @if (!Model.HoatDongGanDay.Any())
+                    {
+                        <div class="activity-item">
+                            <span class="activity-dot blue"></span>
+                            <span>
+                                <b>Chưa có hoạt động gần đây</b>
+                                <small>Dữ liệu sẽ cập nhật khi có đăng ký hoặc thanh toán mới</small>
+                            </span>
+                            <time>—</time>
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var hd in Model.HoatDongGanDay)
+                        {
+                            <div class="activity-item">
+                                <span class="activity-dot @hd.MauCham"></span>
+                                <span>
+                                    <b>@hd.TieuDe</b>
+                                    <small>@hd.MoTa</small>
+                                </span>
+                                <time>@hd.ThoiGianText</time>
+                            </div>
+                        }
+                    }
+                </div>
+            </section>
+        </main>
+    </div>
+</body>
+</html>
+```

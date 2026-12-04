@@ -1,0 +1,444 @@
+@model NguyenNgoKhanhDuy_DH52200571.Models.AdminHocVienVM
+@using System.Collections.Generic
+@using System.Linq
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Danh sách học viên";
+
+    IEnumerable<dynamic> dsHocThu =
+        ViewBag.DanhSachHocThu as IEnumerable<dynamic>
+        ?? Enumerable.Empty<dynamic>();
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/bongro.css" />
+    <link rel="stylesheet"
+          href="~/admin-template.css"
+          asp-append-version="true" />
+
+    <style>
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+            flex-wrap: wrap;
+        }
+
+            .page-header h1 {
+                margin: 0 0 6px;
+                font-size: 25px;
+                color: #0d1526;
+            }
+
+            .page-header p {
+                margin: 0;
+                color: #777;
+                font-size: 14px;
+            }
+
+        .student-stats {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+        }
+
+            .stat-card span {
+                display: block;
+                color: #777;
+                font-size: 14px;
+                margin-bottom: 8px;
+            }
+
+            .stat-card strong {
+                font-size: 28px;
+                color: #c84b14;
+            }
+
+        .content-panel {
+            background: #fff;
+            border: 1px solid #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 24px;
+        }
+
+        .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 18px;
+        }
+
+            .panel-heading h2 {
+                font-size: 18px;
+                color: #0d1526;
+                margin: 0;
+            }
+
+        .search-box {
+            width: 280px;
+            max-width: 100%;
+        }
+
+            .search-box input {
+                width: 100%;
+                padding: 10px 14px;
+                border: 1px solid #ddd;
+                border-radius: 8px;
+                outline: none;
+                font-size: 14px;
+            }
+
+                .search-box input:focus {
+                    border-color: #c84b14;
+                }
+
+        .table-responsive {
+            width: 100%;
+            overflow-x: auto;
+        }
+
+        .admin-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+
+            .admin-table th,
+            .admin-table td {
+                padding: 13px 12px;
+                border-bottom: 1px solid #eee;
+                text-align: left;
+                font-size: 14px;
+            }
+
+            .admin-table th {
+                background: #f8f9fb;
+                color: #555;
+                font-weight: 600;
+            }
+
+            .admin-table td {
+                color: #333;
+            }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 12px;
+            background: #fff5eb;
+            color: #c84b14;
+        }
+
+        .status-success {
+            background: #e8f7ed;
+            color: #218344;
+        }
+
+        .btn-confirm {
+            border: none;
+            background: #c84b14;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 7px;
+            cursor: pointer;
+            font-size: 13px;
+        }
+
+            .btn-confirm:hover {
+                background: #b5410e;
+            }
+
+        .empty-message {
+            text-align: center;
+            padding: 24px;
+            color: #888;
+        }
+
+        @@media (max-width: 768px) {
+            .student-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .content-panel {
+                padding: 14px;
+            }
+
+            .search-box {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page admin-page">
+
+   <div class="admin-layout">
+
+    @await Html.PartialAsync("_AdminSidebar", "students")
+
+    <main class="admin-main">
+
+        @await Html.PartialAsync("_FormHocVien", Model)
+
+        <!-- Tiêu đề trang -->
+        <div class="page-header">
+
+            <!-- Tiêu đề trang -->
+            <div class="page-header">
+                <div>
+                    <h1>Quản lý học viên</h1>
+                    <p>Quản lý thông tin và tình trạng xác nhận của học viên</p>
+                </div>
+            </div>
+
+            <!-- Thống kê -->
+            <div class="student-stats">
+
+                <div class="stat-card">
+                    <span>Tổng số học viên</span>
+                    <strong>@(Model.DanhSach?.Count ?? 0)</strong>
+                </div>
+
+                <div class="stat-card">
+                    <span>Đăng ký học thử</span>
+                    <strong>@dsHocThu.Count()</strong>
+                </div>
+
+            </div>
+
+            <!-- Danh sách đăng ký học thử -->
+            <section class="content-panel">
+
+                <div class="panel-heading">
+                    <h2>Danh sách đăng ký học thử</h2>
+                </div>
+
+                <div class="table-responsive">
+                    <table class="admin-table">
+                        <thead>
+                            <tr>
+                                <th>Mã đăng ký</th>
+                                <th>Lớp học</th>
+                                <th>Ngày gửi</th>
+                                <th>Trạng thái</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @if (dsHocThu.Any())
+                            {
+                                foreach (var dk in dsHocThu)
+                                {
+                                    <tr>
+                                        <td>@dk.Id</td>
+                                        <td>@(dk.LopHoc?.Ten ?? "Chưa có lớp")</td>
+                                        <td>
+                                            @dk.NgayGui.ToString("dd/MM/yyyy HH:mm")
+                                        </td>
+                                        <td>
+                                            <span class="status-badge">
+                                                @dk.TrangThai
+                                            </span>
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="4" class="empty-message">
+                                        Chưa có đăng ký học thử nào.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+
+            </section>
+
+            <!-- Danh sách học viên -->
+            <section class="content-panel">
+
+                <div class="panel-heading">
+                    <h2>Danh sách học viên</h2>
+
+                    <div class="search-box">
+                        <input type="text"
+                               id="searchHocVien"
+                               placeholder="Tìm theo tên, phụ huynh, số điện thoại..." />
+                    </div>
+                </div>
+
+                <div class="table-responsive">
+
+                    <table class="admin-table" id="hocVienTable">
+
+                        <thead>
+                            <tr>
+                                <th>Mã học viên</th>
+                                <th>Họ và tên</th>
+                                <th>Ngày sinh</th>
+                                <th>Phụ huynh</th>
+                                <th>Số điện thoại</th>
+                                <th>Xác nhận phụ huynh</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+                            @if (Model.DanhSach != null && Model.DanhSach.Any())
+                            {
+                                foreach (var hv in Model.DanhSach)
+                                {
+                                    <tr>
+                                        <td>@hv.Id</td>
+
+                                        <td>@hv.HoTen</td>
+
+                                        <td>
+                                            @(hv.NgaySinh.ToString("dd/MM/yyyy"))
+                                        </td>
+
+                                        <td>
+                                            @(hv.PhuHuynh?.NguoiDung?.HoTen ?? "—")
+                                        </td>
+
+                                        <td>
+                                            @(hv.PhuHuynh?.NguoiDung?.SoDienThoai
+                                                                                ?? hv.SoDienThoai
+                                                                                ?? "—")
+                                </td>
+
+                                        <td>
+                                    @if (hv.NgayDongYPhuHuynh.HasValue)
+                                            {
+                                                <span class="status-badge status-success">
+                                                    Đã xác nhận
+                                                </span>
+                                            }
+                                            else
+                                            {
+                                                <span class="status-badge">
+                                                    Chưa xác nhận
+                                                </span>
+                                            }
+                                        </td>
+
+                                        <td>
+                                            @if (!hv.NgayDongYPhuHuynh.HasValue)
+                                            {
+                                                <form asp-action="GhiNhanDongY"
+                                                      method="post"
+                                                      onsubmit="return confirm('Bạn có chắc muốn ghi nhận xác nhận của phụ huynh?');">
+
+                                                    <input type="hidden"
+                                                           name="id"
+                                                           value="@hv.Id" />
+
+                                                    <button type="submit"
+                                                            class="btn-confirm">
+                                                        Ghi nhận
+                                                    </button>
+                                                </form>
+                                            }
+                                            else
+                                            {
+                                                <span style="color:#218344;">
+                                                    Hoàn tất
+                                                </span>
+                                            }
+                                        </td>
+                                    </tr>
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="7" class="empty-message">
+                                        Chưa có học viên nào.
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+                <p id="noSearchResult"
+                   class="empty-message"
+                   style="display:none;">
+                    Không tìm thấy học viên phù hợp.
+                </p>
+
+            </section>
+
+        </main>
+    </div>
+
+    <!-- Tìm kiếm học viên -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const searchInput = document.getElementById("searchHocVien");
+            const table = document.getElementById("hocVienTable");
+            const noResult = document.getElementById("noSearchResult");
+
+            if (!searchInput || !table) return;
+
+            searchInput.addEventListener("input", function () {
+
+                const keyword = this.value
+                    .toLowerCase()
+                    .trim();
+
+                const rows = table.querySelectorAll("tbody tr");
+                let found = 0;
+
+                rows.forEach(function (row) {
+
+                    const content = row.innerText.toLowerCase();
+
+                    if (content.includes(keyword)) {
+                        row.style.display = "";
+                        found++;
+                    } else {
+                        row.style.display = "none";
+                    }
+
+                });
+
+                if (noResult) {
+                    noResult.style.display =
+                        found === 0 && keyword !== "" ? "block" : "none";
+                }
+
+            });
+
+        });
+    </script>
+
+</body>
+</html>

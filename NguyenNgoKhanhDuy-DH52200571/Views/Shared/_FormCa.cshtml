@@ -1,0 +1,67 @@
+@using NguyenNgoKhanhDuy_DH52200571.Models.Entities
+@model AdminLichSanVM
+@if (TempData["ThongBao"] != null)
+{
+    <section class="panel" style="margin-bottom:14px;"><b style="color:#16a34a;">✓ @TempData["ThongBao"]</b></section>
+}
+@if (TempData["Loi"] != null)
+{
+    <section class="panel" style="margin-bottom:14px;"><b style="color:#dc2626;">! @TempData["Loi"]</b></section>
+}
+
+<section class="panel" style="margin-bottom:16px;">
+    <div class="panel-heading"><div><h2>Xếp ca học mới</h2><p>Bị từ chối nếu trùng giờ cùng sân hoặc cùng huấn luyện viên</p></div></div>
+    <form asp-action="TaoCaHoc" method="post" style="display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); align-items:end;">
+        <label>Lớp
+            <select name="LopHocId" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Chọn lớp --</option>
+                @foreach (var lh in Model.DanhSachLop) { <option value="@lh.Id">@lh.Ten</option> }
+            </select>
+        </label>
+        <label>Sân
+            <select name="SanId" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Chọn sân --</option>
+                @foreach (var sn in Model.DanhSachSan) { <option value="@sn.Id">@sn.Ten</option> }
+            </select>
+        </label>
+        <label>Huấn luyện viên
+            <select name="HlvId" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Chọn HLV --</option>
+                @foreach (var h in Model.DanhSachHlv) { <option value="@h.Id">@h.NguoiDung.HoTen</option> }
+            </select>
+        </label>
+        <label>Trợ giảng (nếu có)
+            <select name="TroGiangId" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Không có --</option>
+                @foreach (var h in Model.DanhSachHlv) { <option value="@h.Id">@h.NguoiDung.HoTen</option> }
+            </select>
+        </label>
+        <label>Bắt đầu<input type="datetime-local" name="GioBatDau" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Kết thúc<input type="datetime-local" name="GioKetThuc" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Loại ca
+            <select name="Loai" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="@LoaiCa.Thuong">Ca thường</option>
+                <option value="@LoaiCa.Bu">Ca bù</option>
+                <option value="@LoaiCa.DayThay">Dạy thay</option>
+            </select>
+        </label>
+        <button type="submit" class="btn btn-primary" style="padding:10px 14px;">Xếp ca</button>
+    </form>
+</section>
+
+<section class="panel" style="margin-bottom:16px;">
+    <div class="panel-heading"><div><h2>Hủy ca học</h2></div></div>
+    <form asp-action="HuyCaHoc" method="post" style="display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); align-items:end;">
+        <label>Ca học
+            <select name="id" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Chọn ca --</option>
+                @foreach (var ca in Model.DanhSachCa.Where(c => c.TrangThai != TrangThaiCa.DaHuy))
+                {
+                    <option value="@ca.Id">@ca.GioBatDau.ToString("dd/MM HH:mm") · @(ca.LopHoc?.Ten ?? "")</option>
+                }
+            </select>
+        </label>
+        <label>Lý do<input type="text" name="lyDoHuy" maxlength="300" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <button type="submit" class="btn btn-primary" style="padding:10px 14px;">Hủy ca</button>
+    </form>
+</section>

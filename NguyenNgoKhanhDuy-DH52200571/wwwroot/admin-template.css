@@ -1,0 +1,784 @@
+:root {
+    --navy: #0d1526;
+    --navy-hover: rgba(255,255,255,.06);
+    --orange: #c84b14;
+    --orange-hover: #b5410e;
+    --orange-soft: #fff5eb;
+    --apricot: #fdba74;
+    --bg: #f6f7f9;
+    --surface: #ffffff;
+    --border: #e5e7eb;
+    --border-soft: #f1f5f9;
+    --text: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    --green: #16a34a;
+    --green-soft: #ecfdf5;
+}
+
+/* ==================== RESET TRONG ADMIN ==================== */
+
+.admin-page,
+.admin-page * {
+    box-sizing: border-box;
+}
+
+.admin-page {
+    min-height: 100vh;
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Plus Jakarta Sans", Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+    .admin-page img {
+        max-width: 100%;
+    }
+
+    .admin-page a {
+        text-decoration: none;
+    }
+
+    /* ==================== KHUNG TONG ==================== */
+
+    .admin-page .admin-layout {
+        display: grid;
+        grid-template-columns: 238px minmax(0, 1fr);
+        width: 100%;
+        min-height: 100vh;
+        align-items: start;
+    }
+
+    .admin-page .admin-main {
+        min-width: 0;
+        width: 100%;
+        min-height: 100vh;
+        background: var(--bg);
+    }
+
+    /* ==================== SIDEBAR ==================== */
+
+    .admin-page .sidebar {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        display: flex;
+        flex-direction: column;
+        width: 238px;
+        height: 100vh;
+        min-height: 100vh;
+        padding: 20px 13px 15px;
+        overflow-x: hidden;
+        overflow-y: auto;
+        background: var(--navy);
+        color: #ffffff;
+    }
+
+    .admin-page .sidebar-brand {
+        flex: 0 0 auto;
+        padding: 0 8px 22px;
+    }
+
+    .admin-page .brand-link {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        min-width: 0;
+        color: #ffffff;
+    }
+
+    .admin-page .sidebar .brand-link > svg {
+        display: block !important;
+        width: 36px !important;
+        height: 36px !important;
+        min-width: 36px !important;
+        max-width: 36px !important;
+        min-height: 36px !important;
+        max-height: 36px !important;
+        flex: 0 0 36px !important;
+    }
+
+    .admin-page .brand-text {
+        color: #ffffff;
+        font-size: 12px;
+        font-weight: 800;
+        line-height: 1.45;
+        letter-spacing: .6px;
+    }
+
+    .admin-page .sidebar-section-label {
+        flex: 0 0 auto;
+        padding: 7px 10px 9px;
+        color: #8792a5;
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.4;
+        letter-spacing: 1.1px;
+    }
+
+    /* Danh sach menu */
+    .admin-page .sidebar-nav {
+        display: flex;
+        flex: 0 0 auto;
+        flex-direction: column;
+        width: 100%;
+        gap: 4px;
+    }
+
+    .admin-page .sidebar .nav-item {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        height: 42px;
+        min-height: 42px;
+        max-height: 42px;
+        padding: 0 10px;
+        overflow: hidden;
+        border-radius: 7px;
+        color: #cbd5e1;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.3;
+        white-space: nowrap;
+        transition: background .18s ease, color .18s ease;
+    }
+
+        .admin-page .sidebar .nav-item:hover {
+            color: #ffffff;
+            background: var(--navy-hover);
+        }
+
+        .admin-page .sidebar .nav-item.is-active {
+            color: #ffffff;
+            background: var(--orange);
+        }
+
+    .admin-page .sidebar .nav-item-left {
+        display: flex;
+        align-items: center;
+        width: 100%;
+        min-width: 0;
+        gap: 10px;
+    }
+
+    /* SVG icon: khoa ca SVG truc tiep va SVG long ben trong */
+    .admin-page .sidebar svg.nav-icon,
+    .admin-page .sidebar .nav-icon,
+    .admin-page .sidebar .nav-item svg {
+        display: block !important;
+        width: 18px !important;
+        height: 18px !important;
+        min-width: 18px !important;
+        max-width: 18px !important;
+        min-height: 18px !important;
+        max-height: 18px !important;
+        flex: 0 0 18px !important;
+        overflow: visible;
+        box-sizing: border-box;
+    }
+
+    .admin-page .sidebar .nav-item-left > span:not(.nav-icon) {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        color: inherit;
+        font-size: 12px;
+        line-height: 1.4;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    /* Chan CSS SVG toan cuc tac dong vao icon menu */
+    .admin-page .sidebar .nav-item svg[viewBox] {
+        width: 18px !important;
+        height: 18px !important;
+    }
+
+    /* Chan icon/logo bi keo gian boi quy tac width:100% */
+    .admin-page .sidebar svg {
+        max-width: 100%;
+    }
+
+    /* Chan chan trang */
+    .admin-page .sidebar-footer {
+        display: flex;
+        flex: 0 0 auto;
+        align-items: center;
+        gap: 9px;
+        min-width: 0;
+        margin-top: auto;
+        padding: 15px 7px 3px;
+        border-top: 1px solid rgba(255,255,255,.10);
+    }
+
+    .admin-page .avatar-circle {
+        display: flex;
+        flex: 0 0 34px;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: #f6a66e;
+        color: #54220d;
+        font-size: 11px;
+        font-weight: 800;
+    }
+
+    .admin-page .sidebar-user-name {
+        max-width: 145px;
+        overflow: hidden;
+        color: #ffffff;
+        font-size: 11px;
+        font-weight: 700;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+    }
+
+    .admin-page .sidebar-user-role {
+        margin-top: 2px;
+        color: #94a3b8;
+        font-size: 10px;
+    }
+
+    /* ==================== TOPBAR ==================== */
+
+    .admin-page .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        width: 100%;
+        min-height: 66px;
+        padding: 0 28px;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+    }
+
+        .admin-page .topbar form {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 0;
+            margin: 0;
+        }
+
+    .admin-page .search-input {
+        width: min(300px, 35vw);
+        height: 36px;
+        min-height: 36px;
+        padding: 0 12px;
+        border: 1px solid var(--border);
+        border-radius: 7px;
+        outline: none;
+        background: #ffffff;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 12px;
+    }
+
+        .admin-page .search-input:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(200,75,20,.08);
+        }
+
+    /* ==================== NOI DUNG TRANG ==================== */
+
+    .admin-page .admin-content {
+        width: 100%;
+        max-width: 1600px;
+        margin: 0 auto;
+        padding: 25px 28px 32px;
+    }
+
+    .admin-page .page-heading {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        margin: 0 0 20px;
+    }
+
+    .admin-page .page-title {
+        margin: 0;
+        color: var(--text);
+        font-size: 22px;
+        font-weight: 800;
+        line-height: 1.35;
+        letter-spacing: -.4px;
+    }
+
+    .admin-page .page-description {
+        margin: 5px 0 0;
+        color: var(--text-muted);
+        font-size: 12px;
+        line-height: 1.6;
+    }
+
+    /* ==================== THE THONG KE ==================== */
+
+    .admin-page .stat-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+        margin-bottom: 20px;
+    }
+
+    .admin-page .stat-card {
+        min-width: 0;
+        padding: 16px 17px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+    }
+
+        .admin-page .stat-card h3,
+        .admin-page .stat-card p {
+            margin: 0;
+        }
+
+        .admin-page .stat-card h3 {
+            color: var(--text-muted);
+            font-size: 11px;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+
+        .admin-page .stat-card p {
+            margin-top: 9px;
+            color: var(--text);
+            font-size: 23px;
+            font-weight: 800;
+            line-height: 1.3;
+        }
+
+    /* ==================== PANEL / KHU VUC NOI DUNG ==================== */
+
+    .admin-page .admin-content-grid {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) minmax(250px, .8fr);
+        gap: 16px;
+        align-items: start;
+    }
+
+    .admin-page .panel {
+        min-width: 0;
+        padding: 18px;
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        background: var(--surface);
+    }
+
+        .admin-page .panel h2,
+        .admin-page .panel h3 {
+            margin: 0 0 14px;
+            color: var(--text);
+            font-size: 14px;
+            font-weight: 800;
+            line-height: 1.5;
+        }
+
+    /* ==================== BANG DU LIEU ==================== */
+
+    .admin-page .table-wrap {
+        width: 100%;
+        max-width: 100%;
+        overflow-x: auto;
+        border: 1px solid var(--border);
+        border-radius: 9px;
+        background: #ffffff;
+    }
+
+    .admin-page table {
+        width: 100%;
+        border-collapse: collapse;
+        background: #ffffff;
+    }
+
+    .admin-page thead th {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--border);
+        background: #f8fafc;
+        color: var(--text-muted);
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.5;
+        text-align: left;
+        white-space: nowrap;
+    }
+
+    .admin-page tbody td {
+        padding: 11px 12px;
+        border-bottom: 1px solid var(--border-soft);
+        color: var(--text-secondary);
+        font-size: 11px;
+        line-height: 1.5;
+        vertical-align: middle;
+    }
+
+    .admin-page tbody tr:last-child td {
+        border-bottom: 0;
+    }
+
+    .admin-page tbody tr:hover {
+        background: #fcfcfd;
+    }
+
+    /* ==================== BUTTON ==================== */
+
+    .admin-page button,
+    .admin-page .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-width: 0;
+        min-height: 32px;
+        padding: 0 11px;
+        border: 1px solid transparent;
+        border-radius: 6px;
+        cursor: pointer;
+        font-family: inherit;
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.3;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: background .18s ease, border-color .18s ease;
+    }
+
+        .admin-page button[type="submit"],
+        .admin-page .btn-primary {
+            background: var(--orange);
+            color: #ffffff;
+        }
+
+            .admin-page button[type="submit"]:hover,
+            .admin-page .btn-primary:hover {
+                background: var(--orange-hover);
+            }
+
+    .admin-page .btn-secondary {
+        border-color: var(--border);
+        background: #ffffff;
+        color: var(--text-secondary);
+    }
+
+    .admin-page td .btn,
+    .admin-page td button {
+        min-height: 29px;
+        padding: 0 9px;
+        font-size: 10px;
+    }
+
+    /* ==================== FORM ==================== */
+
+    .admin-page input:not([type="hidden"]),
+    .admin-page select,
+    .admin-page textarea {
+        display: block;
+        max-width: 100%;
+        min-height: 36px;
+        padding: 8px 10px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        outline: none;
+        background: #ffffff;
+        color: var(--text);
+        font-family: inherit;
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+        .admin-page input:focus,
+        .admin-page select:focus,
+        .admin-page textarea:focus {
+            border-color: var(--orange);
+            box-shadow: 0 0 0 3px rgba(200,75,20,.08);
+        }
+
+    .admin-page textarea {
+        min-height: 95px;
+        resize: vertical;
+    }
+
+    .admin-page label {
+        display: block;
+        margin-bottom: 6px;
+        color: var(--text-secondary);
+        font-size: 11px;
+        font-weight: 700;
+        line-height: 1.4;
+    }
+
+    .admin-page form .form-group {
+        margin-bottom: 13px;
+    }
+
+    .admin-page .form-group input:not([type="checkbox"]):not([type="radio"]):not([type="hidden"]),
+    .admin-page .form-group select,
+    .admin-page .form-group textarea {
+        width: 100%;
+    }
+
+    /* Khong lam checkbox/radio bi keo rong */
+    .admin-page input[type="checkbox"],
+    .admin-page input[type="radio"] {
+        display: inline-block;
+        width: auto;
+        min-height: 0;
+        padding: 0;
+        accent-color: var(--orange);
+    }
+
+    /* ==================== ALERT / STATUS ==================== */
+
+    .admin-page .alert,
+    .admin-page .alert-success,
+    .admin-page .alert-danger {
+        margin: 0 0 14px;
+        padding: 11px 13px;
+        border-radius: 7px;
+        font-size: 11px;
+        line-height: 1.55;
+    }
+
+    .admin-page .alert-success {
+        border: 1px solid #bbf7d0;
+        background: var(--green-soft);
+        color: #166534;
+    }
+
+    .admin-page .alert-danger {
+        border: 1px solid #fecaca;
+        background: #fef2f2;
+        color: #991b1b;
+    }
+
+    .admin-page .status-badge {
+        display: inline-flex;
+        align-items: center;
+        padding: 4px 8px;
+        border-radius: 20px;
+        background: #f1f5f9;
+        color: var(--text-secondary);
+        font-size: 10px;
+        font-weight: 700;
+        line-height: 1.4;
+        white-space: nowrap;
+    }
+
+        .admin-page .status-badge.success {
+            background: var(--green-soft);
+            color: #15803d;
+        }
+
+        .admin-page .status-badge.warning {
+            background: var(--orange-soft);
+            color: var(--orange);
+        }
+
+    /* ==================== CAC NHOM LOC / ACTION ==================== */
+
+    .admin-page .filter-group,
+    .admin-page .page-actions {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .admin-page .filter-group {
+        margin-bottom: 15px;
+    }
+
+    .admin-page .page-actions {
+        justify-content: flex-end;
+    }
+
+    .admin-page .filter-group .search-input {
+        width: min(300px, 100%);
+    }
+
+/* ==================== RESPONSIVE ==================== */
+
+@media (max-width: 1100px) {
+    .admin-page .admin-content {
+        padding: 22px 20px 28px;
+    }
+
+    .admin-page .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .admin-page .admin-content-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 760px) {
+    .admin-page .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+        min-height: 0;
+        max-height: none;
+    }
+
+    .admin-page .sidebar-footer {
+        margin-top: 18px;
+    }
+
+    .admin-page .topbar {
+        min-height: 58px;
+        padding: 0 15px;
+    }
+
+    .admin-page .admin-content {
+        padding: 18px 14px 24px;
+    }
+
+    .admin-page .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .admin-page .page-title {
+        font-size: 19px;
+    }
+
+    .admin-page .stat-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+    }
+
+    .admin-page .stat-card {
+        padding: 13px;
+    }
+
+        .admin-page .stat-card p {
+            font-size: 20px;
+        }
+
+    .admin-page .panel {
+        padding: 14px;
+    }
+
+    .admin-page .filter-group {
+        align-items: stretch;
+        flex-direction: column;
+    }
+
+        .admin-page .filter-group .search-input,
+        .admin-page .search-input {
+            width: 100%;
+        }
+}
+
+@media (max-width: 420px) {
+    .admin-page .stat-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-page .admin-content {
+        padding-right: 11px;
+        padding-left: 11px;
+    }
+}
+
+
+/* =========================================
+   ADMIN - DONG BO SIDEBAR
+   ========================================= */
+
+.admin-page .admin-layout {
+    display: grid !important;
+    grid-template-columns: 238px minmax(0, 1fr) !important;
+    width: 100%;
+    min-height: 100vh;
+}
+
+.admin-page .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    width: 238px !important;
+    min-width: 238px !important;
+    max-width: 238px !important;
+    height: 100vh;
+    min-height: 100vh;
+    padding: 20px 13px 15px;
+    overflow-x: hidden;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+.admin-page .sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    gap: 4px;
+}
+
+.admin-page .sidebar .nav-item {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    height: 42px !important;
+    min-height: 42px !important;
+    max-height: 42px !important;
+    padding: 0 10px !important;
+    box-sizing: border-box;
+}
+
+.admin-page .sidebar .nav-item-left {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-width: 0;
+    gap: 10px;
+}
+
+.admin-page .sidebar .nav-item svg,
+.admin-page .sidebar .nav-icon {
+    display: block !important;
+    width: 18px !important;
+    height: 18px !important;
+    min-width: 18px !important;
+    min-height: 18px !important;
+    max-width: 18px !important;
+    max-height: 18px !important;
+    flex: 0 0 18px !important;
+}
+
+.admin-page .sidebar .nav-item-left > span:not(.nav-icon) {
+    font-size: 12px !important;
+    line-height: 1.4;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Responsive */
+@media (max-width: 760px) {
+    .admin-page .admin-layout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .admin-page .sidebar {
+        position: relative;
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: 100% !important;
+        height: auto;
+        min-height: 0;
+    }
+}
+

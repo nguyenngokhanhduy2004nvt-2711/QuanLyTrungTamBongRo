@@ -1,0 +1,451 @@
+﻿
+@using System.Globalization
+@model HlvTrangChuVM
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Khu vực huấn luyện viên";
+
+    var vi = new CultureInfo("vi-VN");
+    var homNayText = DateTime.Today.ToString("dddd, dd/MM/yyyy", vi).ToUpper(vi);
+    var lichKeTiep = Model.LichDay.FirstOrDefault(x => !x.DaHuy);
+
+    string LayChuCai(string hoTen)
+    {
+        if (string.IsNullOrWhiteSpace(hoTen))
+            return "HL";
+
+        var parts = hoTen.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+
+        return parts.Length == 1
+            ? parts[0][0].ToString().ToUpper()
+            : $"{parts[^2][0]}{parts[^1][0]}".ToUpper();
+    }
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/bongro.css" />
+
+    <style>
+        body.coach-page {
+            margin: 0;
+            padding: 0;
+            background: #f4f6fa;
+            font-size: 14px;
+        }
+
+        .coach-page * {
+            box-sizing: border-box;
+        }
+
+        .coach-page .mobile-header {
+            padding: 22px 20px;
+        }
+
+        .coach-page .mobile-header h1 {
+            font-size: 22px !important;
+            line-height: 1.35;
+            margin: 8px 0;
+        }
+
+        .coach-page .mobile-header p {
+            font-size: 13px;
+            margin: 5px 0 0;
+        }
+
+        .coach-page .mobile-content {
+            width: calc(100% - 28px);
+            max-width: 760px;
+            margin: 18px auto 95px;
+            padding: 0;
+        }
+
+        .coach-page .section-title-row {
+            margin: 22px 0 12px;
+        }
+
+        .coach-page .section-title-row h2,
+        .coach-page .panel-heading h2,
+        .coach-page .session-card h2 {
+            font-size: 17px !important;
+            line-height: 1.4;
+            margin: 5px 0;
+        }
+
+        .coach-page .panel,
+        .coach-page .session-card {
+            padding: 16px;
+            margin-bottom: 12px;
+            border-radius: 12px;
+        }
+
+        .coach-page .panel p,
+        .coach-page .session-card p {
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .coach-page .panel b {
+            font-size: 14px;
+        }
+
+        .coach-page .eyebrow {
+            font-size: 10px;
+            letter-spacing: 1px;
+        }
+
+        .coach-page .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: auto;
+            max-width: 100%;
+            min-height: 38px;
+            padding: 9px 16px;
+            font-size: 13px !important;
+            line-height: 1.3;
+            border-radius: 8px;
+            text-decoration: none;
+        }
+
+        .coach-page .session-meta {
+            margin-top: 14px;
+        }
+
+        .coach-page .panel-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 12px;
+        }
+
+        .coach-page .tag {
+            display: inline-block;
+            font-size: 11px;
+            padding: 5px 9px;
+            border-radius: 20px;
+            white-space: nowrap;
+        }
+
+        .coach-page .bottom-nav {
+            position: fixed;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            z-index: 100;
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            background: #fff;
+            border-top: 1px solid #e5e7eb;
+            padding: 9px 5px calc(9px + env(safe-area-inset-bottom));
+        }
+
+        .coach-page .bottom-nav a {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 4px;
+            color: #64748b;
+            font-size: 11px !important;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .coach-page .bottom-nav a span {
+            font-size: 17px !important;
+            line-height: 1.2;
+        }
+
+        .coach-page .bottom-nav a.selected {
+            color: #c84b14;
+            font-weight: 700;
+        }
+
+        .coach-page .empty-message {
+            color: #64748b;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        @@media (min-width: 768px) {
+            .coach-page .mobile-content {
+                width: calc(100% - 48px);
+            }
+        }
+
+        @@media (max-width: 380px) {
+            .coach-page .mobile-header h1 {
+                font-size: 19px !important;
+            }
+
+            .coach-page .panel,
+            .coach-page .session-card {
+                padding: 13px;
+            }
+
+            .coach-page .bottom-nav a {
+                font-size: 10px !important;
+            }
+        }
+    </style>
+</head>
+
+<body class="mobile-dashboard coach-page">
+
+    <header class="mobile-header">
+        <div>
+            <span class="eyebrow light">@homNayText</span>
+
+            <h1>
+                Xin chào,
+                @(string.IsNullOrWhiteSpace(Model.HoTen)
+                    ? "huấn luyện viên"
+                    : Model.HoTen)
+            </h1>
+
+            <p>Chúc bạn có một buổi tập hiệu quả!</p>
+        </div>
+
+        <a class="logout-pill"
+           asp-controller="DangNhap"
+           asp-action="Logout">
+            Thoát
+        </a>
+    </header>
+
+    <main class="mobile-content">
+
+        @if (Model.CaDiemDanhId.HasValue)
+        {
+            <section class="session-card">
+
+                <div class="session-top">
+                    <span class="live-dot"></span>
+                    CA ĐANG MỞ ĐIỂM DANH
+                </div>
+
+                <h2>@Model.TenCaDiemDanh</h2>
+
+                <p>
+                    Điểm danh mở từ lúc bắt đầu đến hết
+                    24 giờ sau khi kết thúc ca.
+                </p>
+
+                <div class="session-meta">
+                    <a class="btn btn-primary"
+                       asp-controller="Coach"
+                       asp-action="DiemDanh"
+                       asp-route-caHocId="@Model.CaDiemDanhId">
+                        Mở điểm danh →
+                    </a>
+                </div>
+
+            </section>
+        }
+        else
+        {
+            <section class="panel coach-next">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Điểm danh</h2>
+                        <p>
+                            Hiện không có ca nào trong khung giờ
+                            mở điểm danh.
+                        </p>
+                    </div>
+
+                    <span class="tag tag-soft">Chờ ca</span>
+                </div>
+
+                <p class="empty-message">
+                    Khi có ca được mở điểm danh,
+                    bạn có thể truy cập chức năng tại đây.
+                </p>
+
+            </section>
+        }
+
+        <div class="section-title-row">
+            <div>
+                <span class="eyebrow">LỊCH DẠY</span>
+                <h2>8 ngày tới</h2>
+            </div>
+
+            <span class="tag tag-soft">
+                @Model.LichDay.Count ca
+            </span>
+        </div>
+
+        @if (Model.LichDay.Count == 0)
+        {
+            <section class="panel">
+                <p class="empty-message">
+                    Chưa có ca dạy nào trong 8 ngày tới.
+                </p>
+            </section>
+        }
+        else
+        {
+            @foreach (var ca in Model.LichDay)
+            {
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">@ca.Ngay</span>
+
+                            <b>@ca.TenLop</b>
+
+                            <p>@ca.Gio · @ca.San</p>
+                        </div>
+
+                        <div>
+                            @if (ca.DaHuy)
+                            {
+                                <span class="tag">Đã hủy</span>
+                            }
+                            else
+                            {
+                                <span class="tag tag-green">
+                                    @ca.VaiTro
+                                </span>
+
+                                @if (!string.IsNullOrEmpty(ca.NhanCa))
+                                {
+                                    <span class="tag tag-soft">
+                                        @ca.NhanCa
+                                    </span>
+                                }
+                            }
+                        </div>
+                    </div>
+
+                    @if (ca.DaHuy &&
+                         !string.IsNullOrWhiteSpace(ca.LyDoHuy))
+                    {
+                        <p>
+                            <small>
+                                Lý do hủy: @ca.LyDoHuy
+                            </small>
+                        </p>
+                    }
+
+                </section>
+            }
+        }
+
+        <div class="section-title-row">
+            <div>
+                <span class="eyebrow">THÔNG BÁO</span>
+                <h2>Từ trung tâm &amp; lớp</h2>
+            </div>
+
+            <span class="tag tag-soft">
+                @Model.ThongBaos.Count tin
+            </span>
+        </div>
+
+        @if (Model.ThongBaos.Count == 0)
+        {
+            <section class="panel">
+                <p class="empty-message">
+                    Chưa có thông báo mới.
+                </p>
+            </section>
+        }
+        else
+        {
+            @foreach (var tb in Model.ThongBaos)
+            {
+                <section class="panel">
+
+                    <div class="panel-heading">
+                        <div>
+                            <span class="eyebrow">
+                                @tb.NhanLoai · @tb.PhamVi · @tb.NgayDang
+                            </span>
+
+                            <b>@tb.TieuDe</b>
+                        </div>
+
+                        @if (!string.IsNullOrEmpty(tb.NgaySuKien))
+                        {
+                            <span class="tag tag-green">
+                                @tb.NgaySuKien
+                            </span>
+                        }
+                    </div>
+
+                    <p>@tb.NoiDung</p>
+
+                </section>
+            }
+        }
+
+        @if (lichKeTiep != null)
+        {
+            <section class="panel coach-next">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>Lịch tiếp theo</h2>
+                        <p>Buổi tập kế tiếp của bạn</p>
+                    </div>
+
+                    <span class="tag tag-green">Sắp tới</span>
+                </div>
+
+                <b>@lichKeTiep.TenLop</b>
+
+                <p>
+                    @lichKeTiep.Ngay ·
+                    @lichKeTiep.Gio ·
+                    @lichKeTiep.San
+                </p>
+
+            </section>
+        }
+
+    </main>
+
+    <nav class="bottom-nav">
+
+        <a class="selected"
+           asp-controller="Coach"
+           asp-action="Index">
+            <span>▦</span>
+            Trang chủ
+        </a>
+
+        <a asp-controller="Coach"
+           asp-action="DiemDanh">
+            <span>✓</span>
+            Điểm danh
+        </a>
+
+        <a asp-controller="Coach"
+           asp-action="GiaoAn">
+            <span>▣</span>
+            Giáo án
+        </a>
+
+        <a href="#">
+            <span>@LayChuCai(Model.HoTen)</span>
+            HLV
+        </a>
+
+    </nav>
+
+</body>
+</html>

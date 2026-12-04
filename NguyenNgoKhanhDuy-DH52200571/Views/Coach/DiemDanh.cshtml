@@ -1,0 +1,180 @@
+﻿@using System.Globalization
+@using NguyenNgoKhanhDuy_DH52200571.Models.Entities
+@model DiemDanhPageVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Điểm danh học viên";
+    var vi = new CultureInfo("vi-VN");
+    var homNayText = DateTime.Today.ToString("dddd, dd/MM/yyyy", vi).ToUpper(vi);
+    var avatarColors = new[] { "", "purple", "gold" };
+
+    string LayChuCai(string hoTen)
+    {
+        if (string.IsNullOrWhiteSpace(hoTen)) return "HV";
+        var parts = hoTen.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        return parts.Length == 1
+            ? parts[0][0].ToString().ToUpper()
+            : $"{parts[^2][0]}{parts[^1][0]}".ToUpper();
+    }
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="mobile-dashboard coach-page">
+    <header class="mobile-header">
+        <div>
+            <span class="eyebrow light">@homNayText</span>
+            <h1>Điểm danh buổi tập</h1>
+            <p>Ghi nhận chuyên cần, đánh giá và theo dõi giáo án</p>
+        </div>
+        <a class="logout-pill" asp-controller="DangNhap" asp-action="Logout">Thoát</a>
+    </header>
+
+    <main class="mobile-content">
+        @if (TempData["ThongBao"] != null)
+        {
+            <section class="panel"><b style="color:#16a34a;">✓ @TempData["ThongBao"]</b></section>
+        }
+        @if (TempData["Loi"] != null)
+        {
+            <section class="panel"><b style="color:#dc2626;">! @TempData["Loi"]</b></section>
+        }
+
+        @if (Model.Ca == null)
+        {
+            <section class="panel coach-next">
+                <div class="panel-heading">
+                    <div>
+                        <h2>Chưa có ca nào đang diễn ra</h2>
+                        <p>Khung điểm danh chỉ mở từ lúc ca bắt đầu đến hết 24 giờ sau khi ca kết thúc.</p>
+                    </div>
+                    <span class="tag tag-soft">Đóng</span>
+                </div>
+                <a class="btn btn-primary" asp-controller="Coach" asp-action="Index">← Quay về trang chủ</a>
+            </section>
+        }
+        else
+        {
+            <section class="session-card">
+                <div class="session-top"><span class="live-dot"></span>CA ĐANG MỞ ĐIỂM DANH</div>
+                <h2>@Model.Ca.TenLop · @Model.Ca.San</h2>
+                <p>@Model.Ca.Gio · Điểm danh mở đến hết 24 giờ</p>
+                <div class="session-meta">
+                    <span>@Model.HocViens.Count học viên</span>
+                    <span>•</span>
+                    <span>Có mặt / Vắng không phép trừ 1 buổi</span>
+                </div>
+            </section>
+
+            <!-- Giáo án của buổi tập -->
+            <section class="panel coach-next">
+                <div class="panel-heading">
+                    <div>
+                        <span class="eyebrow">GIÁO ÁN BUỔI TẬP</span>
+                        <h2>@Model.NhanGiaoAn</h2>
+                    </div>
+                    @if (Model.GiaoAn != null)
+                    {
+                        <a class="tag tag-green" asp-controller="Coach" asp-action="GiaoAnForm" asp-route-id="@Model.GiaoAn.Id">Sửa giáo án</a>
+                    }
+                    else
+                    {
+                        <a class="tag tag-soft" asp-controller="Coach" asp-action="GiaoAnForm" asp-route-lopId="@Model.LopHocId" asp-route-ngay="@Model.NgayCa">+ Soạn giáo án</a>
+                    }
+                </div>
+                @if (Model.GiaoAn != null)
+                {
+                    <b>@Model.GiaoAn.TieuDe</b>
+                    <p style="white-space: pre-line; margin-top: 6px;">@Model.GiaoAn.NoiDung</p>
+                }
+                else
+                {
+                    <p>Chưa có giáo án cho buổi tập này.</p>
+                }
+            </section>
+
+            <div class="section-title-row">
+                <div>
+                    <span class="eyebrow">QUẢN LÝ LỚP</span>
+                    <h2>Danh sách học viên</h2>
+                </div>
+                <span class="tag tag-soft">@Model.HocViens.Count học viên</span>
+            </div>
+
+            @if (Model.HocViens.Count == 0)
+            {
+                <section class="panel">
+                    <p>Lớp hiện chưa có học viên nào được kích hoạt.</p>
+                </section>
+            }
+            else
+            {
+                <form asp-controller="Coach" asp-action="LuuDiemDanh" method="post">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" asp-for="Ca.CaId" />
+
+                    @for (int i = 0; i < Model.HocViens.Count; i++)
+                    {
+                        var hv = Model.HocViens[i];
+                        var colorClass = avatarColors[i % avatarColors.Length];
+                        <section class="attendance-card">
+                            <input type="hidden" name="HocViens[@i].Id" value="@hv.Id" />
+                            <input type="hidden" name="HocViens[@i].HoTen" value="@hv.HoTen" />
+                            <div class="student-head">
+                                <span class="student-avatar @colorClass">@LayChuCai(hv.HoTen)</span>
+                                <div>
+                                    <b>@hv.HoTen</b>
+                                    <small>HV@($"{hv.Id:000}")</small>
+                                </div>
+                            </div>
+                            <div class="attendance-options">
+                                <label>
+                                    <input type="radio" name="HocViens[@i].TrangThai" value="@TrangThaiDiemDanh.CoMat" checked="@(hv.TrangThai == TrangThaiDiemDanh.CoMat)" />
+                                    <span class="present">Có mặt</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="HocViens[@i].TrangThai" value="@TrangThaiDiemDanh.VangCoPhep" checked="@(hv.TrangThai == TrangThaiDiemDanh.VangCoPhep)" />
+                                    <span class="permission">Vắng có phép</span>
+                                </label>
+                                <label>
+                                    <input type="radio" name="HocViens[@i].TrangThai" value="@TrangThaiDiemDanh.VangKhongPhep" checked="@(hv.TrangThai == TrangThaiDiemDanh.VangKhongPhep)" />
+                                    <span>Vắng không phép</span>
+                                </label>
+                            </div>
+
+                            <!-- Đánh giá & nhận xét học viên -->
+                            <div style="margin-top:10px; display:flex; gap:8px; flex-wrap:wrap;">
+                                <select name="HocViens[@i].MucDanhGia" style="padding:8px 10px; border-radius:8px; border:1px solid #d1d5db; background:#fff; font-size:14px;">
+                                    <option value="" selected="@(string.IsNullOrEmpty(hv.MucDanhGia))">-- Đánh giá buổi tập --</option>
+                                    <option value="@MucDanhGia.Dat" selected="@(hv.MucDanhGia == MucDanhGia.Dat)">Đạt</option>
+                                    <option value="@MucDanhGia.CanCoGang" selected="@(hv.MucDanhGia == MucDanhGia.CanCoGang)">Cần cố gắng</option>
+                                </select>
+                                <input type="text"
+                                       name="HocViens[@i].NhanXet"
+                                       value="@hv.NhanXet"
+                                       maxlength="500"
+                                       placeholder="Nhận xét nhanh (VD: Dẫn bóng tốt, cần giữ thăng bằng...)"
+                                       style="flex:1; min-width:200px; padding:8px 10px; border-radius:8px; border:1px solid #d1d5db; font-size:14px;" />
+                            </div>
+                        </section>
+                    }
+
+                    <button type="submit" class="btn btn-primary btn-wide">Lưu điểm danh và nhận xét <span>→</span></button>
+                </form>
+            }
+        }
+    </main>
+
+    <nav class="bottom-nav">
+        <a asp-controller="Coach" asp-action="Index"><span>▦</span>Trang chủ</a>
+        <a class="selected" asp-controller="Coach" asp-action="DiemDanh"><span>✓</span>Điểm danh</a>
+        <a asp-controller="Coach" asp-action="GiaoAn"><span>▣</span>Giáo án</a>
+        <a asp-controller="Coach" asp-action="Index"><span>♙</span>HLV</a>
+    </nav>
+</body>
+</html>

@@ -1,0 +1,424 @@
+@using NguyenNgoKhanhDuy_DH52200571.Models.Entities
+@model List<GopY>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Góp ý từ phụ huynh / học viên";
+
+    var danhSach = Model ?? new List<GopY>();
+    var gopYDauTien = danhSach.FirstOrDefault();
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/bongro.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/admin-template.css"
+          asp-append-version="true" />
+
+    <style>
+        .feedback-layout {
+            display: grid;
+            grid-template-columns: minmax(300px, 0.85fr) minmax(400px, 1.25fr);
+            gap: 20px;
+            align-items: start;
+        }
+
+        .feedback-box {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 17px;
+            overflow: hidden;
+            box-shadow: 0 2px 4px rgba(15,23,42,.02);
+        }
+
+        .feedback-heading {
+            padding: 18px 20px;
+            border-bottom: 1px solid #edf2f7;
+        }
+
+            .feedback-heading h2 {
+                font-size: 16px;
+                margin: 0;
+            }
+
+        .feedback-item {
+            display: block;
+            width: 100%;
+            padding: 17px 20px;
+            border: none;
+            border-bottom: 1px solid #edf2f7;
+            background: #fff;
+            text-align: left;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+            .feedback-item:last-child {
+                border-bottom: none;
+            }
+
+            .feedback-item:hover,
+            .feedback-item.active {
+                background: #fff7ed;
+            }
+
+        .feedback-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            margin-bottom: 7px;
+            font-size: 12px;
+            color: #64748b;
+        }
+
+        .feedback-item h3 {
+            font-size: 14px;
+            font-weight: 700;
+            margin: 0 0 5px;
+            color: #111827;
+        }
+
+        .feedback-item p {
+            font-size: 12px;
+            color: #64748b;
+            margin: 0;
+        }
+
+        .feedback-status {
+            white-space: nowrap;
+            font-weight: 600;
+        }
+
+        .status-unread {
+            color: #ea580c;
+        }
+
+        .status-processing {
+            color: #2563eb;
+        }
+
+        .status-done {
+            color: #16a34a;
+        }
+
+        .feedback-detail {
+            padding: 23px 24px;
+            min-height: 350px;
+        }
+
+        .feedback-detail-meta {
+            font-size: 12px;
+            color: #64748b;
+            margin-bottom: 12px;
+        }
+
+        .feedback-detail h2 {
+            font-size: 18px;
+            margin: 0 0 14px;
+            color: #111827;
+        }
+
+        .feedback-detail-content {
+            color: #475569;
+            font-size: 14px;
+            line-height: 1.8;
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+            min-height: 70px;
+        }
+
+        .feedback-reply {
+            border-top: 1px solid #edf2f7;
+            margin-top: 20px;
+            padding-top: 18px;
+        }
+
+            .feedback-reply h3 {
+                font-size: 13px;
+                margin: 0 0 12px;
+            }
+
+            .feedback-reply select {
+                width: 100%;
+                padding: 11px;
+                border: 1px solid #e2e8f0;
+                border-radius: 10px;
+                background: #fff;
+                font-family: inherit;
+                margin-bottom: 12px;
+            }
+
+        .feedback-empty {
+            padding: 30px 20px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        .feedback-no-selection {
+            color: #64748b;
+            text-align: center;
+            padding: 80px 15px;
+        }
+
+        @@media(max-width: 850px) {
+            .feedback-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page admin-page">
+
+    <div class="admin-layout">
+
+        @await Html.PartialAsync("_AdminSidebar", "feedback")
+
+        <main class="admin-main">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <span class="eyebrow">PHẢN HỒI</span>
+                    <h1>Góp ý</h1>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="avatar">AD</span>
+
+                    <span class="top-user">Quản trị viên</span>
+
+                    <a class="logout-link"
+                       asp-controller="DangNhap"
+                       asp-action="Logout">
+                        Đăng xuất
+                    </a>
+
+                </div>
+
+            </header>
+
+            @if (TempData["ThongBao"] != null)
+            {
+                <section class="panel" style="margin-bottom:14px;">
+                    <b style="color:#16a34a;">
+                        ✓ @TempData["ThongBao"]
+                    </b>
+                </section>
+            }
+
+            <!-- GIAO DIỆN 2 CỘT -->
+            <section class="feedback-layout">
+
+                <!-- CỘT TRÁI: DANH SÁCH -->
+                <div class="feedback-box">
+
+                    <div class="feedback-heading">
+                        <h2>Hộp thư góp ý (@danhSach.Count)</h2>
+                    </div>
+
+                    @if (!danhSach.Any())
+                    {
+                        <div class="feedback-empty">
+                            Chưa có góp ý nào.
+                        </div>
+                    }
+                    else
+                    {
+                        @foreach (var gy in danhSach.OrderByDescending(x => x.NgayGui))
+                        {
+                            var tenNguoiGui = gy.NguoiGui?.HoTen ?? "Người dùng";
+
+                            var trangThai = gy.TrangThai switch
+                            {
+                                TrangThaiGopY.ChuaDoc => "Chưa đọc",
+                                TrangThaiGopY.DangXuLy => "Đang xử lý",
+                                TrangThaiGopY.DaGiaiQuyet => "Đã giải quyết",
+                                _ => gy.TrangThai.ToString()
+                            };
+
+                            var cssTrangThai = gy.TrangThai switch
+                            {
+                                TrangThaiGopY.ChuaDoc => "status-unread",
+                                TrangThaiGopY.DangXuLy => "status-processing",
+                                TrangThaiGopY.DaGiaiQuyet => "status-done",
+                                _ => ""
+                            };
+
+                            <button type="button"
+                                    class="feedback-item"
+                                    data-id="@gy.Id"
+                                    data-name="@tenNguoiGui"
+                                    data-date="@gy.NgayGui.ToString("dd/MM/yyyy HH:mm")"
+                                    data-content="@gy.NoiDung"
+                                    data-status="@gy.TrangThai"
+                                    onclick="chonGopY(this)">
+
+                                <div class="feedback-meta">
+
+                                    <span>
+                                        Phụ huynh · @gy.NgayGui.ToString("dd/MM/yyyy")
+                                    </span>
+
+                                    <span class="feedback-status @cssTrangThai">
+                                        @trangThai
+                                    </span>
+
+                                </div>
+
+                                <h3>
+                                    @gy.NoiDung
+                                </h3>
+
+                                <p>
+                                    @tenNguoiGui
+                                </p>
+
+                            </button>
+                        }
+                    }
+
+                </div>
+
+                <!-- CỘT PHẢI: CHI TIẾT -->
+                <div class="feedback-box">
+
+                    @if (gopYDauTien != null)
+                    {
+                        <div class="feedback-detail">
+
+                            <div class="feedback-detail-meta"
+                                 id="detailMeta">
+                                GY@(gopYDauTien.Id.ToString("000")) ·
+                                @gopYDauTien.NguoiGui?.HoTen ·
+                                @gopYDauTien.NgayGui.ToString("dd/MM/yyyy HH:mm")
+                            </div>
+
+                            <h2 id="detailTitle">
+                                Góp ý từ phụ huynh / học viên
+                            </h2>
+
+                            <p class="feedback-detail-content"
+                               id="detailContent">@gopYDauTien.NoiDung</p>
+
+                            <div class="feedback-reply">
+
+                                <h3>Cập nhật trạng thái góp ý</h3>
+
+                                <form asp-action="CapNhatTrangThaiGopY"
+                                      method="post">
+
+                                    @Html.AntiForgeryToken()
+
+                                    <input type="hidden"
+                                           name="id"
+                                           id="feedbackId"
+                                           value="@gopYDauTien.Id" />
+
+                                    <select name="trangThai"
+                                            id="feedbackStatus">
+
+                                        <option value="@TrangThaiGopY.ChuaDoc"
+                                                selected="@(gopYDauTien.TrangThai == TrangThaiGopY.ChuaDoc)">
+                                            Chưa đọc
+                                        </option>
+
+                                        <option value="@TrangThaiGopY.DangXuLy"
+                                                selected="@(gopYDauTien.TrangThai == TrangThaiGopY.DangXuLy)">
+                                            Đang xử lý
+                                        </option>
+
+                                        <option value="@TrangThaiGopY.DaGiaiQuyet"
+                                                selected="@(gopYDauTien.TrangThai == TrangThaiGopY.DaGiaiQuyet)">
+                                            Đã giải quyết
+                                        </option>
+
+                                    </select>
+
+                                    <div style="display:flex; justify-content:flex-end;">
+
+                                        <button type="submit"
+                                                class="btn btn-primary"
+                                                style="padding:10px 18px;">
+                                            Lưu trạng thái
+                                        </button>
+
+                                    </div>
+
+                                </form>
+
+                            </div>
+
+                        </div>
+                    }
+                    else
+                    {
+                        <div class="feedback-no-selection">
+                            Chọn một góp ý để xem nội dung.
+                        </div>
+                    }
+
+                </div>
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- JAVASCRIPT CHỌN GÓP Ý -->
+    <script>
+        function chonGopY(element) {
+
+            document.querySelectorAll('.feedback-item').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            element.classList.add('active');
+
+            const id = element.dataset.id;
+            const name = element.dataset.name;
+            const date = element.dataset.date;
+            const content = element.dataset.content;
+            const status = element.dataset.status;
+
+            document.getElementById('feedbackId').value = id;
+
+            document.getElementById('detailMeta').textContent =
+                'GY' + String(id).padStart(3, '0') +
+                ' · ' + name + ' · ' + date;
+
+            document.getElementById('detailTitle').textContent =
+                'Góp ý từ ' + name;
+
+            document.getElementById('detailContent').textContent =
+                content;
+
+            document.getElementById('feedbackStatus').value =
+                status;
+        }
+
+        const firstFeedback = document.querySelector('.feedback-item');
+
+        if (firstFeedback) {
+            chonGopY(firstFeedback);
+        }
+    </script>
+
+</body>
+</html>

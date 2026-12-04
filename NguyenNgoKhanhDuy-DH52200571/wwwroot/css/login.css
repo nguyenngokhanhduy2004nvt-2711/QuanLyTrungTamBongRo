@@ -1,0 +1,43 @@
+/* Trang đăng nhập: nền nghệ thuật toàn màn hình, tờ giấy trắng có cạnh rách ở bên trái. */
+.bb-login{position:relative;min-height:100vh;overflow:hidden;background:#050816;font-family:Barlow,system-ui,sans-serif;color:#0F172A;--t1:clamp(56px,7vw,112px);--t2:clamp(22px,2.4vw,40px)}
+.bb-login-hero{position:absolute;inset:0;overflow:hidden}
+.bb-login-art{position:absolute;inset:0;width:100%;height:100%}
+.bb-login-title{position:absolute;right:5%;bottom:9%;text-align:right;color:#fff;text-shadow:0 6px 18px rgba(0,0,0,.6)}
+.bb-login-title h2{margin:0;font:800 var(--t1)/1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.02em}
+.bb-login-title p{margin:8px 0 0;font:700 var(--t2)/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.1em;color:#FDBA74}
+.bb-login-shadow{position:relative;z-index:2;width:clamp(440px,40vw,680px);min-height:100vh;filter:drop-shadow(10px 0 18px rgba(0,0,0,.5))}
+.bb-login-panel{min-height:100vh;box-sizing:border-box;background:#fff;clip-path:polygon(0% 0%, 88.2% 0.0%, 89.1% 0.8%, 90.1% 1.6%, 88.4% 2.4%, 87.9% 3.2%, 87.5% 4.0%, 86.1% 4.8%, 87.1% 5.6%, 88.1% 6.4%, 89.6% 7.2%, 89.1% 8.0%, 90.7% 8.8%, 90.9% 9.6%, 92.9% 10.4%, 92.0% 11.2%, 89.1% 12.0%, 90.0% 12.8%, 88.3% 13.6%, 86.0% 14.4%, 84.9% 15.2%, 83.3% 16.0%, 83.0% 16.8%, 84.8% 17.6%, 84.2% 18.4%, 85.0% 19.2%, 85.2% 20.0%, 84.2% 20.8%, 84.3% 21.6%, 83.0% 22.4%, 82.6% 23.2%, 80.5% 24.0%, 80.1% 24.8%, 79.7% 25.6%, 80.7% 26.4%, 81.3% 27.2%, 82.4% 28.0%, 85.7% 28.8%, 87.0% 29.6%, 87.3% 30.4%, 87.2% 31.2%, 85.9% 32.0%, 85.2% 32.8%, 84.8% 33.6%, 83.9% 34.4%, 85.9% 35.2%, 85.7% 36.0%, 88.1% 36.8%, 88.4% 37.6%, 91.4% 38.4%, 92.4% 39.2%, 90.9% 40.0%, 91.5% 40.8%, 92.7% 41.6%, 90.5% 42.4%, 90.4% 43.2%, 87.6% 44.0%, 85.8% 44.8%, 86.7% 45.6%, 87.2% 46.4%, 86.3% 47.2%, 86.4% 48.0%, 87.6% 48.8%, 89.4% 49.6%, 88.5% 50.4%, 85.8% 51.2%, 84.7% 52.0%, 82.7% 52.8%, 80.9% 53.6%, 81.6% 54.4%, 79.3% 55.2%, 80.2% 56.0%, 80.6% 56.8%, 80.9% 57.6%, 83.5% 58.4%, 83.0% 59.2%, 85.1% 60.0%, 83.9% 60.8%, 84.4% 61.6%, 83.2% 62.4%, 82.6% 63.2%, 84.0% 64.0%, 83.5% 64.8%, 82.7% 65.6%, 85.4% 66.4%, 85.2% 67.2%, 87.5% 68.0%, 90.3% 68.8%, 91.0% 69.6%, 90.2% 70.4%, 92.5% 71.2%, 89.9% 72.0%, 89.1% 72.8%, 89.4% 73.6%, 87.5% 74.4%, 87.0% 75.2%, 86.6% 76.0%, 87.2% 76.8%, 89.3% 77.6%, 89.2% 78.4%, 90.6% 79.2%, 90.0% 80.0%, 89.5% 80.8%, 89.5% 81.6%, 86.6% 82.4%, 85.1% 83.2%, 84.2% 84.0%, 81.3% 84.8%, 80.7% 85.6%, 82.7% 86.4%, 83.1% 87.2%, 82.4% 88.0%, 83.1% 88.8%, 85.0% 89.6%, 85.5% 90.4%, 83.1% 91.2%, 84.3% 92.0%, 83.1% 92.8%, 81.5% 93.6%, 80.5% 94.4%, 79.8% 95.2%, 80.4% 96.0%, 84.2% 96.8%, 84.0% 97.6%, 87.0% 98.4%, 87.3% 99.2%, 89.8% 100.0%, 86% 100%, 0% 100%);padding:48px 23% 36px 56px;display:flex;flex-direction:column}
+.bb-login-mark{width:40px;height:40px}
+.bb-login-main{margin:auto 0}
+.bb-login-main h1{margin:0 0 6px;font:800 36px/1.1 "Barlow Condensed",Barlow,sans-serif;letter-spacing:.06em;color:#0F172A}
+.bb-login-sub{margin:0 0 28px;font-size:14px;color:#475569}
+.bb-pill{position:relative;margin-bottom:16px}
+.bb-pill svg{position:absolute;left:16px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:#C2410C;stroke-width:1.8}
+.bb-pill input{width:100%;box-sizing:border-box;min-height:48px;border:0;border-radius:999px;background:#FFEDD5;padding:0 18px 0 48px;font:600 15px Barlow,system-ui,sans-serif;color:#0F172A}
+.bb-pill input::placeholder{color:#9A3412;opacity:1}
+.bb-pill input:focus-visible{outline:3px solid #FB923C;outline-offset:2px}
+.bb-login-opts{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0 18px;font-size:13px}
+.bb-login-opts label{display:flex;align-items:center;gap:8px;color:#475569;cursor:pointer}
+.bb-login-opts input{width:18px;height:18px;accent-color:#C2410C}
+.bb-login a{color:#C2410C;font-weight:600}
+.bb-login a:hover{color:#9A3412}
+#quen{display:none;margin:0 0 16px;font-size:13px;color:#475569}
+#quen:target{display:block}
+.bb-go{min-height:48px;padding:0 44px;border:0;border-radius:999px;background:linear-gradient(90deg,#C2410C,#9A3412);color:#fff;font:700 18px "Barlow Condensed",Barlow,sans-serif;letter-spacing:.1em;cursor:pointer}
+.bb-go:hover{filter:brightness(1.12)}
+.bb-go:focus-visible{outline:3px solid #FB923C;outline-offset:3px}
+.bb-login-foot{margin:0;font-size:14px;color:#334155}
+.bb-login-error{background:#FEE2E2;color:#991B1B;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+.bb-login-ok{background:#DCFCE7;color:#14532D;border-radius:12px;padding:10px 14px;font-size:14px;margin:0 0 16px}
+.bb-sr{position:absolute;left:-9999px}
+@media (max-width:900px){
+.bb-login{display:flex;flex-direction:column;overflow:visible;--t1:48px;--t2:20px}
+.bb-login-hero{position:relative;inset:auto;height:280px}
+.bb-login-title{right:20px;bottom:36px}
+.bb-login-shadow{width:100%;min-height:0;filter:none;margin-top:-24px}
+.bb-login-panel{min-height:0;clip-path:none;border-radius:24px 24px 0 0;padding:28px 24px 32px}
+}
+
+/* Auth view follows the Vite sample's centered, plain HTML/CSS card. */
+.bb-login{background:#0d1526;color:#0f172a}.bb-login-hero{display:none}.bb-login-shadow{width:100%;min-height:100vh;display:grid;place-items:center;filter:none}.bb-login-panel{width:min(420px,calc(100% - 32px));min-height:0;background:#fff;clip-path:none;border:1px solid #e5e7eb;border-radius:18px;padding:32px;box-shadow:0 24px 48px rgba(0,0,0,.25)}.bb-login-mark{width:40px;height:40px}.bb-login-main{margin:24px 0}.bb-login-main h1{font:800 26px/1.2 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:-.02em;color:#0f172a}.bb-login-sub{font-size:13px;color:#64748b;margin:8px 0 24px}.bb-pill{margin-bottom:14px}.bb-pill input{min-height:44px;border:1px solid #e5e7eb;border-radius:12px;background:#fff;padding-left:44px;font:400 13px 'Plus Jakarta Sans',system-ui,sans-serif;color:#0f172a}.bb-pill input::placeholder{color:#94a3b8}.bb-pill input:focus-visible{outline:0;border-color:#c84b14;box-shadow:0 0 0 3px rgba(200,75,20,.12)}.bb-login-opts{font-size:12px}.bb-go{width:100%;min-height:44px;border-radius:12px;background:#c84b14;font:700 13px 'Plus Jakarta Sans',system-ui,sans-serif;letter-spacing:0}.bb-go:hover{background:#b5410e}.bb-login-foot{font-size:12px;color:#64748b}.bb-login-title{display:none}
+@media(max-width:900px){.bb-login{display:grid}.bb-login-shadow{margin:0}.bb-login-panel{border-radius:18px;padding:28px 24px 32px}}

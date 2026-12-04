@@ -1,0 +1,34 @@
+@model string
+@{
+    var active = Model ?? "overview";
+    var tenAdmin = ViewBag.TenAdmin?.ToString() ?? "Quản trị viên";
+}
+<aside class="sidebar">
+    <div class="sidebar-brand">
+        <a asp-controller="Admin" asp-action="Index" class="brand-link">
+            <svg viewBox="0 0 36 36" width="32" height="32" fill="none" aria-hidden="true">
+                <circle cx="18" cy="18" r="16" fill="#E45A24" />
+                <path d="M5.5 11.5C9.5 14 14 15.2 18 15.2C22 15.2 26.5 14 30.5 11.5" stroke="#0D1526" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M5.5 24.5C9.5 22 14 20.8 18 20.8C22 20.8 26.5 22 30.5 24.5" stroke="#0D1526" stroke-width="1.6" stroke-linecap="round" />
+                <path d="M18 2V34M2 18H34" stroke="#0D1526" stroke-width="1.6" />
+            </svg>
+            <div class="brand-text"><div>TRUNG TÂM</div><div>BÓNG RỔ</div></div>
+        </a>
+    </div>
+    <div class="sidebar-section-label">QUẢN LÝ</div>
+    <nav class="sidebar-nav">
+        <a asp-controller="Admin" asp-action="Index" class="nav-item @(active == "overview" ? "is-active" : "")"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>Tổng quan</span></span></a>
+        <a asp-controller="Admin" asp-action="LopHoc" class="nav-item @(active == "classes" ? "is-active" : "")"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg><span>Lớp học</span></span></a>
+        <a asp-controller="Admin" asp-action="LichSan" class="nav-item @(active == "schedule" ? "is-active" : "")"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg><span>Lịch và sân</span></span></a>
+        <a asp-controller="Admin" asp-action="HocVien" class="nav-item @(active == "students" ? "is-active" : "")"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg><span>Học viên</span></span></a>
+        <a asp-controller="Admin" asp-action="HuanLuyenVien" class="nav-item @(active == "coaches" ? "is-active" : "")"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg><span>Huấn luyện viên</span></span></a>
+        <a asp-controller="Admin" asp-action="HocPhi" class="nav-item @(active == "tuition" ? "is-active" : "")"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"/><path d="M8 10h8M8 14h5"/></svg><span>Học phí</span></span></a>
+        <a asp-controller="Admin" asp-action="BangLuong" class="nav-item @(active == "payroll" ? "is-active" : "")"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg><span>Bảng lương</span></span></a>
+        <a asp-controller="Admin" asp-action="ThongBao" class="nav-item @(active == "announcements" ? "is-active" : "")"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg><span>Thông báo</span></span></a>
+        <a asp-controller="Admin" asp-action="GopY" class="nav-item @(active == "feedback" ? "is-active" : "")"><span class="nav-item-left"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg><span>Góp ý</span></span></a>
+    </nav>
+    <div class="sidebar-footer">
+        <div class="avatar-circle avatar-sidebar">AD</div>
+        <div><div class="sidebar-user-name">@tenAdmin</div><div class="sidebar-user-role">Quản lý hệ thống</div></div>
+    </div>
+</aside>

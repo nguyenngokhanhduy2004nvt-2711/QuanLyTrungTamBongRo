@@ -1,0 +1,330 @@
+@model List<NguyenNgoKhanhDuy_DH52200571.Models.Entities.HuanLuyenVien>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Huấn luyện viên";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/bongro.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/admin-template.css"
+          asp-append-version="true" />
+
+    <style>
+        .coach-intro {
+            margin-bottom: 22px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+            .coach-intro p {
+                color: #64748b;
+                font-size: 13px;
+                margin: 0;
+            }
+
+        .coach-grid {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 20px;
+        }
+
+        .coach-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 24px;
+            min-height: 290px;
+            display: flex;
+            flex-direction: column;
+            transition: transform .2s ease, box-shadow .2s ease;
+        }
+
+            .coach-card:hover {
+                transform: translateY(-3px);
+                box-shadow: 0 8px 20px rgba(15, 23, 42, .06);
+            }
+
+        .coach-card-header {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            margin-bottom: 20px;
+        }
+
+        .coach-avatar {
+            width: 44px;
+            height: 44px;
+            min-width: 44px;
+            border-radius: 50%;
+            background: #111827;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+        }
+
+        .coach-name {
+            flex: 1;
+            min-width: 0;
+        }
+
+            .coach-name h2 {
+                font-size: 16px;
+                font-weight: 700;
+                color: #111827;
+                margin: 0 0 5px;
+                line-height: 1.4;
+            }
+
+            .coach-name span {
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 11px;
+                color: #64748b;
+            }
+
+        .coach-active {
+            color: #16a34a;
+            font-size: 12px;
+            font-weight: 600;
+            max-width: 80px;
+            line-height: 1.4;
+        }
+
+        .coach-info {
+            display: flex;
+            flex-direction: column;
+            gap: 0;
+            flex: 1;
+        }
+
+        .coach-info-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 12px;
+        }
+
+            .coach-info-row span {
+                color: #64748b;
+            }
+
+            .coach-info-row strong {
+                color: #111827;
+                font-weight: 700;
+                text-align: right;
+            }
+
+        .coach-contact {
+            border-top: 1px solid #f1f5f9;
+            padding-top: 14px;
+            margin-top: 16px;
+            color: #64748b;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 11px;
+            line-height: 1.7;
+            overflow-wrap: anywhere;
+        }
+
+        .coach-empty {
+            grid-column: 1 / -1;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 18px;
+            padding: 35px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @@media (max-width: 1100px) {
+            .coach-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @@media (max-width: 650px) {
+            .coach-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .coach-card {
+                padding: 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page admin-page">
+
+    <div class="admin-layout">
+
+        @await Html.PartialAsync("_AdminSidebar", "coaches")
+
+        <main class="admin-main">
+
+            <!-- TIÊU ĐỀ -->
+            <header class="topbar">
+
+                <div>
+                    <p class="date-kicker">
+                        @DateTime.Now.ToString("dddd, dd/MM/yyyy")
+                    </p>
+
+                    <h1>Huấn luyện viên</h1>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="avatar">AD</span>
+
+                    <span class="top-user">
+                        Quản trị viên
+                    </span>
+
+                    <a class="logout-link"
+                       asp-controller="DangNhap"
+                       asp-action="Logout">
+                        Đăng xuất
+                    </a>
+
+                </div>
+
+            </header>
+
+            @await Html.PartialAsync("_FormHlv")
+
+            <!-- GIỚI THIỆU -->
+
+            <section class="coach-intro">
+
+                <p>
+                    Đội ngũ huấn luyện viên chuyên môn đang giảng dạy tại trung tâm
+                </p>
+
+            </section>
+
+            <!-- DANH SÁCH HUẤN LUYỆN VIÊN -->
+            <section class="coach-grid">
+
+                @if (Model == null || !Model.Any())
+                {
+                    <div class="coach-empty">
+                        Chưa có dữ liệu huấn luyện viên.
+                    </div>
+                }
+                else
+                {
+                    @foreach (var hlv in Model)
+                    {
+                        var hoTen = hlv.NguoiDung?.HoTen ?? "Huấn luyện viên";
+
+                        var parts = hoTen.Split(
+                        ' ',
+                        StringSplitOptions.RemoveEmptyEntries
+                        );
+
+                        var initials = parts.Length >= 2
+                        ? parts[0][0].ToString().ToUpper()
+                        + parts[parts.Length - 1][0].ToString().ToUpper()
+                        : hoTen.Substring(0, 1).ToUpper();
+
+                        <article class="coach-card">
+
+                            <!-- THÔNG TIN CƠ BẢN -->
+                            <div class="coach-card-header">
+
+                                <div class="coach-avatar">
+                                    @initials
+                                </div>
+
+                                <div class="coach-name">
+
+                                    <h2>@hoTen</h2>
+
+                                    <span>HUẤN LUYỆN VIÊN</span>
+
+                                </div>
+
+                                <div class="coach-active">
+                                    Đội ngũ HLV
+                                </div>
+
+                            </div>
+
+                            <!-- THÔNG TIN THÙ LAO -->
+                            <div class="coach-info">
+
+                                <div class="coach-info-row">
+
+                                    <span>Số điện thoại</span>
+
+                                    <strong>
+                                        @(hlv.NguoiDung?.SoDienThoai ?? "Chưa cập nhật")
+                                    </strong>
+
+                                </div>
+
+                                <div class="coach-info-row">
+
+                                    <span>Thù lao mỗi ca</span>
+
+                                    <strong>
+                                        @hlv.ThuLaoCa.ToString("N0")đ
+                                    </strong>
+
+                                </div>
+
+                                <div class="coach-info-row">
+
+                                    <span>Thù lao trợ giảng</span>
+
+                                    <strong>
+                                        @hlv.ThuLaoTroGiang.ToString("N0")đ
+                                    </strong>
+
+                                </div>
+
+                            </div>
+
+                            <!-- LIÊN HỆ -->
+                            <div class="coach-contact">
+
+                                @(hlv.NguoiDung?.SoDienThoai ?? "Chưa cập nhật số điện thoại")
+
+                            </div>
+
+                        </article>
+                    }
+                }
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

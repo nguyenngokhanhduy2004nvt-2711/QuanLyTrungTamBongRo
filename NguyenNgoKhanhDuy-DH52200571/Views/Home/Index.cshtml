@@ -1,0 +1,614 @@
+﻿@using NguyenNgoKhanhDuy_DH52200571.Models.Entities
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Trung tâm bóng rổ";
+    var danhSachLop = ViewBag.DanhSachLop as IEnumerable<LopHoc>
+        ?? Enumerable.Empty<LopHoc>();
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --navy: #0d1526;
+            --navy-light: #17243b;
+            --orange: #f26a21;
+            --white: #ffffff;
+            --muted: #aeb9ca;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Be Vietnam Pro', Arial, sans-serif;
+            color: var(--white);
+            background: var(--navy);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .navbar {
+            width: 100%;
+            min-height: 76px;
+            padding: 0 7%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: var(--navy);
+            border-bottom: 1px solid rgba(255,255,255,.1);
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 19px;
+            font-weight: 900;
+        }
+
+        .brand-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: var(--orange);
+            font-size: 24px;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            color: #d5dbea;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+            .nav-links a:hover {
+                color: var(--orange);
+            }
+
+        .login-btn {
+            padding: 11px 22px;
+            border-radius: 7px;
+            background: var(--orange);
+            color: white !important;
+        }
+
+        .hero {
+            min-height: 620px;
+            padding: 75px 7%;
+            display: grid;
+            grid-template-columns: 1.05fr .95fr;
+            gap: 55px;
+            align-items: center;
+            background-image: linear-gradient(90deg, rgba(13,21,38,.98) 0%, rgba(13,21,38,.88) 48%, rgba(13,21,38,.25) 100%), url('https://images.unsplash.com/photo-1546519638-68e109498ffc?auto=format&fit=crop&w=1600&q=85');
+            background-position: center;
+            background-size: cover;
+            background-repeat: no-repeat;
+        }
+
+        .hero-content {
+            max-width: 620px;
+        }
+
+        .eyebrow {
+            display: inline-block;
+            color: var(--orange);
+            font-size: 13px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            margin-bottom: 22px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 5vw, 64px);
+            line-height: 1.15;
+            font-weight: 900;
+            margin-bottom: 22px;
+        }
+
+            .hero h1 span {
+                color: var(--orange);
+            }
+
+        .hero p {
+            max-width: 520px;
+            color: #c2ccda;
+            font-size: 16px;
+            line-height: 1.9;
+            margin-bottom: 30px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .primary-btn, .secondary-btn {
+            display: inline-block;
+            padding: 15px 24px;
+            border-radius: 7px;
+            font-size: 14px;
+            font-weight: 800;
+        }
+
+        .primary-btn {
+            background: var(--orange);
+            color: white;
+        }
+
+        .secondary-btn {
+            border: 1px solid rgba(255,255,255,.45);
+            color: white;
+        }
+
+        .hero-note {
+            margin-top: 35px;
+            color: #aeb9ca;
+            font-size: 13px;
+        }
+
+        .register-section {
+            padding: 85px 7%;
+            background: #f4f6fa;
+            color: var(--navy);
+        }
+
+        .section-heading {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+            .section-heading span {
+                color: var(--orange);
+                font-size: 12px;
+                font-weight: 900;
+                letter-spacing: 2px;
+            }
+
+            .section-heading h2 {
+                font-size: 32px;
+                margin-top: 10px;
+                font-weight: 900;
+            }
+
+        .register-grid {
+            max-width: 1050px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: .85fr 1.15fr;
+            gap: 35px;
+            align-items: stretch;
+        }
+
+        .register-info {
+            padding: 35px;
+            border-radius: 14px;
+            color: white;
+            background: var(--navy);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .basketball-mark {
+            font-size: 55px;
+            margin-bottom: 20px;
+        }
+
+        .register-info h3 {
+            font-size: 27px;
+            line-height: 1.4;
+            margin-bottom: 15px;
+        }
+
+        .register-info p {
+            color: #b9c4d5;
+            line-height: 1.8;
+            font-size: 14px;
+        }
+
+        .register-form {
+            padding: 35px;
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 12px 35px rgba(13,21,38,.08);
+        }
+
+            .register-form h3 {
+                font-size: 24px;
+                margin-bottom: 8px;
+            }
+
+        .form-subtitle {
+            color: #7b8798;
+            font-size: 13px;
+            margin-bottom: 25px;
+        }
+
+        .form-group {
+            margin-bottom: 17px;
+        }
+
+            .form-group label {
+                display: block;
+                font-size: 13px;
+                font-weight: 700;
+                margin-bottom: 8px;
+            }
+
+            .form-group input,
+            .form-group select,
+            .form-group textarea {
+                width: 100%;
+                min-height: 46px;
+                padding: 12px 14px;
+                border: 1px solid #dce1e9;
+                border-radius: 7px;
+                outline: none;
+                background: white;
+                color: #172033;
+                font-family: inherit;
+                font-size: 14px;
+            }
+
+            .form-group textarea {
+                resize: vertical;
+                min-height: 90px;
+            }
+
+                .form-group input:focus,
+                .form-group select:focus,
+                .form-group textarea:focus {
+                    border-color: var(--orange);
+                    box-shadow: 0 0 0 3px rgba(242,106,33,.12);
+                }
+
+        .submit-btn {
+            width: 100%;
+            min-height: 49px;
+            border: none;
+            border-radius: 7px;
+            background: var(--orange);
+            color: white;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 900;
+            cursor: pointer;
+        }
+
+            .submit-btn:hover {
+                background: #d95512;
+            }
+
+        .message {
+            padding: 12px 14px;
+            border-radius: 7px;
+            margin-bottom: 18px;
+            background: #e8f8ed;
+            color: #176b36;
+            font-size: 13px;
+        }
+
+            .message.error {
+                background: #fff0ed;
+                color: #b42318;
+            }
+
+        .courses {
+            padding: 75px 7%;
+            background: var(--navy);
+        }
+
+        .course-grid {
+            max-width: 1100px;
+            margin: 35px auto 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 22px;
+        }
+
+        .course-card {
+            padding: 27px;
+            border: 1px solid rgba(255,255,255,.1);
+            border-radius: 12px;
+            background: var(--navy-light);
+        }
+
+            .course-card .number {
+                color: var(--orange);
+                font-size: 30px;
+                font-weight: 900;
+            }
+
+            .course-card h3 {
+                margin: 12px 0;
+                font-size: 18px;
+            }
+
+            .course-card p {
+                color: #b9c4d5;
+                font-size: 13px;
+                line-height: 1.8;
+            }
+
+        .footer {
+            padding: 25px 7%;
+            text-align: center;
+            background: #080e1a;
+            color: #98a5b8;
+            font-size: 12px;
+        }
+
+        @@media (max-width: 850px) {
+            .navbar {
+                padding: 16px 5%;
+                flex-wrap: wrap;
+                gap: 15px;
+            }
+
+            .nav-links {
+                gap: 15px;
+                flex-wrap: wrap;
+            }
+
+            .hero {
+                grid-template-columns: 1fr;
+                min-height: 540px;
+                padding: 65px 6%;
+            }
+
+            .register-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @@media (max-width: 520px) {
+            .navbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .nav-links {
+                width: 100%;
+                font-size: 12px;
+                gap: 13px;
+            }
+
+            .hero {
+                padding: 55px 6%;
+            }
+
+                .hero h1 {
+                    font-size: 38px;
+                }
+
+            .register-section,
+            .courses {
+                padding: 55px 5%;
+            }
+
+            .register-form,
+            .register-info {
+                padding: 24px;
+            }
+
+            .section-heading h2 {
+                font-size: 25px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="navbar">
+        <a href="/Home/Index" class="brand">
+            <span class="brand-icon">🏀</span>
+            <span>HOOPS <span style="color:#f26a21">CENTER</span></span>
+        </a>
+
+        <nav class="nav-links">
+            <a href="#trangchu">Trang chủ</a>
+            <a href="#gioithieu">Giới thiệu</a>
+            <a href="#khoahoc">Khóa học</a>
+            <a href="#dangky">Đăng ký học thử</a>
+            <a href="/DangNhap/Login" class="login-btn">Đăng nhập</a>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero" id="trangchu">
+            <div class="hero-content">
+                <span class="eyebrow">BASKETBALL TRAINING CENTER</span>
+
+                <h1>
+                    CHINH PHỤC<br />
+                    <span>SÂN ĐẤU</span><br />
+                    CỦA BẠN
+                </h1>
+
+                <p>
+                    Trung tâm bóng rổ mang đến môi trường tập luyện
+                    chuyên nghiệp, giúp học viên phát triển kỹ năng,
+                    tinh thần đồng đội và niềm đam mê thể thao.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#dangky" class="primary-btn">
+                        ĐĂNG KÝ HỌC THỬ
+                    </a>
+
+                    <a href="#khoahoc" class="secondary-btn">
+                        KHÁM PHÁ KHÓA HỌC
+                    </a>
+                </div>
+
+                <div class="hero-note">
+                    LUYỆN TẬP · KỶ LUẬT · PHÁT TRIỂN
+                </div>
+            </div>
+        </section>
+
+        <section class="register-section" id="dangky">
+            <div class="section-heading">
+                <span>ĐĂNG KÝ TRẢI NGHIỆM</span>
+                <h2>ĐĂNG KÝ HỌC THỬ</h2>
+            </div>
+
+            <div class="register-grid">
+                <div class="register-info" id="gioithieu">
+                    <div class="basketball-mark">🏀</div>
+                    <h3>Bắt đầu hành trình bóng rổ của bạn!</h3>
+                    <p>
+                        Để lại thông tin liên hệ. Trung tâm sẽ tiếp nhận
+                        đăng ký và liên hệ tư vấn chương trình học phù hợp.
+                    </p>
+                </div>
+
+                <div class="register-form">
+                    <h3>Thông tin đăng ký</h3>
+                    <p class="form-subtitle">
+                        Vui lòng điền đầy đủ thông tin có dấu *
+                    </p>
+
+                    @if (TempData["ThongBaoDangKy"] != null)
+                    {
+                        <div class="message">
+                            @TempData["ThongBaoDangKy"]
+                        </div>
+                    }
+
+                    @if (TempData["LoiDangKy"] != null)
+                    {
+                        <div class="message error">
+                            @TempData["LoiDangKy"]
+                        </div>
+                    }
+
+                    <form asp-controller="DangKyHocThu"
+                          asp-action="Gui"
+                          method="post">
+
+                        @Html.AntiForgeryToken()
+
+                        <div class="form-group">
+                            <label>Họ và tên *</label>
+                            <input type="text"
+                                   name="HoTen"
+                                   maxlength="100"
+                                   placeholder="Nhập họ và tên"
+                                   required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Số điện thoại *</label>
+                            <input type="tel"
+                                   name="SoDienThoai"
+                                   maxlength="20"
+                                   placeholder="Nhập số điện thoại"
+                                   required />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ngày sinh</label>
+                            <input type="date" name="NgaySinh" />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Lớp muốn đăng ký</label>
+                            <select name="LopHocId">
+                                <option value="">Chưa chọn lớp</option>
+                                @foreach (var lop in danhSachLop)
+                                {
+                                    <option value="@lop.Id">@lop.Ten</option>
+                                }
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Ghi chú</label>
+                            <textarea name="GhiChu"
+                                      maxlength="500"
+                                      placeholder="Nội dung cần tư vấn thêm..."></textarea>
+                        </div>
+
+                        <button type="submit" class="submit-btn">
+                            GỬI ĐĂNG KÝ HỌC THỬ
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="courses" id="khoahoc">
+            <div class="section-heading">
+                <span>CHƯƠNG TRÌNH ĐÀO TẠO</span>
+                <h2>PHÁT TRIỂN KỸ NĂNG BÓNG RỔ</h2>
+            </div>
+
+            <div class="course-grid">
+                <div class="course-card">
+                    <div class="number">01</div>
+                    <h3>Làm quen bóng rổ</h3>
+                    <p>
+                        Làm quen với bóng, các động tác cơ bản
+                        và những quy tắc đầu tiên của môn bóng rổ.
+                    </p>
+                </div>
+
+                <div class="course-card">
+                    <div class="number">02</div>
+                    <h3>Nâng cao kỹ thuật</h3>
+                    <p>
+                        Rèn luyện kỹ năng dẫn bóng, chuyền bóng,
+                        ném rổ và phối hợp trong tập luyện.
+                    </p>
+                </div>
+
+                <div class="course-card">
+                    <div class="number">03</div>
+                    <h3>Phát triển thi đấu</h3>
+                    <p>
+                        Phát triển tư duy chiến thuật,
+                        tinh thần đồng đội và kỹ năng thi đấu.
+                    </p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        © 2026 HOOPS CENTER - WEBSITE QUẢN LÝ TRUNG TÂM BÓNG RỔ
+    </footer>
+
+</body>
+</html>

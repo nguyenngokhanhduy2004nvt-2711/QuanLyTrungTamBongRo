@@ -1,0 +1,302 @@
+@model AdminLichSanVM
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Lịch và sân tập";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/bongro.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+    <link rel="stylesheet" href="~/admin-template.css" asp-append-version="true" />
+
+    <style>
+        .schedule-section {
+            margin-bottom: 20px;
+        }
+
+        .schedule-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .schedule-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            padding: 16px 18px;
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 12px;
+            transition: .2s ease;
+        }
+
+            .schedule-item:hover {
+                border-color: #fdba74;
+                background: #fffcf9;
+            }
+
+        .schedule-info {
+            min-width: 0;
+        }
+
+            .schedule-info h3 {
+                margin: 0 0 8px;
+                color: #111827;
+                font-size: 14px;
+                font-weight: 700;
+            }
+
+        .schedule-detail {
+            color: #64748b;
+            font-size: 12px;
+            line-height: 1.8;
+        }
+
+            .schedule-detail strong {
+                color: #334155;
+            }
+
+        .schedule-status {
+            flex-shrink: 0;
+        }
+
+        .schedule-search {
+            width: 240px;
+            max-width: 100%;
+            padding: 10px 14px;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            outline: none;
+            font-family: inherit;
+            font-size: 12px;
+        }
+
+            .schedule-search:focus {
+                border-color: #c2410c;
+            }
+
+        .schedule-empty {
+            padding: 28px 16px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        .schedule-count {
+            color: #c2410c;
+            font-weight: 700;
+        }
+
+        @@media (max-width: 650px) {
+            .schedule-item {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .schedule-search {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page admin-page">
+
+    <div class="admin-layout">
+
+        @await Html.PartialAsync("_AdminSidebar", "schedule")
+
+        <main class="admin-main">
+
+            <header class="topbar">
+                <div>
+                    <span class="eyebrow">VẬN HÀNH</span>
+                    <h1>Lịch học & Sân tập</h1>
+                </div>
+
+                <div class="topbar-right">
+                    <a class="logout-link"
+                       asp-controller="DangNhap"
+                       asp-action="Logout">
+                        Đăng xuất
+                    </a>
+                </div>
+            </header>
+            @await Html.PartialAsync("_FormCa", Model)
+
+            <!-- Danh sách sân tập -->
+            <section class="panel schedule-section">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>
+                            Danh sách sân tập
+                            (<span class="schedule-count">@Model.DanhSachSan.Count</span>)
+                        </h2>
+                    </div>
+                </div>
+
+                @if (Model.DanhSachSan == null || !Model.DanhSachSan.Any())
+                {
+                    <div class="schedule-empty">
+                        Chưa có sân tập nào trong hệ thống.
+                    </div>
+                }
+                else
+                {
+                    <div class="schedule-list">
+
+                        @foreach (var san in Model.DanhSachSan)
+                        {
+                            <div class="schedule-item">
+
+                                <div class="schedule-info">
+                                    <h3>@san.Ten</h3>
+
+                                    <div class="schedule-detail">
+                                        <strong>Địa chỉ:</strong>
+                                        @(san.DiaChi ?? "Chưa cập nhật")
+                                    </div>
+                                </div>
+
+                                <div class="schedule-status">
+                                    <span class="tag @(san.DangMo ? "tag-green" : "tag-soft")">
+                                        @(san.DangMo ? "Đang mở" : "Tạm ngưng")
+                                    </span>
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+                }
+
+            </section>
+
+            <!-- Danh sách ca học -->
+            <section class="panel schedule-section">
+
+                <div class="panel-heading">
+                    <div>
+                        <h2>
+                            Các ca học gần đây
+                            (<span class="schedule-count">@Model.DanhSachCa.Count</span>)
+                        </h2>
+                    </div>
+
+                    <input type="text"
+                           id="searchCa"
+                           class="schedule-search"
+                           placeholder="Tìm lớp, sân tập, huấn luyện viên..." />
+                </div>
+
+                @if (Model.DanhSachCa == null || !Model.DanhSachCa.Any())
+                {
+                    <div class="schedule-empty">
+                        Chưa có ca học nào trong hệ thống.
+                    </div>
+                }
+                else
+                {
+                    <div class="schedule-list" id="scheduleList">
+
+                        @foreach (var ca in Model.DanhSachCa)
+                        {
+                            <div class="schedule-item">
+
+                                <div class="schedule-info">
+
+                                    <h3>
+                                        @ca.GioBatDau.ToString("dd/MM/yyyy")
+                                    </h3>
+
+                                    <div class="schedule-detail">
+                                        <strong>Thời gian:</strong>
+                                        @ca.GioBatDau.ToString("HH:mm")
+                                        –
+                                        @ca.GioKetThuc.ToString("HH:mm")
+                                    </div>
+
+                                    <div class="schedule-detail">
+                                        <strong>Lớp học:</strong>
+                                        @(ca.LopHoc?.Ten ?? "Chưa phân lớp")
+                                    </div>
+
+                                    <div class="schedule-detail">
+                                        <strong>Sân tập:</strong>
+                                        @(ca.San?.Ten ?? "Chưa phân sân")
+                                    </div>
+
+                                    <div class="schedule-detail">
+                                        <strong>Huấn luyện viên:</strong>
+                                        @(ca.Hlv?.NguoiDung?.HoTen ?? "Chưa phân công")
+                                    </div>
+
+                                </div>
+
+                                <div class="schedule-status">
+                                    <span class="tag tag-soft">
+                                        @ca.TrangThai
+                                    </span>
+                                </div>
+
+                            </div>
+                        }
+
+                    </div>
+
+                    <div id="emptySearch" class="schedule-empty" style="display:none;">
+                        Không tìm thấy ca học phù hợp.
+                    </div>
+                }
+
+            </section>
+
+        </main>
+    </div>
+
+    <script>
+        const searchCa = document.getElementById("searchCa");
+        const scheduleList = document.getElementById("scheduleList");
+        const emptySearch = document.getElementById("emptySearch");
+
+        if (searchCa && scheduleList) {
+            searchCa.addEventListener("input", function () {
+
+                const keyword = this.value.toLowerCase().trim();
+                const items = scheduleList.querySelectorAll(".schedule-item");
+                let visibleCount = 0;
+
+                items.forEach(function (item) {
+                    const content = item.innerText.toLowerCase();
+                    const matched = content.includes(keyword);
+
+                    item.style.display = matched ? "flex" : "none";
+
+                    if (matched) {
+                        visibleCount++;
+                    }
+                });
+
+                if (emptySearch) {
+                    emptySearch.style.display =
+                        visibleCount === 0 ? "block" : "none";
+                }
+            });
+        }
+    </script>
+
+</body>
+</html>

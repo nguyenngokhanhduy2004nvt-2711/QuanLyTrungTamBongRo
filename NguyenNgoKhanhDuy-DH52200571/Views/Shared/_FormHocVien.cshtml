@@ -1,0 +1,26 @@
+@model AdminHocVienVM
+@if (TempData["ThongBao"] != null)
+{
+    <section class="panel" style="margin-bottom:14px;"><b style="color:#16a34a;">✓ @TempData["ThongBao"]</b></section>
+}
+@if (TempData["Loi"] != null)
+{
+    <section class="panel" style="margin-bottom:14px;"><b style="color:#dc2626;">! @TempData["Loi"]</b></section>
+}
+
+<section class="panel" style="margin-bottom:16px;">
+    <div class="panel-heading"><div><h2>Thêm học viên</h2><p>Học viên dưới 18 tuổi cần ghi nhận phụ huynh đồng ý trước khi ghi danh</p></div></div>
+    <form asp-action="LuuHocVien" method="post" style="display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); align-items:end;">
+        <label>Họ và tên<input type="text" name="HoTen" maxlength="100" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Ngày sinh<input type="date" name="NgaySinh" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Phụ huynh
+            <select name="PhuHuynhId" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Chọn phụ huynh --</option>
+                @foreach (var ph in Model.DanhSachPhuHuynh) { <option value="@ph.Id">@ph.NguoiDung.HoTen</option> }
+            </select>
+        </label>
+        <label>Số điện thoại<input type="text" name="SoDienThoai" maxlength="20" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label style="display:flex; gap:8px; align-items:center;"><input type="checkbox" name="DongYPhuHuynh" value="true" /> Phụ huynh đã đồng ý</label>
+        <button type="submit" class="btn btn-primary" style="padding:10px 14px;">Lưu học viên</button>
+    </form>
+</section>

@@ -1,0 +1,21 @@
+@if (TempData["ThongBao"] != null)
+{
+    <section class="panel" style="margin-bottom:14px;"><b style="color:#16a34a;">✓ @TempData["ThongBao"]</b></section>
+}
+@if (TempData["Loi"] != null)
+{
+    <section class="panel" style="margin-bottom:14px;"><b style="color:#dc2626;">! @TempData["Loi"]</b></section>
+}
+
+<section class="panel" style="margin-bottom:16px;">
+    <div class="panel-heading"><div><h2>Thêm huấn luyện viên</h2><p>Mật khẩu mặc định của tài khoản mới là 12345678</p></div></div>
+    <form asp-action="LuuHuanLuyenVien" method="post" style="display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); align-items:end;">
+        <label>Họ và tên<input type="text" name="HoTen" maxlength="100" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Tên đăng nhập<input type="text" name="TenDangNhap" maxlength="50" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Số điện thoại<input type="text" name="SoDienThoai" maxlength="20" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Thù lao mỗi ca<input type="number" name="ThuLaoCa" min="0" value="0" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Thù lao trợ giảng<input type="number" name="ThuLaoTroGiang" min="0" value="0" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Tài khoản ngân hàng (ghi nhận thủ công)<input type="text" name="TaiKhoanNganHang" maxlength="50" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <button type="submit" class="btn btn-primary" style="padding:10px 14px;">Lưu huấn luyện viên</button>
+    </form>
+</section>

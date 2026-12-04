@@ -1,0 +1,335 @@
+@model AdminThongBaoVM
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Quản lý thông báo";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/bongro.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/admin-template.css"
+          asp-append-version="true" />
+
+    <style>
+        .announcement-intro {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 18px;
+            flex-wrap: wrap;
+        }
+
+            .announcement-intro p {
+                color: #64748b;
+                font-size: 13px;
+                margin: 0;
+            }
+
+        .announcement-create {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 20px;
+            margin-bottom: 16px;
+        }
+
+            .announcement-create h2 {
+                font-size: 16px;
+                margin-bottom: 16px;
+            }
+
+        .announcement-form {
+            display: flex;
+            flex-direction: column;
+            gap: 13px;
+        }
+
+            .announcement-form input,
+            .announcement-form select,
+            .announcement-form textarea {
+                width: 100%;
+                padding: 11px 13px;
+                border: 1px solid #e2e8f0;
+                border-radius: 9px;
+                font-family: inherit;
+                font-size: 13px;
+                outline: none;
+                background: #fff;
+            }
+
+                .announcement-form input:focus,
+                .announcement-form select:focus,
+                .announcement-form textarea:focus {
+                    border-color: #d04b0d;
+                }
+
+            .announcement-form textarea {
+                resize: vertical;
+            }
+
+        .announcement-form-row {
+            display: grid;
+            grid-template-columns: 180px 220px 1fr;
+            gap: 10px;
+        }
+
+        .announcement-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 17px;
+            padding: 21px 24px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 4px rgba(15, 23, 42, .02);
+        }
+
+        .announcement-meta {
+            color: #64748b;
+            font-size: 12px;
+            margin-bottom: 5px;
+        }
+
+        .announcement-audience {
+            color: #c2410c;
+            font-weight: 700;
+        }
+
+        .announcement-title {
+            font-size: 15px;
+            font-weight: 700;
+            color: #111827;
+            margin: 0 0 8px;
+        }
+
+        .announcement-content {
+            color: #475569;
+            font-size: 13px;
+            line-height: 1.8;
+            margin: 0;
+            overflow-wrap: anywhere;
+        }
+
+        .announcement-empty {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 16px;
+            padding: 35px;
+            text-align: center;
+            color: #64748b;
+        }
+
+        @@media(max-width: 750px) {
+            .announcement-form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .announcement-card {
+                padding: 17px;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page admin-page">
+
+    <div class="admin-layout">
+
+        @await Html.PartialAsync("_AdminSidebar", "announcements")
+
+        <main class="admin-main">
+
+            <!-- HEADER -->
+            <header class="topbar">
+
+                <div>
+                    <p class="date-kicker">
+                        @DateTime.Now.ToString("dddd, dd/MM/yyyy")
+                    </p>
+
+                    <h1>Thông báo</h1>
+                </div>
+
+                <div class="topbar-right">
+
+                    <span class="avatar">AD</span>
+
+                    <span class="top-user">Quản trị viên</span>
+
+                    <a class="logout-link"
+                       asp-controller="DangNhap"
+                       asp-action="Logout">
+                        Đăng xuất
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- THÔNG BÁO THÀNH CÔNG -->
+            @if (TempData["ThongBao"] != null)
+            {
+                <section class="panel" style="margin-bottom:14px;">
+                    <b style="color:#16a34a;">
+                        ✓ @TempData["ThongBao"]
+                    </b>
+                </section>
+            }
+
+            <!-- THÔNG BÁO LỖI -->
+            @if (TempData["Loi"] != null)
+            {
+                <section class="panel" style="margin-bottom:14px;">
+                    <b style="color:#dc2626;">
+                        ! @TempData["Loi"]
+                    </b>
+                </section>
+            }
+
+            <!-- GIỚI THIỆU VÀ NÚT ĐĂNG -->
+            <section class="announcement-intro">
+
+                <p>
+                    Quản lý bản tin nội bộ gửi đến học viên,
+                    phụ huynh và huấn luyện viên
+                </p>
+
+                <button type="button"
+                        class="btn btn-primary"
+                        onclick="document.getElementById('formThongBao').style.display =
+                        document.getElementById('formThongBao').style.display === 'none' ? 'block' : 'none'">
+                    + Đăng thông báo
+                </button>
+
+            </section>
+
+            <!-- FORM TẠO THÔNG BÁO -->
+            <section class="announcement-create"
+                     id="formThongBao"
+                     style="display:none;">
+
+                <h2>Đăng thông báo mới</h2>
+
+                <form asp-action="TaoThongBao"
+                      method="post"
+                      class="announcement-form">
+
+                    @Html.AntiForgeryToken()
+
+                    <div class="announcement-form-row">
+
+                        <select name="loai" required>
+                            <option value="Chung">Thông báo chung</option>
+                            <option value="NghiHoc">Nghỉ học</option>
+                            <option value="GiaiDau">Giải đấu</option>
+                        </select>
+
+                        <select name="lopHocId">
+                            <option value="">
+                                Toàn trung tâm
+                            </option>
+
+                            @foreach (var l in Model.DanhSachLop)
+                            {
+                                <option value="@l.Id">
+                                    @l.Ten
+                                </option>
+                            }
+                        </select>
+
+                        <input type="text"
+                               name="tieuDe"
+                               placeholder="Tiêu đề thông báo"
+                               required />
+
+                    </div>
+
+                    <textarea name="noiDung"
+                              rows="4"
+                              placeholder="Nhập nội dung thông báo..."
+                              required></textarea>
+
+                    <div style="display:flex; gap:10px;">
+
+                        <button type="submit"
+                                class="btn btn-primary">
+                            Đăng thông báo
+                        </button>
+
+                        <button type="button"
+                                class="tag tag-soft"
+                                onclick="document.getElementById('formThongBao').style.display='none'"
+                                style="border:none; cursor:pointer; padding:9px 15px;">
+                            Hủy
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </section>
+
+            <!-- DANH SÁCH THÔNG BÁO -->
+            <section class="announcement-list">
+
+                @if (Model.DanhSachThongBao == null ||
+                                !Model.DanhSachThongBao.Any())
+                {
+                    <div class="announcement-empty">
+                        <p>Chưa có thông báo nào được đăng.</p>
+                    </div>
+                }
+                else
+                {
+                    @foreach (var tb in Model.DanhSachThongBao
+                                    .OrderByDescending(x => x.NgayTao))
+                    {
+                        <article class="announcement-card">
+
+                            <div class="announcement-meta">
+
+                                <span class="announcement-audience">
+                                    @(tb.LopHoc?.Ten ?? "Học viên & Phụ huynh")
+                                </span>
+
+                                ·
+
+                                @tb.NgayTao.ToString("dd/MM/yyyy HH:mm")
+
+                                · Quản trị viên
+
+                            </div>
+
+                            <h2 class="announcement-title">
+                                @tb.TieuDe
+                            </h2>
+
+                            <p class="announcement-content">
+                                @tb.NoiDung
+                            </p>
+
+                        </article>
+                    }
+                }
+
+            </section>
+
+        </main>
+
+    </div>
+
+</body>
+</html>

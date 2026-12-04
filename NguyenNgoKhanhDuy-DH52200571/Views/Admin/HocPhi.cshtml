@@ -1,0 +1,510 @@
+@using NguyenNgoKhanhDuy_DH52200571.Models.Entities
+@model AdminHocPhiVM
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Quản lý học phí & hóa đơn";
+
+    var danhSach = Model?.DanhSachHoaDon;
+
+    var tongDaThanhToan = danhSach?
+        .Where(hd => hd.TrangThai == TrangThaiHoaDon.DaThanhToan)
+        .Sum(hd => hd.SoTien) ?? 0;
+
+    var tongChoXacNhan = danhSach?
+        .Where(hd => hd.TrangThai != TrangThaiHoaDon.DaThanhToan)
+        .Sum(hd => hd.SoTien) ?? 0;
+
+    var soDaThanhToan = danhSach?
+        .Count(hd => hd.TrangThai == TrangThaiHoaDon.DaThanhToan) ?? 0;
+
+    var soChoXacNhan = danhSach?
+        .Count(hd => hd.TrangThai != TrangThaiHoaDon.DaThanhToan) ?? 0;
+
+    var tongHoaDon = danhSach?.Count() ?? 0;
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewData["Title"]</title>
+
+    <link rel="stylesheet" href="~/css/bongro.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <link rel="stylesheet" href="~/admin-template.css"
+          asp-append-version="true" />
+
+    <style>
+        .finance-stats {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 16px;
+            margin-bottom: 18px;
+        }
+
+        .finance-card {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 17px;
+            padding: 19px 21px;
+            min-height: 105px;
+        }
+
+            .finance-card span {
+                display: block;
+                color: #8491a3;
+                font-size: 12px;
+                margin-bottom: 5px;
+            }
+
+            .finance-card strong {
+                display: block;
+                font-size: 23px;
+                font-weight: 800;
+                color: #111827;
+            }
+
+            .finance-card .money-green {
+                color: #16a34a;
+                font-family: 'JetBrains Mono', monospace;
+            }
+
+            .finance-card .money-orange {
+                color: #c2410c;
+                font-family: 'JetBrains Mono', monospace;
+            }
+
+        .finance-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .finance-tabs {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            padding: 4px;
+            background: #e2e8f0;
+            border-radius: 12px;
+        }
+
+        .finance-tab {
+            border: none;
+            background: transparent;
+            padding: 9px 15px;
+            border-radius: 9px;
+            color: #475569;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+            .finance-tab.active {
+                background: #fff;
+                color: #111827;
+                box-shadow: 0 1px 3px rgba(0,0,0,.08);
+            }
+
+        .finance-create {
+            border: none;
+            border-radius: 11px;
+            padding: 11px 17px;
+            background: #c94b0b;
+            color: #fff;
+            font-family: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+
+            .finance-create:hover {
+                background: #a83c08;
+            }
+
+        .finance-table-wrap {
+            background: #fff;
+            border: 1px solid #e2e8f0;
+            border-radius: 17px;
+            overflow-x: auto;
+        }
+
+        .finance-table {
+            width: 100%;
+            min-width: 800px;
+            border-collapse: collapse;
+        }
+
+            .finance-table thead {
+                background: #f8fafc;
+            }
+
+            .finance-table th {
+                padding: 15px 16px;
+                text-align: left;
+                color: #64748b;
+                font-size: 12px;
+                font-weight: 600;
+                white-space: nowrap;
+            }
+
+            .finance-table td {
+                padding: 15px 16px;
+                border-top: 1px solid #edf2f7;
+                font-size: 13px;
+                color: #334155;
+                vertical-align: middle;
+            }
+
+            .finance-table tbody tr:hover {
+                background: #fafafa;
+            }
+
+        .invoice-code {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 600;
+            color: #111827;
+        }
+
+        .invoice-student strong {
+            display: block;
+            color: #111827;
+            font-size: 13px;
+        }
+
+        .invoice-student small {
+            display: block;
+            color: #8491a3;
+            font-size: 11px;
+            margin-top: 3px;
+        }
+
+        .invoice-money {
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: #111827 !important;
+            white-space: nowrap;
+        }
+
+        .invoice-pending {
+            color: #c2410c;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .invoice-paid {
+            color: #16a34a;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .invoice-btn {
+            border: none;
+            border-radius: 20px;
+            padding: 7px 13px;
+            background: #c94b0b;
+            color: #fff;
+            font-size: 11px;
+            font-weight: 700;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+            .invoice-btn:hover {
+                background: #a83c08;
+            }
+
+        .invoice-done {
+            color: #8491a3;
+            font-size: 12px;
+        }
+
+        .finance-empty {
+            padding: 35px;
+            text-align: center;
+            color: #64748b;
+            font-size: 13px;
+        }
+
+        @@media(max-width: 850px) {
+            .finance-stats {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @@media(max-width: 550px) {
+            .finance-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .finance-toolbar {
+                align-items: stretch;
+                flex-direction: column;
+            }
+
+            .finance-tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+
+<body class="dashboard-page admin-page">
+
+    <div class="admin-layout">
+
+        @await Html.PartialAsync("_AdminSidebar", "tuition")
+
+        <main class="admin-main">
+
+            <!-- TIÊU ĐỀ -->
+            <header class="topbar">
+
+                <div>
+                    <span class="eyebrow">TÀI CHÍNH</span>
+                    <h1>Học phí</h1>
+                </div>
+
+                <div class="topbar-right">
+
+                    <a class="logout-link"
+                       asp-controller="DangNhap"
+                       asp-action="Logout">
+                        Đăng xuất
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- THÔNG BÁO -->
+            @if (TempData["ThongBao"] != null)
+            {
+                <section class="panel" style="margin-bottom:14px;">
+                    <b style="color:#16a34a;">
+                        ✓ @TempData["ThongBao"]
+                    </b>
+                </section>
+            }
+
+            <!-- THỐNG KÊ -->
+            <section class="finance-stats">
+
+                <article class="finance-card">
+
+                    <span>Tổng tiền đã xác nhận</span>
+
+                    <strong class="money-green">
+                        @tongDaThanhToan.ToString("N0")đ
+                    </strong>
+
+                </article>
+
+                <article class="finance-card">
+
+                    <span>Hóa đơn chờ xác nhận</span>
+
+                    <strong class="money-orange">
+                        @tongChoXacNhan.ToString("N0")đ
+                    </strong>
+
+                </article>
+
+                <article class="finance-card">
+
+                    <span>Tổng số hóa đơn</span>
+
+                    <strong>
+                        @tongHoaDon hóa đơn
+                    </strong>
+
+                </article>
+
+            </section>
+
+            <!-- BỘ LỌC -->
+            <section class="finance-toolbar">
+
+                <div class="finance-tabs">
+
+                    <button type="button"
+                            class="finance-tab active"
+                            data-filter="all">
+                        Tất cả (@tongHoaDon)
+                    </button>
+
+                    <button type="button"
+                            class="finance-tab"
+                            data-filter="pending">
+                        Chờ xác nhận (@soChoXacNhan)
+                    </button>
+
+                    <button type="button"
+                            class="finance-tab"
+                            data-filter="paid">
+                        Đã xác nhận (@soDaThanhToan)
+                    </button>
+
+                </div>
+
+            </section>
+
+            <!-- DANH SÁCH HÓA ĐƠN -->
+            <section class="finance-table-wrap">
+
+                @if (danhSach == null || !danhSach.Any())
+                {
+                    <div class="finance-empty">
+                        Chưa có hóa đơn nào trong hệ thống.
+                    </div>
+                }
+                else
+                {
+                    <table class="finance-table">
+
+                        <thead>
+                            <tr>
+                                <th>Mã hóa đơn</th>
+                                <th>Học viên</th>
+                                <th>Lớp học</th>
+                                <th>Số tiền</th>
+                                <th>Trạng thái</th>
+                                <th>Thao tác</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            @foreach (var hd in danhSach)
+                            {
+                                var daThanhToan =
+                                hd.TrangThai == TrangThaiHoaDon.DaThanhToan;
+
+                                <tr data-status="@(daThanhToan ? "paid" : "pending")">
+
+                                    <td>
+                                        <span class="invoice-code">
+                                            @hd.MaHoaDon
+                                        </span>
+                                    </td>
+
+                                    <td>
+                                        <div class="invoice-student">
+
+                                            <strong>
+                                                @(hd.HocPhi?.HocVien?.HoTen ?? "Học viên")
+                                            </strong>
+
+                                        </div>
+                                    </td>
+
+                                    <td>
+                                        @(hd.HocPhi?.LopHoc?.Ten ?? "Chưa có lớp")
+                                    </td>
+
+                                    <td class="invoice-money">
+                                        @hd.SoTien.ToString("N0")đ
+                                    </td>
+
+                                    <td>
+
+                                        @if (daThanhToan)
+                                        {
+                                            <span class="invoice-paid">
+                                                Đã xác nhận
+                                            </span>
+                                        }
+                                        else
+                                        {
+                                            <span class="invoice-pending">
+                                                Chờ xác nhận
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                    <td>
+
+                                        @if (!daThanhToan)
+                                        {
+                                            <form asp-action="XacNhanHoaDon"
+                                                  method="post">
+
+                                                @Html.AntiForgeryToken()
+
+                                                <input type="hidden"
+                                                       name="id"
+                                                       value="@hd.Id" />
+
+                                                <button type="submit"
+                                                        class="invoice-btn">
+                                                    Xác nhận thu
+                                                </button>
+
+                                            </form>
+                                        }
+                                        else
+                                        {
+                                            <span class="invoice-done">
+                                                Hoàn tất
+                                            </span>
+                                        }
+
+                                    </td>
+
+                                </tr>
+                            }
+
+                        </tbody>
+
+                    </table>
+                }
+
+            </section>
+
+        </main>
+
+    </div>
+
+    <!-- LỌC HÓA ĐƠN -->
+    <script>
+        document.querySelectorAll('.finance-tab').forEach(button => {
+
+            button.addEventListener('click', function () {
+
+                document.querySelectorAll('.finance-tab')
+                    .forEach(tab => tab.classList.remove('active'));
+
+                this.classList.add('active');
+
+                const filter = this.dataset.filter;
+
+                document.querySelectorAll('.finance-table tbody tr')
+                    .forEach(row => {
+
+                        const status = row.dataset.status;
+
+                        row.style.display =
+                            filter === 'all' || status === filter
+                                ? ''
+                                : 'none';
+                    });
+            });
+
+        });
+    </script>
+</body>
+</html>

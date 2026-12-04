@@ -1,0 +1,51 @@
+@{
+    Layout = null;
+    ViewData["Title"] = "Đăng nhập";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] - Trung tâm bóng rổ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/login.css" asp-append-version="true" />
+</head>
+<body style="margin:0">
+    <div class="bb-login">
+        <partial name="_NenDangNhap" />
+
+        <div class="bb-login-shadow">
+            <section class="bb-login-panel">
+                <svg class="bb-login-mark" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2v20M5 4.5c4 3 4 12 0 15M19 4.5c-4 3-4 12 0 15"/></svg>
+                <div class="bb-login-main">
+                    <h1>ĐĂNG NHẬP</h1>
+                    <p class="bb-login-sub">Dùng tài khoản do trung tâm cấp.</p>
+
+                    @if (TempData["ThongBao"] != null)
+                {
+                    <div class="bb-login-ok" role="status">@TempData["ThongBao"]</div>
+                }
+
+                @if (ViewBag.Error != null)
+                    {
+                        <div class="bb-login-error" role="alert">@ViewBag.Error</div>
+                    }
+
+                    <form asp-controller="DangNhap" asp-action="Login" method="post">
+                    <div class="bb-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg><label class="bb-sr" for="TenDangNhap">Tên đăng nhập</label><input id="TenDangNhap" name="TenDangNhap" type="text" placeholder="Tên đăng nhập" autocomplete="username" required autofocus /></div>
+                    <div class="bb-pill"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg><label class="bb-sr" for="MatKhau">Mật khẩu</label><input id="MatKhau" name="MatKhau" type="password" placeholder="Mật khẩu" autocomplete="current-password" required /></div>
+                    <div class="bb-login-opts">
+                        <label><input type="checkbox" onchange="document.getElementById('MatKhau').type=this.checked?'text':'password'" />Hiện mật khẩu</label>
+                        <a href="#quen">Quên mật khẩu?</a>
+                    </div>
+                    <p id="quen">Liên hệ quản trị viên để được đặt lại mật khẩu.</p>
+                    <button type="submit" class="bb-go">ĐĂNG NHẬP</button>
+                </form>
+                </div>
+                <p class="bb-login-foot">Phụ huynh chưa có tài khoản? <a asp-controller="DangNhap" asp-action="DangKy">Đăng ký</a></p>
+            </section>
+        </div>
+    </div>
+</body>
+</html>

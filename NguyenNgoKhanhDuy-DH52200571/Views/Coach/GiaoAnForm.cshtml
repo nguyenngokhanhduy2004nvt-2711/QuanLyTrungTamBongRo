@@ -1,0 +1,74 @@
+﻿@model GiaoAnFormVM
+@{
+    Layout = null;
+    var laSua = Model.Id > 0;
+    ViewData["Title"] = laSua ? "Sửa giáo án" : "Thêm giáo án";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="mobile-dashboard coach-page">
+    <header class="mobile-header">
+        <div>
+            <span class="eyebrow light">GIÁO ÁN LỚP HỌC</span>
+            <h1>@(laSua ? "Cập nhật giáo án" : "Soạn giáo án mới")</h1>
+            <p>Mỗi lớp lưu một giáo án cho mỗi ngày tập</p>
+        </div>
+        <a class="logout-pill" asp-controller="Coach" asp-action="GiaoAn">Quay lại</a>
+    </header>
+
+    <main class="mobile-content">
+        <form asp-controller="Coach" asp-action="LuuGiaoAn" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+
+            <section class="panel">
+                <div asp-validation-summary="ModelOnly" style="color:#dc2626; margin-bottom:10px;"></div>
+
+                <div style="margin-bottom:14px;">
+                    <label asp-for="LopHocId" style="display:block; font-weight:600; margin-bottom:6px;">Lớp phụ trách</label>
+                    <select asp-for="LopHocId" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d1d5db;">
+                        @foreach (var lop in Model.LopOptions)
+                        {
+                            <option value="@lop.Id">@lop.Ten</option>
+                        }
+                    </select>
+                    <span asp-validation-for="LopHocId" style="color:#dc2626; font-size:13px;"></span>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label asp-for="NgayTap" style="display:block; font-weight:600; margin-bottom:6px;">Ngày tập</label>
+                    <input asp-for="NgayTap" type="date" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d1d5db;" />
+                    <span asp-validation-for="NgayTap" style="color:#dc2626; font-size:13px;"></span>
+                </div>
+
+                <div style="margin-bottom:14px;">
+                    <label asp-for="TieuDe" style="display:block; font-weight:600; margin-bottom:6px;">Tiêu đề buổi tập</label>
+                    <input asp-for="TieuDe" placeholder="VD: Kỹ thuật dẫn bóng và chuyền ngực" style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d1d5db;" />
+                    <span asp-validation-for="TieuDe" style="color:#dc2626; font-size:13px;"></span>
+                </div>
+
+                <div>
+                    <label asp-for="NoiDung" style="display:block; font-weight:600; margin-bottom:6px;">Nội dung chi tiết</label>
+                    <textarea asp-for="NoiDung" rows="8" placeholder="1. Khởi động...&#10;2. Kỹ thuật chính...&#10;3. Bài tập nhóm...&#10;4. Thả lỏng..." style="width:100%; padding:10px 12px; border-radius:10px; border:1px solid #d1d5db; font-family:inherit;"></textarea>
+                    <span asp-validation-for="NoiDung" style="color:#dc2626; font-size:13px;"></span>
+                </div>
+            </section>
+
+            <button type="submit" class="btn btn-primary btn-wide">@(laSua ? "Lưu thay đổi" : "Lưu giáo án") <span>→</span></button>
+        </form>
+    </main>
+
+    <nav class="bottom-nav">
+        <a asp-controller="Coach" asp-action="Index"><span>▦</span>Trang chủ</a>
+        <a asp-controller="Coach" asp-action="DiemDanh"><span>✓</span>Điểm danh</a>
+        <a class="selected" asp-controller="Coach" asp-action="GiaoAn"><span>▣</span>Giáo án</a>
+        <a asp-controller="Coach" asp-action="Index"><span>♙</span>HLV</a>
+    </nav>
+</body>
+</html>

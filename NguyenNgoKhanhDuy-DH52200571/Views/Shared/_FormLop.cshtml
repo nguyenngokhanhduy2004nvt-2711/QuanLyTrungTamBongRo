@@ -1,0 +1,56 @@
+@using NguyenNgoKhanhDuy_DH52200571.Models.Entities
+@model AdminLopHocVM
+@{
+    var dsHocVien = ViewBag.DanhSachHocVien as List<HocVien> ?? new List<HocVien>();
+}
+@if (TempData["Loi"] != null)
+{
+    <section class="panel" style="margin-bottom:14px;"><b style="color:#dc2626;">! @TempData["Loi"]</b></section>
+}
+
+<section class="panel" style="margin-bottom:16px;">
+    <div class="panel-heading"><div><h2>Tạo lớp mới</h2></div></div>
+    <form asp-action="TaoLop" method="post" style="display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); align-items:end;">
+        <label>Tên lớp<input type="text" name="Ten" maxlength="100" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>Khóa học
+            <select name="KhoaHocId" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Chọn khóa --</option>
+                @foreach (var k in Model.DanhSachKhoaHoc) { <option value="@k.Id">@k.Ten</option> }
+            </select>
+        </label>
+        <label>Sĩ số tối đa<input type="number" name="SiSoToiDa" min="1" max="50" value="12" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <label>HLV chính
+            <select name="HlvChinhId" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Chọn HLV --</option>
+                @foreach (var h in Model.DanhSachHlv) { <option value="@h.Id">@h.NguoiDung.HoTen</option> }
+            </select>
+        </label>
+        <label>Trợ giảng (nếu có)
+            <select name="HlvTroGiangId" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Không có --</option>
+                @foreach (var h in Model.DanhSachHlv) { <option value="@h.Id">@h.NguoiDung.HoTen</option> }
+            </select>
+        </label>
+        <label>Ngày khai giảng<input type="date" name="NgayKhaiGiang" style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;" /></label>
+        <button type="submit" class="btn btn-primary" style="padding:10px 14px;">Tạo lớp</button>
+    </form>
+</section>
+
+<section class="panel" style="margin-bottom:16px;">
+    <div class="panel-heading"><div><h2>Ghi danh học viên vào lớp</h2><p>Bị từ chối nếu lớp đủ sĩ số hoặc học viên dưới 18 tuổi chưa có phụ huynh đồng ý</p></div></div>
+    <form asp-action="GhiDanh" method="post" style="display:grid; gap:10px; grid-template-columns:repeat(auto-fit,minmax(190px,1fr)); align-items:end;">
+        <label>Học viên
+            <select name="hocVienId" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Chọn học viên --</option>
+                @foreach (var hv in dsHocVien) { <option value="@hv.Id">@hv.HoTen</option> }
+            </select>
+        </label>
+        <label>Lớp
+            <select name="lopHocId" required style="padding:9px 11px; border-radius:9px; border:1px solid #dce4ef; background:#f8f9fb; font:inherit; width:100%;">
+                <option value="">-- Chọn lớp --</option>
+                @foreach (var lh in Model.DanhSachLop) { <option value="@lh.Id">@lh.Ten</option> }
+            </select>
+        </label>
+        <button type="submit" class="btn btn-primary" style="padding:10px 14px;">Ghi danh</button>
+    </form>
+</section>

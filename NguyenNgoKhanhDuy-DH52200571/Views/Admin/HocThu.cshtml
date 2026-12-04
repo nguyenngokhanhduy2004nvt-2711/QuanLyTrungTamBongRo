@@ -1,0 +1,190 @@
+﻿@model List<NguyenNgoKhanhDuy_DH52200571.Models.Entities.DangKyHocThu>
+
+@{
+    Layout = null;
+    ViewData["Title"] = "Quản lý đăng ký học thử";
+}
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Quản lý đăng ký học thử</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+    <link rel="stylesheet" href="~/admin-template.css" />
+    <style>
+        body {
+            margin: 0;
+            background: #f6f7f9;
+            color: #0d1526;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-main {
+            margin-left: 260px;
+            padding: 30px;
+        }
+
+        .panel {
+            background: white;
+            padding: 22px;
+            border-radius: 12px;
+            margin-top: 20px;
+        }
+
+        .summary {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .summary-item {
+            background: white;
+            padding: 18px;
+            border-radius: 10px;
+            min-width: 160px;
+        }
+
+            .summary-item strong {
+                display: block;
+                font-size: 25px;
+                margin-top: 8px;
+            }
+
+        .table-wrap {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 850px;
+        }
+
+        th, td {
+            padding: 13px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 13px;
+        }
+
+        th {
+            background: #f8fafc;
+        }
+
+        input, select {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+        }
+
+        button {
+            padding: 9px 13px;
+            background: #c84b14;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        .status-form {
+            display: flex;
+            gap: 6px;
+        }
+
+        @@media (max-width: 900px) {
+            .admin-main {
+                margin-left: 0;
+                padding: 15px;
+            }
+        }
+    </style>
+</head>
+<body class="dashboard-page admin-page">
+
+    @await Html.PartialAsync("_AdminSidebar")
+
+    <main class="admin-main">
+        <h1>Đăng ký học thử</h1>
+        <p>Quản lý danh sách đăng ký học thử tại trung tâm</p>
+
+        <div class="summary">
+            <div class="summary-item">
+                Tổng đăng ký
+                <strong>@Model.Count</strong>
+            </div>
+
+            <div class="summary-item">
+                Chờ xử lý
+                <strong>@Model.Count(x => x.TrangThai == "Chờ xử lý")</strong>
+            </div>
+        </div>
+
+        <section class="panel">
+            <h3>Danh sách đăng ký học thử</h3>
+
+            <div class="table-wrap">
+                @if (Model.Any())
+                {
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>STT</th>
+                                <th>Họ tên</th>
+                                <th>Số điện thoại</th>
+                                <th>Ngày sinh</th>
+                                <th>Lớp học</th>
+                                <th>Ngày gửi</th>
+                                <th>Ghi chú</th>
+                                <th>Trạng thái</th>
+                                <th>Cập nhật</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @{
+                                int stt = 1;
+                            }
+
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td>@stt</td>
+                                    <td>@item.HoTen</td>
+                                    <td>@item.SoDienThoai</td>
+                                    <td>@(item.NgaySinh.HasValue? item.NgaySinh.Value.ToString("dd/MM/yyyy") : "Chưa có")</td>
+                                    <td>@(item.LopHoc == null ? "Chưa chọn lớp" : item.LopHoc.Ten)</td>
+                                    <td>@item.NgayGui.ToString("dd/MM/yyyy HH:mm")</td>
+                                    <td>@item.GhiChu</td>
+                                    <td>@item.TrangThai</td>
+                                    <td>
+                                        <form asp-action="CapNhatHocThu" method="post" class="status-form">
+                                            <input type="hidden" name="id" value="@item.Id" />
+
+                                            <select name="trangThai">
+                                                <option value="Chờ xử lý" selected="@(item.TrangThai == "Chờ xử lý")">Chờ xử lý</option>
+                                                <option value="Đã liên hệ" selected="@(item.TrangThai == "Đã liên hệ")">Đã liên hệ</option>
+                                                <option value="Đã xếp lớp" selected="@(item.TrangThai == "Đã xếp lớp")">Đã xếp lớp</option>
+                                                <option value="Từ chối" selected="@(item.TrangThai == "Từ chối")">Từ chối</option>
+                                            </select>
+
+                                            <button type="submit">Lưu</button>
+                                        </form>
+                                    </td>
+                                </tr>
+
+                                stt++;
+                            }
+                        </tbody>
+                    </table>
+                }
+                else
+                {
+                    <p>Chưa có đăng ký học thử.</p>
+                }
+            </div>
+        </section>
+    </main>
+
+</body>
+</html>

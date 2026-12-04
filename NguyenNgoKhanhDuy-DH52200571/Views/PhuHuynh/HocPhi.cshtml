@@ -1,0 +1,71 @@
+﻿@model PhuHuynhHocPhiVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Học phí của con";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="mobile-dashboard parent-page">
+    <header class="mobile-header parent-header">
+        <div>
+            <span class="eyebrow light">KHU VỰC GIA ĐÌNH</span>
+            <h1>Học phí</h1>
+            <p>Học viên: @Model.TenHocVienDangChon</p>
+        </div>
+        <a class="logout-pill" asp-controller="DangNhap" asp-action="Logout">Thoát</a>
+        @if (Model.DanhSachCon.Any())
+        {
+            <div class="child-switch">
+                @foreach (var con in Model.DanhSachCon)
+                {
+                    <a class="@(con.HocVienId == Model.HocVienDangChonId ? "child-active" : "")"
+                       asp-controller="PhuHuynh" asp-action="HocPhi" asp-route-hocVienId="@con.HocVienId">@con.HoTen</a>
+                }
+            </div>
+        }
+    </header>
+
+    <main class="mobile-content parent-content">
+        @if (!Model.DanhSachHocPhi.Any())
+        {
+            <section class="panel">
+                <p>Chưa có gói học phí nào được ghi nhận cho học viên này.</p>
+            </section>
+        }
+        else
+        {
+            @foreach (var hp in Model.DanhSachHocPhi)
+            {
+                <section class="panel parent-extra" style="margin-bottom:12px;">
+                    <div class="panel-heading">
+                        <div>
+                            <h2>@hp.TenLop</h2>
+                            <p>Trạng thái: <b>@hp.TrangThaiLabel</b></p>
+                        </div>
+                        <span class="tag @(hp.SoBuoiConLai <= 2 ? "tag-soft" : "tag-green")">Còn @hp.SoBuoiConLai / @hp.TongSoBuoi buổi</span>
+                    </div>
+                    <div class="info-line"><span>Ngày kích hoạt</span><b>@(hp.NgayKichHoat?.ToString("dd/MM/yyyy") ?? "—")</b></div>
+                    <div class="info-line"><span>Ngày hết hạn</span><b>@(hp.NgayHetHan?.ToString("dd/MM/yyyy") ?? "—")</b></div>
+                    @if (!string.IsNullOrWhiteSpace(hp.MaHoaDon))
+                    {
+                        <div class="info-line"><span>Hóa đơn</span><b>@hp.MaHoaDon · @(hp.SoTien?.ToString("N0") ?? "0")đ</b></div>
+                    }
+                </section>
+            }
+        }
+    </main>
+
+    <nav class="bottom-nav">
+        <a asp-controller="PhuHuynh" asp-action="Index" asp-route-hocVienId="@Model.HocVienDangChonId"><span>⌂</span>Trang chủ</a>
+        <a asp-controller="PhuHuynh" asp-action="LichHoc" asp-route-hocVienId="@Model.HocVienDangChonId"><span>▦</span>Lịch học</a>
+        <a asp-controller="PhuHuynh" asp-action="KetQua" asp-route-hocVienId="@Model.HocVienDangChonId"><span>▤</span>Kết quả</a>
+        <a class="selected" asp-controller="PhuHuynh" asp-action="HocPhi" asp-route-hocVienId="@Model.HocVienDangChonId"><span>◈</span>Học phí</a>
+    </nav>
+</body>
+</html>

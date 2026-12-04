@@ -1,0 +1,75 @@
+﻿@using NguyenNgoKhanhDuy_DH52200571.Models.Entities
+@model PhuHuynhKetQuaVM
+@{
+    Layout = null;
+    ViewData["Title"] = "Kết quả & nhận xét";
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"]</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+</head>
+<body class="mobile-dashboard parent-page">
+    <header class="mobile-header parent-header">
+        <div>
+            <span class="eyebrow light">KHU VỰC GIA ĐÌNH</span>
+            <h1>Kết quả & nhận xét</h1>
+            <p>Học viên: @Model.TenHocVienDangChon</p>
+        </div>
+        <a class="logout-pill" asp-controller="DangNhap" asp-action="Logout">Thoát</a>
+        @if (Model.DanhSachCon.Any())
+        {
+            <div class="child-switch">
+                @foreach (var con in Model.DanhSachCon)
+                {
+                    <a class="@(con.HocVienId == Model.HocVienDangChonId ? "child-active" : "")"
+                       asp-controller="PhuHuynh" asp-action="KetQua" asp-route-hocVienId="@con.HocVienId">@con.HoTen</a>
+                }
+            </div>
+        }
+    </header>
+
+    <main class="mobile-content parent-content">
+        <section class="panel" style="margin-bottom:12px;">
+            <div class="card-kicker">TỔNG QUAN CHUYÊN CẦN</div>
+            <h2 style="margin:6px 0;">@Model.ChuyenCanPhanTram% chuyên cần</h2>
+            <p style="margin:0;">Có mặt: <b>@Model.SoBuoiCoMat</b> · Nghỉ có phép: <b>@Model.SoBuoiVangCoPhep</b> · Nghỉ không phép: <b>@Model.SoBuoiVangKhongPhep</b></p>
+        </section>
+
+        @if (!Model.LichSu.Any())
+        {
+            <section class="panel">
+                <p>Chưa có dữ liệu điểm danh hoặc nhận xét nào cho học viên này.</p>
+            </section>
+        }
+        else
+        {
+            @foreach (var item in Model.LichSu)
+            {
+                var laDat = item.MucDanhGia == MucDanhGia.Dat;
+                <section class="panel feedback-card" style="margin-bottom:12px;">
+                    <div class="feedback-heading">
+                        <span class="card-kicker">@item.NgayBuoiTap.ToString("dd/MM/yyyy") · @item.TrangThaiLabel</span>
+                        @if (!string.IsNullOrWhiteSpace(item.MucDanhGiaLabel))
+                        {
+                            <span class="tag @(laDat ? "tag-green" : "tag-soft")">@item.MucDanhGiaLabel</span>
+                        }
+                    </div>
+                    <p style="margin:8px 0;">@(string.IsNullOrWhiteSpace(item.NhanXet) ? "Chưa có lời nhận xét chi tiết." : item.NhanXet)</p>
+                    <small>@item.TenLop · HLV: @item.TenHlv</small>
+                </section>
+            }
+        }
+    </main>
+
+    <nav class="bottom-nav">
+        <a asp-controller="PhuHuynh" asp-action="Index" asp-route-hocVienId="@Model.HocVienDangChonId"><span>⌂</span>Trang chủ</a>
+        <a asp-controller="PhuHuynh" asp-action="LichHoc" asp-route-hocVienId="@Model.HocVienDangChonId"><span>▦</span>Lịch học</a>
+        <a class="selected" asp-controller="PhuHuynh" asp-action="KetQua" asp-route-hocVienId="@Model.HocVienDangChonId"><span>▤</span>Kết quả</a>
+        <a asp-controller="PhuHuynh" asp-action="HocPhi" asp-route-hocVienId="@Model.HocVienDangChonId"><span>◈</span>Học phí</a>
+    </nav>
+</body>
+</html>

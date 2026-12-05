@@ -1,0 +1,33 @@
+@model ChiTietLopHocVM
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Chi ti?t l?p h?c";
+    ViewData["AdminSection"] = "classes";
+}
+<section class="view-panel">
+    <header class="section-heading">
+        <div><span class="eyebrow">L?P H?C</span><h2>@Model.LopHoc.Ten</h2></div>
+        <a class="btn btn-primary" asp-action="LopHoc">Quay l?i</a>
+    </header>
+    <section class="stat-grid">
+        <article class="stat-card"><span>S? s? hi?n t?i</span><strong>@Model.SoHocVien/@Model.LopHoc.SiSoToiDa</strong><small>@Model.LopHoc.TrangThai</small></article>
+        <article class="stat-card"><span>Khóa h?c</span><strong>@(Model.LopHoc.KhoaHoc?.Ten ?? "—")</strong><small>@(Model.LopHoc.KhoaHoc?.DonGia.ToString("N0") ?? "0")?</small></article>
+        <article class="stat-card"><span>HLV chính</span><strong>@(Model.LopHoc.HlvChinh?.NguoiDung?.HoTen ?? "—")</strong><small>Khai gi?ng @Model.LopHoc.NgayKhaiGiang.ToString("dd/MM/yyyy")</small></article>
+    </section>
+    <section class="panel data-panel" style="margin-top:20px;">
+        <div class="panel-heading"><div><h2>Danh sách h?c viên</h2><p>Ch? tính ??ng ký ?ã kích ho?t vào s? s?</p></div></div>
+        @if (!Model.DanhSachDangKy.Any()) { <p class="empty-state">Ch?a có h?c viên ??ng ký.</p> }
+        @foreach (var dk in Model.DanhSachDangKy)
+        {
+            <div class="info-line"><span><b>@(dk.HocVien?.HoTen ?? "H?c viên")</b></span><small>@dk.TrangThai · @dk.NgayGui.ToString("dd/MM/yyyy")</small></div>
+        }
+    </section>
+    <section class="panel data-panel" style="margin-top:20px;">
+        <div class="panel-heading"><div><h2>L?ch h?c</h2><p>Ki?m tra sân và HLV ph? trách</p></div></div>
+        @if (!Model.DanhSachCaHoc.Any()) { <p class="empty-state">Ch?a có ca h?c.</p> }
+        @foreach (var ca in Model.DanhSachCaHoc)
+        {
+            <div class="info-line"><span><b>@ca.GioBatDau.ToString("dd/MM/yyyy HH:mm") – @ca.GioKetThuc.ToString("HH:mm")</b><small>@(ca.San?.Ten ?? "Sân") · @(ca.Hlv?.NguoiDung?.HoTen ?? "HLV")</small></span><small>@ca.TrangThai</small></div>
+        }
+    </section>
+</section>

@@ -191,9 +191,10 @@ namespace NguyenNgoKhanhDuy_DH52200571.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("HocVienId");
-
                     b.HasIndex("LopHocId");
+
+                    b.HasIndex("HocVienId", "LopHocId")
+                        .IsUnique();
 
                     b.ToTable("DangKyLop");
                 });
@@ -267,7 +268,8 @@ namespace NguyenNgoKhanhDuy_DH52200571.Migrations
 
                     b.HasKey("Id");
 
-                    b.HasIndex("LopHocId");
+                    b.HasIndex("LopHocId", "NgayTap")
+                        .IsUnique();
 
                     b.ToTable("GiaoAn");
                 });
@@ -541,6 +543,10 @@ namespace NguyenNgoKhanhDuy_DH52200571.Migrations
 
                     b.Property<bool>("DaDuyet")
                         .HasColumnType("bit");
+
+                    b.Property<string>("Email")
+                        .HasMaxLength(150)
+                        .HasColumnType("nvarchar(150)");
 
                     b.Property<string>("HoTen")
                         .IsRequired()

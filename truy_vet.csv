@@ -1,0 +1,14 @@
+MaYeuCau,ChucNang,TepChinh,TrangThai,BangChung,GhiChu
+FR-01,Dang ky phu huynh,Controllers/DangNhapController.cs,Da co,evidence/FR01-01.png,Can chay kiem thu thuc te
+FR-02,Ghi danh va dieu kien tuoi,Controllers/AdminController.cs,Da co,evidence/FR02-01.png,Can chay kiem thu thuc te
+FR-03,Duyet dang ky va hoc phi,Controllers/AdminController.cs,Da co,evidence/FR03-01.png,Can chay kiem thu thuc te
+FR-04,Doi lich thay HLV va chong trung,Controllers/AdminController.cs;Views/Shared/_FormCa.cshtml,Da bo sung,evidence/FR04-01.png,Can chay 5 ca kiem thu trong tests/README.md
+FR-05,Diem danh,Controllers/CoachController.cs,Da co,evidence/FR05-01.png,Can chay kiem thu thuc te
+FR-06,Hoc phi va hoa don,Controllers/AdminController.cs,Da co,evidence/FR06-01.png,Can chay kiem thu thuc te
+FR-07,Bang luong,Controllers/AdminController.cs,Da co,evidence/FR07-01.png,Can chay kiem thu thuc te
+FR-08,Giao an va thong bao,Controllers/AdminThongBaoController.cs,Da co,evidence/FR08-01.png,Can chay kiem thu thuc te
+FR-09,Bao cao,Controllers/AdminController.cs,Da co,evidence/FR09-01.png,Can chay kiem thu thuc te
+NFR-01,Bam mat khau,Controllers/DangNhapController.cs;Data/DuLieuMau.cs,Da kiem tra,evidence/NFR01-01.png,Su dung PasswordHasher va SuccessRehashNeeded
+NFR-02,Bao ve du lieu hoc vien,Controllers/PhuHuynhController.cs,Da bo sung,evidence/NFR02-01.png,Khong fallback sang phu huynh dau tien
+NFR-04,Phien va khoa dang nhap,Program.cs;Controllers/DangNhapController.cs,Da co,evidence/NFR04-01.png,Can chay kiem thu thuc te
+NFR-06,Giao dien dien thoai,Views,Can kiem thu,evidence/NFR06-01.png,Chua co Docker Compose trong workspace

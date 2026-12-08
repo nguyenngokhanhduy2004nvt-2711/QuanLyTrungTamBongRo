@@ -1,0 +1,19 @@
+BAN DA DON - DU AN QUAN LY TRUNG TAM BONG RO
+
+1. Bo ma nguon chinh duoc lay tu nhanh Git local: master.
+2. Thu muc .git duoc giu lai; remote origin van tro den GitHub:
+   https://github.com/nguyenngokhanhduy2004nvt-2711/QuanLyTrungTamBongRo.git
+3. Da giu lai giao dien dang nhap hien tai (login.css) va cau hinh appsettings.json,
+   appsettings.Development.json tu ban ZIP ban dau.
+4. Da giu lai trang Admin/ChiTietLopHoc va phan action/ViewModel lien quan.
+5. Da giu lai docs/, data/, tests/, evidence/.
+6. Khong dua vao ban da don cac thu muc .vs, bin, obj, ban sao du an long nhau,
+   cac context/model cu trung lap va backup patch; ban ZIP goc van con nguyen.
+
+LUU Y QUAN TRONG:
+- Chua chay build/test duoc trong moi truong kiem tra vi khong co .NET SDK.
+- Chua ket noi SQL Server de doi chieu __EFMigrationsHistory. Vi vay KHONG xoa DB,
+  KHONG chay lenh xoa database, va chua bam Run/F5 de tu dong Migrate tren DB dang dung
+  cho den khi doi chieu lich su migration voi CSDL.
+- Mo file NguyenNgoKhanhDuy-DH52200571.sln o thu muc goc cua ban da don.
+- appsettings.json la cau hinh local duoc sao chep tu ban ZIP; khong chia se cong khai.

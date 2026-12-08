@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using NguyenNgoKhanhDuy_DH52200571.Models.Entities;
 
@@ -67,6 +67,7 @@ namespace NguyenNgoKhanhDuy_DH52200571.Models
 
     public class TaoCaHocInputVM
     {
+        public int Id { get; set; }
         public int LopHocId { get; set; }
         public int SanId { get; set; }
         public int HlvId { get; set; }
@@ -121,5 +122,15 @@ namespace NguyenNgoKhanhDuy_DH52200571.Models
         public decimal ThuLaoCa { get; set; }
         public decimal ThuLaoTroGiang { get; set; }
         public string? TaiKhoanNganHang { get; set; }
+    }
+
+
+    // ViewModel cho trang chi tiết lớp học được giữ lại từ phiên bản hiện tại.
+    public class ChiTietLopHocVM
+    {
+        public LopHoc LopHoc { get; set; } = null!;
+        public int SoHocVien { get; set; }
+        public List<DangKyLop> DanhSachDangKy { get; set; } = new();
+        public List<CaHoc> DanhSachCaHoc { get; set; } = new();
     }
 }

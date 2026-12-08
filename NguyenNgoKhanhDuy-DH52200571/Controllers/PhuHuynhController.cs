@@ -37,9 +37,7 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
                 ? await _db.PhuHuynhs
                     .Include(p => p.NguoiDung)
                     .FirstOrDefaultAsync(p => p.NguoiDungId == nguoiDungId.Value)
-                : await _db.PhuHuynhs
-                    .Include(p => p.NguoiDung)
-                    .FirstOrDefaultAsync();
+                : null;
 
             var tenPhuHuynh = phuHuynh?.NguoiDung?.HoTen
                 ?? HttpContext.Session.GetString("HoTen")
@@ -58,7 +56,9 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
                 })
                 .ToListAsync();
 
-            var conChon = dsCon.FirstOrDefault(c => c.HocVienId == hocVienId) ?? dsCon.FirstOrDefault();
+            var conChon = hocVienId.HasValue
+                ? dsCon.FirstOrDefault(c => c.HocVienId == hocVienId.Value)
+                : dsCon.FirstOrDefault();
             return (phuHuynh, dsCon, conChon, tenPhuHuynh);
         }
 

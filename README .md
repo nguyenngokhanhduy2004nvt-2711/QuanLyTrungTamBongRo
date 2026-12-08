@@ -39,6 +39,19 @@ SQL Server trong container khởi động chậm; ứng dụng tự thử kết 
 - `Data/` DbContext và dữ liệu mẫu; `Migrations/` migration EF Core
 - `Views/` giao diện Razor; `wwwroot/` CSS và tệp tĩnh
 
+
+## Tiến độ thực hiện theo tuần
+
+Các báo cáo tiến độ được lưu riêng trong thư mục `docs/bao_cao_tuan/`:
+
+| Tuần | Nội dung |
+|---|---|
+| [Tuần 7](docs/bao_cao_tuan/tuan_07.md) | Tiếp tục tích hợp đăng nhập, phân quyền và các chức năng quản lý học viên, huấn luyện viên, lớp học; ghi nhận kiểm thử sĩ số và quyền truy cập. |
+| [Tuần 8](docs/bao_cao_tuan/tuan_08.md) | Hoàn thiện/kiểm tra quy tắc trùng lịch, công nợ, gửi email và chuẩn bị ca kiểm thử. |
+| [Tuần 9](docs/bao_cao_tuan/tuan_09.md) | Bổ sung minh chứng kiểm thử, rà soát database và ghi nhận khó khăn triển khai Docker do giới hạn RAM của máy. |
+
+> Trạng thái trong các báo cáo tuần được tổng hợp từ mã nguồn và ảnh minh chứng hiện có. Những nội dung chưa có kết quả kiểm thử hoặc commit riêng được ghi rõ là cần xác minh; không xem việc có mã nguồn là bằng chứng đã kiểm thử hoàn tất.
+
 ## Phạm vi
 Có: học viên, phụ huynh, HLV, lớp, ghi danh theo sĩ số, lịch sân không trùng, điểm danh, học phí và công nợ,
 đăng ký học thử, cổng phụ huynh, báo cáo. Không có: thanh toán thật, ứng dụng di động native, kết nối hệ thống của Trường.

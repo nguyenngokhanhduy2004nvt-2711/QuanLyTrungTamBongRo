@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
@@ -90,9 +91,10 @@ public class DangNhapController : Controller
     public IActionResult DangKy() => View();
 
     [HttpPost, ValidateAntiForgeryToken]
-    public async Task<IActionResult> DangKy(string hoTen, string soDienThoai, string tenDangNhap, string matKhau, string nhapLaiMatKhau)
+    public async Task<IActionResult> DangKy(string hoTen, string email, string soDienThoai, string tenDangNhap, string matKhau, string nhapLaiMatKhau)
     {
         hoTen = (hoTen ?? "").Trim();
+        email = (email ?? "").Trim();
         soDienThoai = (soDienThoai ?? "").Trim();
         tenDangNhap = (tenDangNhap ?? "").Trim();
         matKhau ??= "";
@@ -101,6 +103,7 @@ public class DangNhapController : Controller
         string? loi = null;
         if (hoTen.Length < 2 || hoTen.Length > 100) loi = "Họ tên phải từ 2 đến 100 ký tự.";
         else if (!Regex.IsMatch(soDienThoai, @"^0\d{9}$")) loi = "Số điện thoại gồm 10 chữ số và bắt đầu bằng 0.";
+        else if (!new EmailAddressAttribute().IsValid(email)) loi = "Email không hợp lệ.";
         else if (!Regex.IsMatch(tenDangNhap, @"^[a-zA-Z0-9._]{4,50}$")) loi = "Tên đăng nhập gồm 4 đến 50 ký tự: chữ không dấu, số, dấu chấm hoặc gạch dưới.";
         else if (matKhau.Length < 8 || !matKhau.Any(char.IsLetter) || !matKhau.Any(char.IsDigit)) loi = "Mật khẩu tối thiểu 8 ký tự, gồm cả chữ và số.";
         else if (matKhau != nhapLaiMatKhau) loi = "Mật khẩu nhập lại không khớp.";
@@ -109,11 +112,11 @@ public class DangNhapController : Controller
         if (loi != null)
         {
             ViewBag.Error = loi;
-            ViewBag.HoTen = hoTen; ViewBag.SoDienThoai = soDienThoai; ViewBag.TenDangNhap = tenDangNhap;
+            ViewBag.HoTen = hoTen; ViewBag.Email = email; ViewBag.SoDienThoai = soDienThoai; ViewBag.TenDangNhap = tenDangNhap;
             return View();
         }
 
-        var user = new NguoiDung { TenDangNhap = tenDangNhap, VaiTro = VaiTros.PhuHuynh, HoTen = hoTen, SoDienThoai = soDienThoai, DaDuyet = false };
+        var user = new NguoiDung { TenDangNhap = tenDangNhap, VaiTro = VaiTros.PhuHuynh, HoTen = hoTen, Email = email, SoDienThoai = soDienThoai, DaDuyet = false };
         user.MatKhauHash = _hasher.HashPassword(user, matKhau);
         _db.NguoiDungs.Add(user);
         _db.PhuHuynhs.Add(new PhuHuynh { NguoiDung = user, LienHeKhanCap = soDienThoai });

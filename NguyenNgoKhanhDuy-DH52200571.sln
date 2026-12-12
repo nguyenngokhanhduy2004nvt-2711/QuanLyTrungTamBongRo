@@ -5,6 +5,8 @@ VisualStudioVersion = 17.14.37906.3
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "NguyenNgoKhanhDuy-DH52200571", "NguyenNgoKhanhDuy-DH52200571\NguyenNgoKhanhDuy-DH52200571.csproj", "{B91CAC61-C472-4457-BB68-881421123725}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "BongRo.Tests", "tests\BongRo.Tests\BongRo.Tests.csproj", "{5A1B7C20-3D4E-4F60-8A9B-0C1D2E3F4A5B}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -15,6 +17,10 @@ Global
 		{B91CAC61-C472-4457-BB68-881421123725}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{B91CAC61-C472-4457-BB68-881421123725}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{B91CAC61-C472-4457-BB68-881421123725}.Release|Any CPU.Build.0 = Release|Any CPU
+		{5A1B7C20-3D4E-4F60-8A9B-0C1D2E3F4A5B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{5A1B7C20-3D4E-4F60-8A9B-0C1D2E3F4A5B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{5A1B7C20-3D4E-4F60-8A9B-0C1D2E3F4A5B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{5A1B7C20-3D4E-4F60-8A9B-0C1D2E3F4A5B}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

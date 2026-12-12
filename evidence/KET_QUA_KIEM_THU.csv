@@ -1,0 +1,20 @@
+Ma_TC,FR_NFR,Mo_ta,Ten_test_xUnit,Ket_qua,Ngay_chay,Bang_chung
+TC-FR01-01,FR-01,Dang nhap Admin chuyen den trang Admin,FR01_DangNhapDungVaiTro,,,evidence/FR-01/
+TC-FR01-02,FR-01,Dang nhap HLV chuyen den trang Coach,FR01_DangNhapDungVaiTro,,,evidence/FR-01/
+TC-FR01-03,FR-01,Dang nhap Phu huynh chuyen den cong phu huynh,FR01_DangNhapDungVaiTro,,,evidence/FR-01/
+TC-FR01-04,FR-01,Sai mat khau khong tao phien,TC_FR01_04,,,evidence/FR-01/
+TC-NFR01-02,NFR-01,Sai mat khau 5 lan thi khoa tam,TC_NFR01_02,,,evidence/NFR-01/
+TC-FR02-01,FR-02,Hoc vien duoi 18 tuoi chua co dong y phu huynh bi tu choi ghi danh,TC_FR02_01,,,evidence/FR-02/
+TC-FR03-01,FR-03,Ghi danh vao lop da du si so bi tu choi,TC_FR03_01,,,evidence/FR-03/
+TC-FR03-02,FR-03,Ghi danh hop le tao dang ky ChoDuyet,TC_FR03_02,,,evidence/FR-03/
+TC-FR03-03,FR-03,Ghi danh trung lop bi tu choi,TC_FR03_03,,,evidence/FR-03/
+TC-FR04-01,FR-04,Hai ca cung san gio giao nhau: ca thu hai bi tu choi,TC_FR04_01,,,evidence/FR-04/
+TC-FR04-02,FR-04,Hai ca cung HLV gio giao nhau: ca thu hai bi tu choi,TC_FR04_02,,,evidence/FR-04/
+TC-FR04-03,FR-04,Cung san khac gio duoc phep (ca bien),TC_FR04_03,,,evidence/FR-04/
+TC-FR04-04,FR-04,HLV chinh trung tro giang bi tu choi (ca loi),TC_FR04_04,,,evidence/FR-04/
+TC-FR04-05,FR-04,Ca da huy khong gay trung (ca bien),TC_FR04_05,,,evidence/FR-04/
+TC-NFR02-01,NFR-02,Phu huynh A goi hocVienId cua con phu huynh B: khong tra du lieu B,TC_NFR02_01,,,evidence/NFR-02/
+TC-NFR02-02,NFR-02,Khong dang nhap khong chon duoc hoc vien nao,TC_NFR02_02,,,evidence/NFR-02/
+TC-NFR05-01,NFR-05,Gui form hoc thu qua 3 lan trong 10 phut tu mot IP: lan 4 bi tu choi,TC_NFR05_01,,,evidence/NFR-05/
+TC-NFR05-02,NFR-05,Hai IP khac nhau khong anh huong nhau (ca bien),TC_NFR05_02,,,evidence/NFR-05/
+TC-NFR05-03,NFR-05,So dien thoai sai dinh dang bi tu choi (3 ca loi),TC_NFR05_03,,,evidence/NFR-05/

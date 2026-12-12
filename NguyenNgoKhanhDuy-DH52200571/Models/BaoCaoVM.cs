@@ -16,9 +16,14 @@ namespace NguyenNgoKhanhDuy_DH52200571.Models
         public List<CongNoLopVM> CongNoTheoLop { get; set; }
             = new List<CongNoLopVM>();
 
+        public List<CongNoHocVienVM> CongNoTheoHocVien { get; set; }
+            = new List<CongNoHocVienVM>();
+
         public decimal TongThuThang { get; set; }
         public decimal TongPhaiThu { get; set; }
         public decimal TongDaThu { get; set; }
+        public int TongCaDay { get; set; }
+        public decimal TongChiLuong { get; set; }
     }
 
     public class SiSoLopVM
@@ -39,6 +44,14 @@ namespace NguyenNgoKhanhDuy_DH52200571.Models
 
     public class CongNoLopVM
     {
+        public string TenLop { get; set; } = "";
+        public decimal PhaiThu { get; set; }
+        public decimal DaThu { get; set; }
+    }
+
+    public class CongNoHocVienVM
+    {
+        public string HoTen { get; set; } = "";
         public string TenLop { get; set; } = "";
         public decimal PhaiThu { get; set; }
         public decimal DaThu { get; set; }

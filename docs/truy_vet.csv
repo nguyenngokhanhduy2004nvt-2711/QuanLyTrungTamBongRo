@@ -1,9 +1,17 @@
-ma_yeu_cau,muc_do,noi_dung_chuc_nang,trang_thai,ghi_chu
-FR-01,Bat buoc,Dang nhap va phan quyen 3 vai tro (Admin - HLV - Phu huynh),Chua lam,Uu tien lam dau tien
-FR-02,Bat buoc,Admin quan ly danh sach HLV va hoc vien,Chua lam,
-FR-03,Bat buoc,Quan ly lop hoc co gioi han si so,Chua lam,
-FR-04,Bat buoc,Xep lich tap chan trung gio (ke ca doi lich va day thay),Chua lam,
-FR-05,Bat buoc,HLV thuc hien diem danh hoc vien theo buoi,Chua lam,
-FR-06,Bat buoc,Quan ly hoc phi va tinh so buoi hoc con lai,Chua lam,
-FR-07,Bat buoc,Tinh bang luong HLV va ghi nhat ky tai chinh,Chua lam,
-FR-08,Nen co,Quan ly giao an thong bao va hop thu gop y,Chua lam,Lam sau khi xong cac FR bat buoc
+Ma,Ten,Muc,Trang_thai,Phan_tram,Bang_chung,Ghi_chu
+FR-01,Dang nhap theo vai tro,Bat buoc,XC,80,evidence/FR-01/,Chuyen XB khi TC-FR01-01..04 Dat
+FR-02,Hoc vien va phu huynh,Bat buoc,XC,80,evidence/FR-02/,Chuyen XB khi TC-FR02-01 Dat
+FR-03,Lop va si so,Bat buoc,XC,80,evidence/FR-03/,Chuyen XB khi TC-FR03-01..03 Dat
+FR-04,Lich khong trung,Bat buoc,XC,80,evidence/FR-04/,Chuyen XB khi TC-FR04-01..05 Dat
+FR-05,Diem danh,Bat buoc,XC,70,evidence/FR-05/,TC-FR05-01 moi tao mot CaHoc va dem ban ghi; chua goi CoachController de doi chieu 2 anh diem danh
+FR-06,Hoc phi va cong no,Bat buoc,XC,70,evidence/FR-06/,Co anh doi chieu cong no; chua co ca xUnit
+FR-07,Dang ky hoc thu,Bat buoc,XC,60,,Can them gioi han gui theo IP (NFR-05)
+FR-08,Cong phu huynh,Bat buoc,XC,70,evidence/FR-08/,TC-FR08-01 chi gan va doc Session gia; chua kiem tra cong phu huynh
+FR-09,Bao cao,Bat buoc,XC,70,evidence/FR-09/,TC-FR09-01 chi dem ban ghi; chua goi AdminController.BaoCao
+FR-10,Nhac lich qua email,Nen co,XC,60,,Gui thu email thu nghiem duoc; chua chung minh nhac lich tu dong
+NFR-01,Bam mat khau,,XC,80,evidence/NFR-01/,PasswordHasher; chuyen XB khi TC-NFR01-02 Dat
+NFR-03,Du lieu demo la du lieu gia,,XB,100,README.md,
+NFR-02,Bao ve du lieu hoc vien,,XC,80,evidence/NFR-02/,TC-NFR02-01..02; chuyen XB khi Dat
+NFR-04,Docker Compose mot lenh,,DL,,,May 3.8GB RAM khong du cho SQL Server container
+NFR-05,Gioi han form hoc thu theo IP,,XC,80,evidence/NFR-05/,TC-NFR05-01..03; chuyen XB khi Dat
+NFR-06,Giao dien 375px,,XC,70,evidence/NFR-06/,Da co 8 anh Admin, HLV, phu huynh; con thieu trang chu, dang nhap va form hoc thu

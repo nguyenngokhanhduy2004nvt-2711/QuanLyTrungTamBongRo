@@ -12,6 +12,13 @@ namespace NguyenNgoKhanhDuy_DH52200571.Models
         public bool LaThangHienTai { get; set; }
     }
 
+    public class EmailFormVM
+    {
+        public string EmailNhan { get; set; } = "";
+        public string TieuDe { get; set; } = "";
+        public string NoiDung { get; set; } = "";
+    }
+
     public class HoatDongGanDayVM
     {
         public string TieuDe { get; set; } = "";
@@ -49,6 +56,7 @@ namespace NguyenNgoKhanhDuy_DH52200571.Models
 
     public class TaoLopInputVM
     {
+        public int Id { get; set; }
         public string Ten { get; set; } = "";
         public int KhoaHocId { get; set; }
         public int SiSoToiDa { get; set; } = 20;
@@ -130,6 +138,8 @@ namespace NguyenNgoKhanhDuy_DH52200571.Models
     {
         public LopHoc LopHoc { get; set; } = null!;
         public int SoHocVien { get; set; }
+        public List<KhoaHoc> DanhSachKhoaHoc { get; set; } = new();
+        public List<HuanLuyenVien> DanhSachHlv { get; set; } = new();
         public List<DangKyLop> DanhSachDangKy { get; set; } = new();
         public List<CaHoc> DanhSachCaHoc { get; set; } = new();
     }

@@ -30,6 +30,7 @@ public class NguoiDung
     [Required] public string MatKhauHash { get; set; } = "";          // băm một chiều, không lưu mật khẩu gốc
     [Required, MaxLength(20)] public string VaiTro { get; set; } = "";
     [Required, MaxLength(100)] public string HoTen { get; set; } = "";
+    [EmailAddress, MaxLength(150)] public string? Email { get; set; }
     [MaxLength(20)] public string? SoDienThoai { get; set; }
     [MaxLength(300)] public string? AnhDaiDien { get; set; }
     public bool DaDuyet { get; set; } = true;                          // phụ huynh tự đăng ký thì chờ Admin duyệt

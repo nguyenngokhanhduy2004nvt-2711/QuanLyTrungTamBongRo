@@ -1,0 +1,45 @@
+@model EmailFormVM
+@{
+    Layout = "~/Views/Shared/_AdminLayout.cshtml";
+    ViewData["Title"] = "Gửi email";
+    ViewData["AdminSection"] = "email";
+}
+<section class="view-panel">
+    <header class="section-heading">
+        <div><span class="eyebrow">THÔNG BÁO</span><h2>Gửi email</h2></div>
+    </header>
+
+    @if (TempData["ThongBao"] != null)
+    {
+        <div class="alert alert-success">@TempData["ThongBao"]</div>
+    }
+    @if (TempData["Loi"] != null)
+    {
+        <div class="alert alert-danger">@TempData["Loi"]</div>
+        @if (TempData["LoiChiTiet"] != null)
+        {
+            <div class="alert alert-danger"><small>@TempData["LoiChiTiet"]</small></div>
+        }
+    }
+
+    <section class="panel data-panel">
+        <div class="panel-heading"><div><h2>Gửi email thủ công</h2><p>Nhập địa chỉ người nhận và nội dung cần gửi.</p></div></div>
+        <form asp-action="Send" method="post" style="display:grid;gap:14px;max-width:760px;">
+            @Html.AntiForgeryToken()
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <label>Email người nhận
+                <input asp-for="EmailNhan" type="email" maxlength="150" required style="width:100%;padding:10px;border:1px solid #dce4ef;border-radius:9px;" />
+                <span asp-validation-for="EmailNhan" class="text-danger"></span>
+            </label>
+            <label>Tiêu đề
+                <input asp-for="TieuDe" maxlength="200" required style="width:100%;padding:10px;border:1px solid #dce4ef;border-radius:9px;" />
+                <span asp-validation-for="TieuDe" class="text-danger"></span>
+            </label>
+            <label>Nội dung
+                <textarea asp-for="NoiDung" maxlength="5000" rows="8" required style="width:100%;padding:10px;border:1px solid #dce4ef;border-radius:9px;"></textarea>
+                <span asp-validation-for="NoiDung" class="text-danger"></span>
+            </label>
+            <button type="submit" class="btn btn-primary" style="width:max-content;">Gửi email</button>
+        </form>
+    </section>
+</section>

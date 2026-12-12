@@ -1,5 +1,6 @@
 using Microsoft.EntityFrameworkCore;
 using NguyenNgoKhanhDuy_DH52200571.Data;
+using NguyenNgoKhanhDuy_DH52200571.Services;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -10,6 +11,8 @@ builder.Services.AddControllersWithViews();
 
 builder.Services.AddDbContext<BongRoContext>(options =>
     options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection")));
+builder.Services.Configure<EmailSettings>(builder.Configuration.GetSection("Email"));
+builder.Services.AddScoped<IEmailService, EmailService>();
 
 builder.Services.AddDistributedMemoryCache();
 builder.Services.AddSession(options =>

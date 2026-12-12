@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Trung t�m b�ng r?</title>
+    <link rel="stylesheet" href="~/css/bongro.css" />
+    <link rel="stylesheet" href="~/admin-template.css" asp-append-version="true" />
+</head>
+<body class="dashboard-page admin-page">
+    <div class="admin-layout">
+        @await Html.PartialAsync("_AdminSidebar", ViewData["AdminSection"]?.ToString() ?? "overview")
+        <main class="admin-main">
+            @RenderBody()
+        </main>
+    </div>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

@@ -39,6 +39,8 @@ public class BongRoContext : DbContext
         b.Entity<HuanLuyenVien>().HasIndex(x => x.NguoiDungId).IsUnique();
         b.Entity<PhuHuynh>().HasIndex(x => x.NguoiDungId).IsUnique();
         b.Entity<DiemDanh>().HasIndex(x => new { x.CaHocId, x.HocVienId }).IsUnique();
+        b.Entity<DangKyLop>().HasIndex(x => new { x.HocVienId, x.LopHocId }).IsUnique();
+        b.Entity<GiaoAn>().HasIndex(x => new { x.LopHocId, x.NgayTap }).IsUnique();
         b.Entity<HoaDon>().HasIndex(x => x.MaHoaDon).IsUnique();
         b.Entity<BangLuong>().HasIndex(x => new { x.HlvId, x.Nam, x.Thang }).IsUnique();
 

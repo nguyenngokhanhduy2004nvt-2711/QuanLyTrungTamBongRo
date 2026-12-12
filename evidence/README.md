@@ -1,12 +1,4 @@
-# B?ng ch?ng ki?m th?
+# Báº±ng chá»©ng kiá»ƒm thá»­
 
-L?u ?nh màn hình, log ch?y và k?t qu? ki?m th? t?i ?ây. Không l?u m?t kh?u th?t, chu?i k?t n?i ho?c d? li?u cá nhân ngoài d? li?u m?u.
-
-Quy ??c tên t?p: `<ma-yeu-cau>-<so-thu-tu>-<mo-ta>`, ví d? `FR04-01-trung-san.png`.
-
-Các b?ng ch?ng c?n b? sung khi ch?y th?c t?:
-
-- FR-04: t? ch?i trùng sân, trùng HLV, ??i l?ch và thay HLV.
-- NFR-01: k?t qu? ??ng nh?p và giá tr? hash trong CSDL ?ã che thông tin nh?y c?m.
-- NFR-02: ph? huynh không ??c ???c d? li?u h?c viên không thu?c quy?n.
-- NFR-01/NFR-04/NFR-06: log ch?y ?ng d?ng, Docker Compose n?u có môi tr??ng Compose và ?nh giao di?n ?i?n tho?i.
+áº¢nh chá»¥p vÃ  log Ä‘áº·t theo tá»«ng yÃªu cáº§u: `evidence/FR-01/`, `evidence/FR-02/`, ...
+TÃªn áº£nh theo mÃ£ ca kiá»ƒm thá»­, vÃ­ dá»¥ `TC-FR02-02.png`. MÃ£ TC láº¥y tá»« `KET_QUA_KIEM_THU.csv`.

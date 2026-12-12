@@ -12,6 +12,7 @@ using NguyenNgoKhanhDuy_DH52200571.Data;
 using NguyenNgoKhanhDuy_DH52200571.Filters;
 using NguyenNgoKhanhDuy_DH52200571.Models;
 using NguyenNgoKhanhDuy_DH52200571.Models.Entities;
+using NguyenNgoKhanhDuy_DH52200571.Services;
 
 namespace NguyenNgoKhanhDuy_DH52200571.Controllers
 {
@@ -20,10 +21,12 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
     {
         private static readonly CultureInfo Vi = new CultureInfo("vi-VN");
         private readonly BongRoContext _db;
+        private readonly IEmailService _emailService;
 
-        public AdminController(BongRoContext db)
+        public AdminController(BongRoContext db, IEmailService emailService)
         {
             _db = db;
+            _emailService = emailService;
         }
 
         private string LayTenAdmin()
@@ -112,7 +115,7 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
             }
 
             var hdMoi = await _db.HoaDons
-                .Include(h => h.HocPhi).ThenInclude(hp => hp.HocVien)
+                .Include(h => h.HocPhi).ThenInclude(hp => hp.HocVien).ThenInclude(hv => hv.PhuHuynh).ThenInclude(p => p.NguoiDung)
                 .OrderByDescending(h => h.NgayDong ?? DateTime.MinValue)
                 .ThenByDescending(h => h.Id)
                 .Take(2)
@@ -397,14 +400,19 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
 
         private async Task<string?> KiemTraTrungCaAsync(TaoCaHocInputVM input)
         {
+            var loi = new List<string>();
+
             if (!await _db.Sans.AnyAsync(s => s.Id == input.SanId && s.DangMo))
-                return "Sân tập không tồn tại hoặc đã đóng.";
+                loi.Add("Sân tập không tồn tại hoặc đã đóng.");
             if (!await _db.LopHocs.AnyAsync(l => l.Id == input.LopHocId && l.TrangThai == TrangThaiLop.DangMo))
-                return "Lớp học không tồn tại hoặc đã đóng.";
+                loi.Add("Lớp học không tồn tại hoặc đã đóng.");
             if (!await _db.HuanLuyenViens.AnyAsync(h => h.Id == input.HlvId))
-                return "Huấn luyện viên không tồn tại.";
+                loi.Add("Huấn luyện viên không tồn tại.");
             if (input.TroGiangId.HasValue && input.TroGiangId.Value > 0 && input.TroGiangId == input.HlvId)
-                return "HLV chính và trợ giảng phải là hai người khác nhau.";
+                loi.Add("HLV chính và trợ giảng phải là hai người khác nhau.");
+
+            if (loi.Count > 0)
+                return string.Join(" ", loi);
 
             var trung = _db.CaHocs.Where(c =>
                 c.Id != input.Id &&
@@ -412,14 +420,31 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
                 c.GioBatDau < input.GioKetThuc &&
                 c.GioKetThuc > input.GioBatDau);
 
-            if (await trung.AnyAsync(c => c.SanId == input.SanId))
-                return "Sân tập đã có ca học khác trong khung giờ này.";
+            var caTrungSan = await trung
+                .Where(c => c.SanId == input.SanId)
+                .Select(c => c.San.Ten)
+                .FirstOrDefaultAsync();
+            if (caTrungSan != null)
+                loi.Add($"{caTrungSan} đã có ca học khác trong khung giờ này.");
 
             var hlvIds = new[] { input.HlvId, input.TroGiangId ?? 0 };
-            if (await trung.AnyAsync(c => hlvIds.Contains(c.HlvId) || (c.TroGiangId.HasValue && hlvIds.Contains(c.TroGiangId.Value))))
-                return "Huấn luyện viên hoặc trợ giảng đã có ca dạy khác trong khung giờ này.";
+            var caTrungHlv = await trung
+                .Where(c => hlvIds.Contains(c.HlvId) || (c.TroGiangId.HasValue && hlvIds.Contains(c.TroGiangId.Value)))
+                .Select(c => new
+                {
+                    HlvChinh = c.Hlv.NguoiDung.HoTen,
+                    TroGiang = c.TroGiang == null ? null : c.TroGiang.NguoiDung.HoTen
+                })
+                .FirstOrDefaultAsync();
+            if (caTrungHlv != null)
+            {
+                var tenTrung = caTrungHlv.HlvChinh;
+                if (!string.IsNullOrWhiteSpace(caTrungHlv.TroGiang) && hlvIds.Contains(input.TroGiangId ?? 0))
+                    tenTrung = caTrungHlv.TroGiang;
+                loi.Add($"HLV/trợ giảng {tenTrung} đã có ca dạy khác trong khung giờ này.");
+            }
 
-            return null;
+            return loi.Count == 0 ? null : string.Join(" ", loi);
         }
 
         [HttpPost, ValidateAntiForgeryToken]
@@ -660,8 +685,9 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
         public async Task<IActionResult> XacNhanHoaDon(int id)
         {
             var hd = await _db.HoaDons
-                .Include(h => h.HocPhi).ThenInclude(hp => hp.LopHoc).ThenInclude(l => l.KhoaHoc)
-                .FirstOrDefaultAsync(h => h.Id == id);
+    .Include(h => h.HocPhi).ThenInclude(hp => hp.LopHoc).ThenInclude(l => l.KhoaHoc)
+    .Include(h => h.HocPhi).ThenInclude(hp => hp.HocVien).ThenInclude(hv => hv.PhuHuynh).ThenInclude(ph => ph.NguoiDung)
+    .FirstOrDefaultAsync(h => h.Id == id);
             if (hd == null) return NotFound();
 
             if (hd.TrangThai == TrangThaiHoaDon.DaThanhToan)
@@ -707,6 +733,21 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
             }
 
             await _db.SaveChangesAsync();
+            var email = hd.HocPhi?.HocVien?.PhuHuynh?.NguoiDung?.Email;
+            if (!string.IsNullOrWhiteSpace(email))
+            {
+                try
+                {
+                    await _emailService.SendAsync(
+                        email,
+                        "Xác nhận thanh toán học phí",
+                        $"<h2>Thanh toán học phí thành công</h2><p>Học viên: <b>{System.Net.WebUtility.HtmlEncode(hd.HocPhi!.HocVien.HoTen)}</b></p><p>Mã hóa đơn: <b>{System.Net.WebUtility.HtmlEncode(hd.MaHoaDon)}</b></p><p>Số tiền: <b>{hd.SoTien:N0} VNĐ</b></p>");
+                }
+                catch
+                {
+                    TempData["Loi"] = "Đã xác nhận hóa đơn nhưng chưa gửi được email thông báo.";
+                }
+            }
             TempData["ThongBao"] = $"Đã xác nhận thanh toán hóa đơn {hd.MaHoaDon}.";
             return RedirectToAction(nameof(HocPhi));
         }
@@ -904,7 +945,16 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
                 .ToListAsync();
 
             var hoaDon = await _db.HoaDons
-                .Select(h => new { h.HocPhi.LopHocId, h.SoTien, h.TrangThai, h.NgayDong })
+                .Select(h => new
+                {
+                    h.HocPhi.LopHocId,
+                    h.HocPhi.HocVienId,
+                    HoTenHocVien = h.HocPhi.HocVien.HoTen,
+                    TenLop = h.HocPhi.LopHoc.Ten,
+                    h.SoTien,
+                    h.TrangThai,
+                    h.NgayDong
+                })
                 .ToListAsync();
 
             var vm = new BaoCaoVM { Thang = t, Nam = n };
@@ -929,12 +979,33 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
                 vm.CongNoTheoLop.Add(new CongNoLopVM { TenLop = lop.Ten, PhaiThu = phaiThu, DaThu = daThu });
             }
 
+            vm.CongNoTheoHocVien = hoaDon
+                .GroupBy(x => new { x.HocVienId, x.HoTenHocVien, x.TenLop })
+                .Select(g => new CongNoHocVienVM
+                {
+                    HoTen = g.Key.HoTenHocVien,
+                    TenLop = g.Key.TenLop,
+                    PhaiThu = g.Sum(x => x.SoTien),
+                    DaThu = g.Where(x => x.TrangThai == TrangThaiHoaDon.DaThanhToan).Sum(x => x.SoTien)
+                })
+                .Where(x => x.PhaiThu > x.DaThu)
+                .OrderByDescending(x => x.PhaiThu - x.DaThu)
+                .ToList();
+
             vm.TongThuThang = hoaDon
                 .Where(x => x.TrangThai == TrangThaiHoaDon.DaThanhToan && x.NgayDong.HasValue
                             && x.NgayDong.Value >= dau && x.NgayDong.Value < cuoi)
                 .Sum(x => x.SoTien);
             vm.TongPhaiThu = vm.CongNoTheoLop.Sum(x => x.PhaiThu);
             vm.TongDaThu = vm.CongNoTheoLop.Sum(x => x.DaThu);
+
+            var luongThang = await _db.BangLuongs
+                .Where(b => b.Thang == t && b.Nam == n)
+                .Select(b => new { b.SoCa, b.ThucNhan })
+                .ToListAsync();
+            vm.TongCaDay = luongThang.Sum(x => x.SoCa);
+            vm.TongChiLuong = luongThang.Sum(x => x.ThucNhan);
+
             return View(vm);
         }
 
@@ -1011,10 +1082,62 @@ namespace NguyenNgoKhanhDuy_DH52200571.Controllers
             {
                 LopHoc = lop,
                 SoHocVien = dsDangKy.Count(d => d.TrangThai == TrangThaiDangKy.DaKichHoat),
+                DanhSachKhoaHoc = await _db.KhoaHocs.Where(k => k.DangMo).OrderBy(k => k.Ten).ToListAsync(),
+                DanhSachHlv = await _db.HuanLuyenViens.Include(h => h.NguoiDung).OrderBy(h => h.NguoiDung.HoTen).ToListAsync(),
                 DanhSachDangKy = dsDangKy,
                 DanhSachCaHoc = dsCa
             });
         }
 
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> SuaLopHoc(TaoLopInputVM input)
+        {
+            var lop = await _db.LopHocs.FirstOrDefaultAsync(l => l.Id == input.Id);
+            if (lop == null) return NotFound();
+
+            var soHocVien = await _db.DangKyLops.CountAsync(d =>
+                d.LopHocId == input.Id && d.TrangThai == TrangThaiDangKy.DaKichHoat);
+
+            if (string.IsNullOrWhiteSpace(input.Ten) || input.Ten.Trim().Length > 100 || input.KhoaHocId <= 0 || input.HlvChinhId <= 0)
+            {
+                TempData["Loi"] = "Thông tin lớp học không hợp lệ.";
+                return RedirectToAction(nameof(ChiTietLopHoc), new { id = input.Id });
+            }
+
+            if (input.SiSoToiDa < soHocVien || input.SiSoToiDa > 50)
+            {
+                TempData["Loi"] = $"Sĩ số tối đa phải từ {soHocVien} đến 50.";
+                return RedirectToAction(nameof(ChiTietLopHoc), new { id = input.Id });
+            }
+
+            if (!await _db.KhoaHocs.AnyAsync(k => k.Id == input.KhoaHocId && k.DangMo)
+                || !await _db.HuanLuyenViens.AnyAsync(h => h.Id == input.HlvChinhId))
+            {
+                TempData["Loi"] = "Khóa học hoặc HLV chính không hợp lệ.";
+                return RedirectToAction(nameof(ChiTietLopHoc), new { id = input.Id });
+            }
+
+            if (input.HlvTroGiangId.HasValue && input.HlvTroGiangId.Value > 0)
+            {
+                if (input.HlvTroGiangId == input.HlvChinhId
+                    || !await _db.HuanLuyenViens.AnyAsync(h => h.Id == input.HlvTroGiangId.Value))
+                {
+                    TempData["Loi"] = "HLV chính và trợ giảng phải là hai người khác nhau và tồn tại.";
+                    return RedirectToAction(nameof(ChiTietLopHoc), new { id = input.Id });
+                }
+            }
+
+            lop.Ten = input.Ten.Trim();
+            lop.KhoaHocId = input.KhoaHocId;
+            lop.SiSoToiDa = input.SiSoToiDa;
+            lop.HlvChinhId = input.HlvChinhId;
+            lop.HlvTroGiangId = input.HlvTroGiangId > 0 ? input.HlvTroGiangId : null;
+            lop.NgayKhaiGiang = input.NgayKhaiGiang == default ? lop.NgayKhaiGiang : input.NgayKhaiGiang;
+
+            await _db.SaveChangesAsync();
+            TempData["ThongBao"] = "Đã cập nhật thông tin lớp học.";
+            return RedirectToAction(nameof(ChiTietLopHoc), new { id = input.Id });
+        }
+
     }
-}  
+}   

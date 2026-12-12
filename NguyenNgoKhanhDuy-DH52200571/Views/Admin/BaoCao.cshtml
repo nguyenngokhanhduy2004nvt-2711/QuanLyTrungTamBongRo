@@ -38,6 +38,8 @@
                 <article class="stat-card"><span>Tổng phải thu</span><strong>@Model.TongPhaiThu.ToString("N0")đ</strong><small>Mọi hóa đơn đã lập</small></article>
                 <article class="stat-card"><span>Tổng đã thu</span><strong>@Model.TongDaThu.ToString("N0")đ</strong><small>Hóa đơn đã thanh toán</small></article>
                 <article class="stat-card"><span>Công nợ</span><strong>@congNoTong.ToString("N0")đ</strong><small>Phải thu trừ đã thu, tính tại thời điểm xem</small></article>
+                <article class="stat-card"><span>Số ca đã lập lương</span><strong>@Model.TongCaDay</strong><small>Trong tháng @Model.Thang/@Model.Nam</small></article>
+                <article class="stat-card"><span>Chi phí lương</span><strong>@Model.TongChiLuong.ToString("N0")đ</strong><small>Thực nhận HLV trong tháng</small></article>
             </section>
 
             <section class="panel" style="margin-bottom:16px;">
@@ -74,6 +76,23 @@
                     @foreach (var n in Model.CongNoTheoLop)
                     {
                         <tr><td><strong>@n.TenLop</strong></td><td>@n.PhaiThu.ToString("N0")đ</td><td>@n.DaThu.ToString("N0")đ</td><td>@((n.PhaiThu - n.DaThu).ToString("N0"))đ</td></tr>
+                    }
+                    </tbody>
+                </table></div>
+            </section>
+
+            <section class="panel" style="margin-top:16px;">
+                <div class="panel-heading"><div><h2>Công nợ theo học viên</h2><p>Chỉ hiển thị học viên còn khoản phải thu</p></div></div>
+                <div class="admin-table-wrap"><table>
+                    <thead><tr><th>Học viên</th><th>Lớp</th><th>Phải thu</th><th>Đã thu</th><th>Còn nợ</th></tr></thead>
+                    <tbody>
+                    @if (Model.CongNoTheoHocVien.Count == 0)
+                    {
+                        <tr><td colspan="5">Không có học viên đang nợ học phí.</td></tr>
+                    }
+                    @foreach (var n in Model.CongNoTheoHocVien)
+                    {
+                        <tr><td><strong>@n.HoTen</strong></td><td>@n.TenLop</td><td>@n.PhaiThu.ToString("N0")đ</td><td>@n.DaThu.ToString("N0")đ</td><td>@((n.PhaiThu - n.DaThu).ToString("N0"))đ</td></tr>
                     }
                     </tbody>
                 </table></div>
